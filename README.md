@@ -1,6 +1,6 @@
-# 🌿 LimeDOM.js v0.6.4.0
+# 🌿 LimeDOM.js v0.6.4.1
 
-Updated: 2026-12-23
+Updated: 2026-12-24
 
 **LimeDOM.js** is a minimal-effort JavaScript framework for building neat, responsive HTML UIs.  
 It comes with a tiny API for creating dashboards, config boards, and UI elements — all without external dependencies.
@@ -702,6 +702,9 @@ LimeDOM.nav.begin({ left: [
 ---
 
 ## 📜 Changelog (Condensed)
+
+## v0.6.4.1 - 2026-12-24
+- Landscape: landscape windows at least 521px wide and at most 480px tall (a phone held sideways, or a desktop window that short) get a slimmer navbar and page header — the bar drops from 53px to about 39px and content starts about 80px higher. Other sizes are unchanged. CSS only.
 
 ## v0.6.4.0 - 2026-12-23
 - Translations: `LimeDOM.language.set()`, `text()`, `number()`, `date()`, `defaults`, `reset()`. Optional and opt-in; controls keep the language they were built with; `set()` also sets `<html lang>`.

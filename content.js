@@ -96,6 +96,10 @@ window.LIMEDOM_CONTENT = {
     {
      "type": "note",
      "text": "The navbar sticks to the top of the window, so in-page anchors and focused controls stop just below the menu. Sticking needs :has() support in the browser, and a site rule that sets a fixed height on the body can stop it, because a sticky navbar cannot leave the body: the body only has to be as long as the page."
+    },
+    {
+     "type": "note",
+     "text": "A landscape window at least 521px wide and at most 480px tall — usually a phone held sideways, but also a desktop window made that short — gets a slimmer navbar and page header: the bar goes from 53px to about 39px, buttons keep at least 32px, and the page's content starts about 80px higher. The bar still sticks to the top, and links stop just below it. Other sizes keep the usual look, and turning the phone applies the right one."
     }
    ]
   },
@@ -1447,6 +1451,19 @@ window.LIMEDOM_CONTENT = {
   }
  ],
  "log": [
+  {
+   "version": "0.6.4.1",
+   "date": "2026-12-24",
+   "home": [
+    "Hold a phone sideways: the navbar and the page header take less height, so more of the page fits. Buttons stay big enough to tap."
+   ],
+   "notes": [
+    {
+     "text": "Landscape: a landscape window at least 521px wide and at most 480px tall — usually a phone held sideways, but also a desktop window that short — now gets a slimmer navbar and page header. The bar goes from 53px to about 39px, the gap to the page header from 40px to 10px, and the page's content starts about 80px higher. Buttons keep 32px, the safe-area padding is honoured, the bar still sticks to the top, and links stop just below it. Other sizes keep the usual look, and turning the phone applies the right one. CSS only; no API change.",
+     "topic": "page-layout"
+    }
+   ]
+  },
   {
    "version": "0.6.4.0",
    "date": "2026-12-23",

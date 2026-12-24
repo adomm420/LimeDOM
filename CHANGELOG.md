@@ -7,6 +7,11 @@
 All notable changes to **LimeDOM.js** will be documented here. Visit https://LimeDOM.eu for a live DEMO.
 
 ---
+## v0.6.4.1 - 2026-12-24
+
+### Changed
+- Landscape: a landscape window at least 521px wide and at most 480px tall — usually a phone held sideways, but also a desktop window that short — gets a slimmer navbar and page header: the bar goes from 53px to about 39px, the gap to the page header from 40px to 10px, and content starts about 80px higher. Buttons keep 32px, the safe-area padding is honoured, the bar still sticks to the top, and links stop just below it. Other sizes keep the usual look, and turning the phone applies the right one. CSS only; no code, text or behaviour changed.
+
 ## v0.6.4.0 - 2026-12-23
 
 ### Added
