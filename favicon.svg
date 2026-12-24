@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"
+     viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="12"
+        fill="#000000" shape-rendering="crispEdges"/>
+  <g font-family="Roboto Condensed, Arial Narrow, system-ui, sans-serif"
+     font-size="54" font-weight="900"
+	 letter-spacing="-2"
+     text-rendering="geometricPrecision">
+    <text x="2" y="60"
+          fill="limegreen" stroke="#000" stroke-width="8"
+          stroke-linejoin="round" paint-order="stroke fill"
+          vector-effect="non-scaling-stroke" letter-spacing="1">Lime</text>
+    <text x="2" y="110"
+          fill="#fff" stroke="#000" stroke-width="8"
+          stroke-linejoin="round" paint-order="stroke fill"
+          vector-effect="non-scaling-stroke" letter-spacing="-1">DOM</text>
+  </g>
+</svg>
+

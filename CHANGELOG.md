@@ -7,6 +7,162 @@
 All notable changes to **LimeDOM.js** will be documented here. Visit https://LimeDOM.eu for a live DEMO.
 
 ---
+## v0.6.4.0 - 2026-12-23
+
+### Added
+- `LimeDOM.language.set(tag, dictionary, {fallback})` translates LimeDOM's own words and the page's into another language. Built-in keys start with `ld.`; own keys can be anything else. Plural forms `{one, few, many, other...}` are chosen by `count` (`other` required) and `{name}` placeholders are replaced once, as text only.
+- `LimeDOM.language.text(key, values)`, `LimeDOM.language.number(value, opts)`, `LimeDOM.language.date(value, opts)`, `LimeDOM.language.locale`, `LimeDOM.language.defaults` (every built-in key with its English text) and `LimeDOM.language.reset()`.
+- `set()` also sets `<html lang>`; `reset()` puts the earlier value back.
+- With a language set, numbers and dates in messages, percentages, dates in data tables and data table sorting follow it; a data table sorts in the language it was built with. Numbers in table cells and charts are not reformatted; use `format: v => LimeDOM.language.number(v)`. Data tables built from plain values keep the `Value` and `Col 1` column names, because those are sortable data keys; simple tables translate them.
+- `text()`, `number()`, `date()` and `form.add.actions()` use the language set at the moment they are called. Toasts, dialogs and the image viewer use the language current when they open; everything else keeps the language it was built with.
+- Errors from `data.fetch()` and `upload()` can have a translated `message`; `name`, `status` and `data` never are.
+- Docs: new Translations topic, the offline Another language example scoped to its own card with `lang="lt"`, and a private tests/language.html suite.
+- Docs, Log, Demo and Home: the Show demo control is a green button named after its demo that moves keyboard focus to its Result label; Open in Demo matches it as a real link; the first topic result keeps the page gap to the card above; Result labels sit half a gap above their demos; Home's Try the Demo card shows an Open the Demo button.
+
+### Fixed
+- Topic search on Docs and Log: clearing the search, Escape, or moving from a no-match query back to empty left a plain card's table rows hidden at the last query's filter (for example the Cheat Sheet showing 3/32 rows after searching "chart" and clearing). Rows are restored whenever the search clears, and a whole-table or title hit still shows every row.
+- Topic search on Docs and Log: searching again after demos had already waited behind Show demo buttons left the new results with no live demos (for example searching "a" then "filter" ended with three buttons and no demos). Demos waiting behind a button are promoted as live slots free up. Search results show up to three live demos; when the search changes, waiting demos take any free places and the rest keep their Show demo button.
+
+### Unchanged
+- A page that never calls `set()` works as before.
+
+## v0.6.3.0 - 2026-12-23
+- Added `LimeDOM.add.load(source, build, opts)`: one wrapper for loading, empty and error states with Retry, for cards, tables and charts alike. `source` is a URL read as JSON, or a function `({signal}) => data` or a promise, which covers text, POST and several requests at once. `reload()` asks the same question again, `update(data)` runs instead of a rebuild while content is showing, and each request has its own signal, aborted by `reload()`, `remove()`, `LimeDOM.ui.dispose`, leaving a router view or a live rebuild. Late answers from an older request are never shown.
+- Loading shows the existing placeholder lines, an empty answer shows "Nothing to show yet.", and a failed load shows "Could not load this." with a Retry button. While content is showing, a reload keeps it visible and marks the region `aria-busy`; a failed reload keeps the old content below the error line, and after a 401 or 403 the old content is disposed. Status changes are announced to screen readers after one second.
+- Added `LimeDOM.data.fetch(url, {as, timeout, signal, ...fetchOptions})`: the browser's fetch with `as` ("json", the default, or "text") and a `timeout` in milliseconds that covers reading the body. Every failure rejects: `HttpError` carries `status` and `data` ("The server answered 404."), with messages for unreadable JSON, an unreachable server, a timeout and cancellation; if cancellation and the timeout both happen, the one that came first is reported. `error.data` is for code and is never shown automatically. `LimeDOM.upload` is unchanged.
+- A combobox can now search a server: `options` may be a function `(text, {signal}) => array` or promise of an array, with `searchDelay` (250 ms), `searchMin` (1 character), `known` and `searchText`. Results appear in the server's order with no second filter, so the server may match on other names or spellings, and should return at most about 50. Searching never fires `change` or makes the form dirty.
+- A failed search says "Could not load options. Tap the field or press the down arrow to try again." and never locks the form: the down arrow, Enter, a tap on the field or more typing tries again, Escape goes back to the earlier choice, and the field can be cleared. While a search is unfinished, submitting shows "Choose an option from the list."; the choice itself has not changed.
+- Disabling or hiding a server-search field through LimeDOM, or setting its value — including the saved value again — ends an active search. A page that disables an ancestor of the field directly, without LimeDOM, can leave the request running: its result is ignored while the field is disabled, the list closes and the label goes back.
+- The navbar sticks to the top of the window, so in-page anchors and focused controls stop just below the menu. Sticking needs `:has()` support in the browser, and a site rule that sets a fixed height on the body can stop it, because a sticky navbar cannot leave the body.
+- `load` is an `add` name of its own now, so `LimeDOM.component("load", ...)` throws, as with every add name. Rename a component that already uses the word.
+- Search results on Docs and Log group each topic into one card: title, summary, how to call it, the rules, the example code with the live result under it, the topic's changelog notes and see-also links. At most three live demos run at once; the rest wait behind a Show demo button, examples that take over the page run in Demo, and a version search shows the log entry first. Two new demos run on simulated data, so the package needs no server.
+
+---
+## v0.6.2.0 - 2026-12-23
+- Added `LimeDOM.router(routes, {title})`: pages without reloading. Each route function receives `{params, query, path, onRemove}`. `LimeDOM.router.go(path, {params, query, replace})` moves the visitor, `LimeDOM.router.link(path, {params, query})` builds an address, `LimeDOM.router.path` is the current page and `LimeDOM.router.stop()` ends the router. A second router on the same page is refused.
+- Addresses look like `#/tracks/42?sort=plays` and work on any static host. Only addresses starting with `#/` belong to the router; other hashes stay ordinary links. The page sits below content added before `router()`, and content added after it goes with the current page.
+- Fixed words win over `:names` in any order. A final slash is ignored, capitals matter, the first value of a repeated query name wins, and `*` only works alone. Without `*` a "Page not found" card appears. `params` and `query` are decoded text from the visitor; the server decides what someone may see.
+- Views build without waiting; a failing one shows a short card, logs the error and is tried again next visit. Leaving a page cleans up everything in it, closes open dialogs and the image viewer, and runs `onRemove(fn)`. Toasts stay. What you put in a page, or build inside a dialog, ends with that page. Everything else stays until you dispose it, including your own element that a dialog only shows.
+- Browser tab title: "Heading - Site title", unless `title()` or the page sets one; `LimeDOM.page.title` inside a page also changes the visible header for later pages. Focus goes to the page's first heading, new pages start at the top, and if a page would begin below the screen it scrolls to the page's start; Back and Forward restore scrolling. `document.querySelector()` finds the page's own content while it is being built, also on first load, unless the script is in `<head>` without `defer`.
+- `go()` to the current address does nothing. During a build it replaces the entry, so Back is not trapped, and after 10 redirects in a row a short error appears. Inside a live region, dialog or component builder `go()` waits for the build, and the last call wins. There is no unsaved-changes warning: use `form.connect(state)` to keep a draft. `history.state` gets one extra `ldPage` entry, so keep your own state a plain object.
+- Added `LimeDOM.add.link(label, address, {newTab})`. The label is text; an unsafe or missing address shows plain text with a console warning. The current page's link gets `aria-current="page"` and a thicker underline; in the nav, the nearest parent page is marked with `aria-current="true"`, and `/` is never a parent. Nav items accept `href`, and `onClick` does not run for clicks that open a new tab or window. The word `link` cannot be used as a component name.
+- Link card icons that failed are retried when the browser is back online.
+- A double slash address no longer marks Home, and the theme button in a navbar keeps following the theme.
+
+---
+## v0.6.1.0 - 2026-12-23
+- Added `LimeDOM.component(name, build)`: define a reusable piece once, then place it with `LimeDOM.add[name](props)`. The handle has `el`, `update(props)` and `remove()`, plus the methods the build returns.
+- Component names start with a letter, use letters, numbers, `_` and `$`, must be new, and `then` is refused. `update(props)` replaces the props without merging, `update()` reuses the last ones, and text typed inside is lost on update while focus returns to a matching button or link.
+- A first build that fails throws. A failed update is logged, leaves the component empty, and a later update can recover. Builders cannot be async: load data first, then call `update()`.
+- `onRemove(fn)` runs before each rebuild, and once when the component is removed, disposed with `LimeDOM.ui.dispose()`, or its dialog closes. It does not run after a plain `el.remove()`, nor when a dialog closes around an element you made yourself and passed in as content. Use it for timers, listeners and `state.watch()`. A component's own methods are gone in its own `onRemove`, but an outer component's `onRemove` can still call the methods of components inside it, for example to save a draft; their `update()` does nothing at that point. After a dialog closes, `update()` does nothing; the content and `form.values()` stay readable.
+- Returned methods last only as long as their build: they go at the start of `update()`, after a failed update, and on removal. Only an object's own enumerable properties become methods; arrays, elements and text are ignored, and returning `el`, `update` or `remove` is refused.
+- Components are not available on `form.add`, rows or fieldsets, and `begin()`/`end()` cannot be used inside. Style them with `.ld-component[data-component="name"]`.
+- Plain tables keep words and numbers whole and scroll sideways when too wide.
+- Link cards drop a site icon that fails to load.
+- `LimeDOM.ui.dispose()` logs a failing cleanup and continues with the rest.
+
+---
+## v0.6.0.0 - 2026-12-23
+- Added `LimeDOM.state(initial?)`: one shared object for a page. `get(key?)` reads one value or a shallow copy of all, `set(patch)` or `set(key, value)` merges, `reset()` restores the start, and `watch(fn)` or `watch(key, fn)` notice changes once per task. A watcher that keeps changing its own state is stopped after 100 rounds with an error.
+- Added `LimeDOM.add.live(state, build)`: a region that rebuilds only when a value it read changes, and several changes at once cause one rebuild. Only the `values` argument is tracked, and it is a read-only snapshot. A focused button or link keeps focus across a rebuild, matched by id, then by the same label or text in the same position. `stop()` keeps the content on the page, and `begin()`/`end()` inside a builder is an error.
+- Added `form.connect(state, names?)`: a two-way link between a form and a state that returns a stop function. When both have a value the state wins; other fields join the state, and a field edited by a user gives the form's type, usually text. Password and hidden fields stay out in both directions unless the page names them, including a password shown as text and inside `repeatGroup` rows; outputs and files never join. `form.markSaved()` after `connect()` makes the connected values the reset point.
+- Added a search box to the docs and log pages. The text lives in one file, `content.js`, and the page templates in `pages.js`, so the public package now has 18 files.
+- Closing a dialog stops its live regions and form links; its values can still be read afterwards. `state.reset()` removes keys added later, a value the form cannot show is reported once in the console, and a submit or validation delivers waiting state changes first.
+- Shared data is optional; existing pages work as before.
+- Fixed two lines of code showing as text at the bottom of the About page. The About cards now come from `content.js` and `pages.js`, shared by `about.html` and the PHP page.
+
+## v0.5.9.0 - 2026-12-23
+- Added `form.add.combobox()`, a searchable dropdown for one choice. It supports groups, disabled options, the keyboard and screen reader announcements. A native select holds the value, so validation, reset and FormData work as usual, and text that matches no option is never submitted. `searchable:true` selects are unchanged.
+- Added `LimeDOM.ui.dispose(element)` to clean up a section, form or dialog you are discarding.
+- `LimeDOM.theme.onChange(fn)` now returns a function that removes the listener.
+- **Changed:** navbar buttons accept `icon`, a ready-made element, and no longer accept the undocumented `html` option. The icon is hidden from screen readers, so give icon-only buttons an `aria` name. A button that still uses `html` shows its `label`, `aria` or `title` as text and logs a console warning.
+- Fixed charts and countdowns that kept running after they were removed from the page.
+- Fixed `form.enable(name)` leaving a select disabled when it was created disabled and its first option was disabled.
+- Fixed a crash when a data table shows more than about 125,000 rows on one page, or a select receives that many options.
+- Documented that a filepicker `onfile(file, url)` callback must release its URL with `URL.revokeObjectURL(url)`.
+
+## v0.5.8.0 - 2026-12-23
+Completes the planned frontend roadmap. The milestone numbers below were not released separately. All additions are opt-in and need no dependencies.
+
+- 0.5.6.1: Added `progress(fraction, label)` to the form `onSubmit` context, and `LimeDOM.upload()` with progress, cancellation and timeout for any backend.
+- 0.5.7.0: Added `LimeDOM.ui.dialog()`, `confirm()`, `toast()` and `tooltip()`, plus `add.tabs()`, `add.accordion()`, `add.progress()` and `add.placeholder()`.
+- 0.5.8.0: Added `add.dataTable()` with sorting, filtering, pages, CSV export and a stacked view for narrow cards, `add.line()` charts and `LimeDOM.data` CSV helpers.
+- Fixed bar charts that showed negative values as 0. They now extend below the axis.
+- Security: `add.webpage()` shows `javascript:`, `data:` and other unsafe addresses as plain text instead of a link. `//host` addresses open as external links, and `mailto:` or `tel:` addresses are no longer sent to the preview service.
+- Tables, category charts and ping logs handle data named like built-in properties, such as `constructor`.
+- Charts in hidden panels no longer redraw on every animation frame. Charts now describe their values to screen readers.
+
+## v0.5.6.0 - 2026-12-23
+- Added `dragDrop`, `dropTitle` and `dropHint` to `form.add.file()`. Use `multiple:true` to accept a batch and `append:true` to keep previous selections.
+- Set `duplicates:false` to keep the first match by name, byte size and last-modified timestamp. Set `sortable:true` to enable keyboard-accessible Move up and Move down buttons.
+- The native input, previews, validation, values() and FormData share the same file order. Existing fields and the standalone chart importer keep their defaults.
+- The Multiple files demo previews up to 8 files locally (5 MiB each, 20 MiB combined). It does not upload files.
+
+## v0.5.5.0 - 2026-12-23
+- Added form.removeField(name) and form.destroy() for dynamic forms.
+- Fixed required radio groups after enable(), dependent values after show() or enable(), and disabled repeat actions and new rows.
+- Named row and clear actions for assistive technology, exposed password visibility state and kept repeat inputs usable beside long labels.
+
+## v0.5.4.2 - 2026-12-22
+- The local playlist preview trims playlist and credit names. Blank or whitespace-only credits show a correction beside the affected row.
+- Added examples of indexed field errors and explained the boundary between browser feedback and server validation.
+- No change to the public JavaScript API. The public package includes no server implementation and does not save playlist data.
+
+## v0.5.4.0 - 2026-12-22
+Consolidated forms roadmap. The numbers below identify development milestones, not separate releases.
+
+- 0.5.3.29: Corrected disabled selections, cancelled resets, repeat visibility, blur summaries and repeated value shape.
+- 0.5.3.30: Added checkbox groups, optgroups and replaceable select options.
+- 0.5.3.31: Added conditional fieldsets and dynamic required, disabled and read-only states.
+- 0.5.3.32: Added field lookup, per-field reset and validation, errors, observers and baseline updates.
+- 0.5.3.33: Added file constraints, validation timing, matching, cancellable callbacks and awaitable submission.
+- 0.5.3.34: Added responsive rows, input adornments, counters, filtering, tags and file previews.
+- 0.5.3.35: Added optional empty lists and indexed repeat groups with movable and duplicable rows.
+- 0.5.4.0: Updated the playlist demo and API reference. No new runtime dependencies.
+
+## v0.5.3.28 - 2026-12-22
+- Added conditional fields and repeatable inputs with native form data, keyboard focus and reset support.
+- Added form-wide rules, async validation, cancellation on edit and form.focus(name).
+- Extended the playlist preview with repeat settings and an editable artist list.
+
+## v0.5.3.27 - 2026-12-22
+- Added independent forms and standalone controls, including radio groups, switches, sliders, suggestions, fieldsets, file selections and outputs.
+- Added inline validation, form snapshots, reset defaults and pending submission handling.
+- Added field-level server errors, change and interaction tracking, and protection against stale submission results.
+- Added the local playlist preview and browser regression checks. The chart importer and music player are unchanged.
+
+## v0.5.3.26 - 2026-12-17
+- The radio stop timer is now an alarm-style panel with separate plus and minus controls for hours and minutes.
+- Infinity keeps play endless and the countdown still follows playback.
+
+## v0.5.3.25 - 2026-12-17
+- The radio has a stop timer button that starts at infinity for endless listening.
+- Clicks cycle through whole-hour countdowns in HH:MM:SS and back to zero; the music stops when time runs out.
+
+## v0.5.3.24 - 2026-12-17
+- Radio docs, examples and release notes are synced across the pages.
+
+## v0.5.3.23 - 2026-12-17
+- LimeDOM Radio now fits in one card alongside the other page content. The standalone player keeps its original layout.
+
+## v0.5.3.22 — 2026-12-17
+- Radio saves Play before loading and stops the timer while paused. Open the radio in a new tab to keep listening through page refreshes.
+
+## v0.5.3.21 — 2026-12-17
+- LimeDOM Radio remembers listening and mute in this tab. Reloading rejoins the live loop when allowed. Pause keeps it silent.
+
+## v0.5.3.20 — 2026-12-17
+- LimeDOM Radio now loops one track in the standalone player and on all five static pages.
+- Playback starts at 10% volume. Pause stops listening and Play rejoins the current point in the loop.
+
+## v0.5.3.19 — 2026-12-17
+- CSV, TSV and JSON imports check file names and types and report invalid chart values.
+- Expired countdowns finish immediately. The navigation wraps on small screens.
+- Use Enter or Space for images and file selection. Arrow keys browse the album and Escape closes it.
+
+### v0.5.3.18 — 2025-09-18 (website)
+- Added local link cards, rendering in the main landmark and a shared version indicator.
+
 ## v0.5.3.10 — 2025-09-12 (Stable)
 - Images: Album mode is now the default.
 - Shows a single preview image.

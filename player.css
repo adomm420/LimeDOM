@@ -1,0 +1,135 @@
+.radio-page {
+  margin:0; min-height:100vh; min-height:100svh; padding:24px;
+  display:grid; place-items:center; box-sizing:border-box;
+  font-family:system-ui,sans-serif; color:#eef6f1;
+  background:radial-gradient(ellipse at 50% 22%,#193126,transparent 64%),#0b110f;
+}
+.radio-page main { width:min(100%,398px); min-width:0 }
+.radio-page h1 { display:flex; align-items:center; gap:10px; font-size:19px; letter-spacing:-.6px; margin:0 0 20px }
+.radio-page h1 svg { color:#86ef9c }
+.radio-page p { margin:18px 0 0; text-align:center; font-size:13px; color:#b6c7be; line-height:1.6 }
+
+.ld-radio {
+  --lime:#8df8a0;
+  display:grid; align-items:center; gap:18px;
+  grid-template-columns:56px minmax(100px,1fr) 48px minmax(160px,2fr) minmax(132px,175px);
+  grid-template-areas:"art info play time sound";
+  margin:0 0 20px; padding:16px 20px; min-width:0;
+  background:#14221d; color:#f5fff7; border-radius:var(--radius,22px);
+  border:1px solid #ffffff24; font:14px/1.4 system-ui,sans-serif;
+  box-sizing:border-box; color-scheme:dark;
+}
+.ld-radio * { box-sizing:border-box }
+.lr-art {
+  grid-area:art; position:relative; aspect-ratio:1; width:100%;
+  overflow:hidden; border-radius:14%; isolation:isolate;
+  background:radial-gradient(circle at 64% 37%,#fffad1 0 15%,transparent 15.4%),
+    linear-gradient(155deg,#37af99,#c7f998 43%,#ffdc91 69%);
+}
+.lr-art::before,.lr-art::after,.lr-art i {
+  content:""; position:absolute; inset:0;
+}
+.lr-art::before {
+  background:linear-gradient(163deg,#206464,#50bb84);
+  clip-path:polygon(0 30%,11% 37%,20% 34%,30% 43%,36% 44%,53% 55%,67% 50%,82% 40%,90% 44%,100% 36%,100% 100%,0 100%);
+}
+.lr-art i {
+  background:linear-gradient(165deg,#113838,#13896b);
+  clip-path:polygon(0 58%,12% 55%,24% 63%,32% 61%,46% 67%,61% 61%,77% 57%,83% 52%,91% 55%,100% 49%,100% 100%,0 100%);
+}
+.lr-art::after {
+  background:repeating-linear-gradient(175deg,#fff2 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse 22% 100% at 64% 100%,#ecff9b,#66d896 58%,transparent 61%),
+    linear-gradient(180deg,#1f8269,#09292a);
+  clip-path:polygon(0 67%,100% 67%,100% 100%,0 100%);
+}
+.lr-info { grid-area:info; min-width:0; overflow-wrap:anywhere }
+.lr-info strong { display:block; font-size:17px; letter-spacing:-.45px }
+.lr-artist { color:#b6c7be; font-size:13px }
+.ld-radio .lr-tab {
+  display:block; width:fit-content; color:var(--lime); font-size:12px;
+  text-decoration:underline; text-underline-offset:2px;
+}
+.ld-radio .lr-tab:hover { color:white }
+.ld-radio button {
+  cursor:pointer; border:none; padding:0; display:grid; place-items:center;
+  border-radius:50%; background:transparent; color:inherit;
+  width:40px; height:40px;
+}
+.ld-radio .lr-toggle { grid-area:play; background:var(--lime); color:#0b2616; width:48px; height:48px }
+.ld-radio button:hover { background:#ffffff18 }
+.ld-radio .lr-toggle:hover { background:#bcffbf }
+.ld-radio :focus-visible { outline:3px solid white; outline-offset:3px }
+.ld-radio svg { width:22px; height:22px }
+.lr-toggle svg { fill:currentColor }
+.lr-pause,.lr-cross,.lr-active .lr-play,.lr-muted .lr-waves { display:none }
+.lr-active .lr-pause,.lr-muted .lr-cross { display:block }
+.lr-transport { grid-area:time; min-width:0 }
+.lr-line,.lr-sound { display:flex; align-items:center; font-size:12px; font-variant-numeric:tabular-nums; color:#c3d6cb }
+.lr-line { position:relative; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:8px }
+.lr-line [role=status] { font-weight:650 }
+.lr-active [role=status] { color:var(--lime) }
+.lr-rail { height:4px; background:#ffffff29; border-radius:9px; overflow:hidden }
+.lr-rail div { height:100%; background:var(--lime); transform-origin:left; transform:scaleX(0) }
+.ld-radio .lr-timer {
+  width:auto; min-width:76px; height:24px; padding:0 7px; border-radius:7px;
+  font:650 12px/1 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+  color:#c3d6cb; background:#ffffff12; border:1px solid #ffffff2e;
+}
+.ld-radio .lr-timer:hover { background:#ffffff20; color:white }
+.ld-radio .lr-timer.lr-set { background:var(--lime); border-color:var(--lime); color:#0b2616 }
+.ld-radio .lr-timer.lr-set:hover { background:#bcffbf; color:#0b2616 }
+.ld-radio .lr-timer-panel {
+  position:absolute; z-index:7; top:calc(100% + 8px); right:0;
+  width:216px; padding:12px; background:#0f1c17;
+  border:1px solid #ffffff33; border-radius:14px;
+  box-shadow:0 18px 46px #0007; color:#eef6f1;
+}
+.ld-radio .lr-timer-panel[hidden] { display:none }
+.ld-radio .lr-timer-head {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:8px; margin-bottom:10px; font-size:12px; font-weight:650;
+}
+.ld-radio .lr-endless {
+  width:26px; height:26px; border-radius:8px; font-size:15px;
+  background:#ffffff14; border:1px solid #ffffff2e; color:inherit;
+}
+.ld-radio .lr-endless:hover { background:#ffffff26 }
+.ld-radio .lr-timer-grid { display:flex; align-items:flex-start; justify-content:center; gap:6px }
+.ld-radio .lr-spin { display:grid; justify-items:center; gap:5px; min-width:44px }
+.ld-radio .lr-spin button {
+  width:30px; height:26px; border-radius:8px; font-size:16px; line-height:1;
+  background:#ffffff14; border:1px solid #ffffff2e; color:inherit;
+}
+.ld-radio .lr-spin button:hover { background:#ffffff26 }
+.ld-radio .lr-spin output {
+  font:650 27px/1.1 system-ui,sans-serif; font-variant-numeric:tabular-nums; color:var(--lime);
+}
+.ld-radio .lr-spin > span { font-size:11px; color:#b6c7be }
+.ld-radio .lr-colon { font:650 24px/1.1 system-ui,sans-serif; color:#b6c7be; margin-top:31px }
+.lr-sound { grid-area:sound; min-width:0; gap:4px }
+.lr-sound input { accent-color:var(--lime); width:0; flex:1; min-width:0; height:32px; margin:0; cursor:pointer }
+.lr-sound span { min-width:37px; text-align:right }
+@media (max-width:760px) {
+  .ld-radio {
+    grid-template-columns:52px minmax(0,1fr) 48px; gap:12px;
+    grid-template-areas:"art info play" "time time time" "sound sound sound";
+    padding:14px;
+  }
+}
+.ld-stack[data-layout] > .ld-card.ld-radio {
+  display:grid; gap:12px; padding:16px;
+  grid-template-columns:56px minmax(0,1fr) 48px;
+  grid-template-areas:"art info play" "time time time" "sound sound sound";
+  background:#14221d;
+}
+.ld-stack[data-layout="grid"] > .ld-radio { margin:0 }
+.radio-page .ld-radio {
+  grid-template-columns:minmax(0,1fr) 48px; padding:clamp(16px,5vw,24px);
+  grid-template-areas:"art art" "info play" "time time" "sound sound";
+  gap:20px; margin:0; box-shadow:0 24px 70px #0003;
+}
+.radio-page .lr-art { aspect-ratio:1.35; border-radius:13px }
+.radio-page .lr-info strong { font-size:24px; letter-spacing:-.8px }
+.radio-page .lr-artist { font-size:14px }
+.radio-page .lr-sound { gap:10px }
