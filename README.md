@@ -1,4 +1,4 @@
-# 🌿 LimeDOM.js v0.6.5.4
+# 🌿 LimeDOM.js v0.6.5.7
 
 Updated: 2026-12-25
 
@@ -11,7 +11,7 @@ For chart imports, use CSV or TSV with a label and a numeric value per row. A he
 
 ### Single-track player
 
-Open [player.html](player.html) for the standalone player. The five static pages display the radio as the first card in the page layout. The player remembers Play, Pause and mute in the same tab. Refresh tries to resume if you were listening. The timer follows the audio. If the browser blocks playback, click the page background or press Play. Choose **Open radio in new tab** to keep the song playing while refreshing the site. PHP and the LimeDOM library are optional for the player.
+Open [player.html](player.html) for the standalone player. The Home, About, Demo and Log pages display the radio as the first card in the page layout; the Docs page has no player. The player remembers Play, Pause and mute in the same tab. Refresh tries to resume if you were listening. The timer follows the audio. If the browser blocks playback, click the page background or press Play. Choose **Open radio in new tab** to keep the song playing while refreshing the site. PHP and the LimeDOM library are optional for the player.
 
 The **∞** button opens a small stop-timer panel. Use the plus and minus controls to set hours and minutes separately, like an alarm clock. Infinity keeps play endless; the countdown follows playback and stops the music at 00:00:00.
 
@@ -702,6 +702,15 @@ LimeDOM.nav.begin({ left: [
 ---
 
 ## 📜 Changelog (Condensed)
+
+## v0.6.5.7 - 2026-12-25
+- Docs and Log: every card is one column wide. On wide screens a function shows its search, description and demo side by side.
+
+## v0.6.5.6 - 2026-12-25
+- The Docs page no longer shows the radio player. Home, About, Demo and Log keep it.
+
+## v0.6.5.5 - 2026-12-25
+- Docs index: the search is one column wide, first in the left column, with the function groups beside and under it. The field stays in place when a search finds nothing.
 
 ## v0.6.5.4 - 2026-12-25
 - File import fixes: while a file is still being read, a newer file wins and the older result and its error note are dropped — also when the newer file is refused for its size. `onFile` still runs for each file that passes the field's checks. Inside a dialog, results and error notes appear after the form and go when the dialog closes. Over 10,000 chart values from an import show a note with the count instead of a chart; direct `add.chart` and `add.chartfile` keep drawing, and bar charts no longer fail on very long lists. Table mode shows "Empty file" for an empty file and "No data rows" for a header-only CSV.

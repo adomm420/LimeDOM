@@ -8,6 +8,24 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.5.7 - 2026-12-25
+
+### Docs
+- Every card in Docs is one column wide. In three columns the search, the description of a function and its demo start side by side; in two columns the description is below the search and the demo beside them. Guides and properties follow the same rule. The title and the category links keep the full width, and phones are unchanged.
+- A guide found by a search in the Log is one column wide too.
+- Long card titles in guides wrap instead of being cut off on wide screens.
+
+## v0.6.5.6 - 2026-12-25
+
+### Docs
+- The Docs page no longer shows the radio player and no longer loads its files. Home, About, Demo and Log keep the player, and the LimeDOM Radio guide now says where it is.
+
+## v0.6.5.5 - 2026-12-25
+
+### Docs
+- The search on the Docs index is one column wide again, like the function groups. It is the first card of the left column, below the category links, and the groups fill the space beside and under it. On narrow screens nothing changes.
+- The search field stays in place when a search finds nothing. Before, the page could get shorter and the field shifted down.
+
 ## v0.6.5.4 - 2026-12-25
 
 ### Fixed

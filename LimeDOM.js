@@ -1,5 +1,5 @@
 ;(() => {
-  const v = "0.6.5.4";
+  const v = "0.6.5.7";
   try { window.LimeDOMVersion = v; } catch {}
   try { document.documentElement.setAttribute("data-limedom", v); } catch {}
 })();

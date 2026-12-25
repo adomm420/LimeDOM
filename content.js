@@ -1706,6 +1706,42 @@ window.LIMEDOM_CONTENT = {
  ],
  "log": [
   {
+   "version": "0.6.5.7",
+   "date": "2026-12-25",
+   "home": [
+    "In Docs, the search, a function and its demo now sit side by side."
+   ],
+   "notes": [
+    "Every card in Docs is one column wide. In three columns the search, the description of a function and its demo start side by side; in two columns the description is below the search and the demo beside them. Guides and properties follow the same rule, and phones are unchanged.",
+    "A guide found by a search in the Log is one column wide too. Long card titles in guides wrap instead of being cut off on wide screens."
+   ]
+  },
+  {
+   "version": "0.6.5.6",
+   "date": "2026-12-25",
+   "home": [
+    "The Docs page no longer shows the radio player. The other pages keep it."
+   ],
+   "notes": [
+    {
+     "text": "The Docs page no longer shows the radio player and no longer loads its files. Home, About, Demo and Log keep the player, and the LimeDOM Radio guide now says where it is.",
+     "topic": "limedom-radio"
+    }
+   ]
+  },
+  {
+   "version": "0.6.5.5",
+   "date": "2026-12-25",
+   "home": [
+    "The Docs search takes one column, with the function groups beside it."
+   ],
+   "notes": [
+    {
+     "text": "The search on the Docs index is one column wide again, like the function groups. It is the first card of the left column, below the category links, and the groups fill the space beside and under it. The search field also stays in place when a search finds nothing."
+    }
+   ]
+  },
+  {
    "version": "0.6.5.4",
    "date": "2026-12-25",
    "home": [

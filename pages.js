@@ -974,8 +974,9 @@ window.LimeDOMPages = (function () {
       opens: false,
       build: function () {
       LimeDOM.begin("LimeDOM Radio");
-      LimeDOM.add.note("The player at the top of this page loops one track. Press Play to " +
-        "join the live moment, or open it in a new tab to keep listening while you browse.");
+      LimeDOM.add.note("The player is at the top of the Home, About, Demo and Log pages and loops " +
+        "one track. Press Play to join the live moment, or open it in a new tab to keep " +
+        "listening while you browse.");
       LimeDOM.add.note("Try the ∞ button beside the track time: it opens a nap timer with " +
         "separate hour and minute controls.");
       LimeDOM.add.note("See player.html for the standalone player and PLAYER.md for setup " +
@@ -1028,12 +1029,10 @@ window.LimeDOMPages = (function () {
     style.id = "ld-topic-styles";
     style.textContent = [
       ".ld-topic-group{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 var(--gap) 0;display:block;width:100%;min-width:0}",
-      ".ld-topic-group.ld-topic-primary{column-span:all;-webkit-column-span:all}",
-      ".ld-stack[data-layout=columns]>.ld-topic-group.ld-topic-primary{margin-top:var(--gap)}",
-      ".ld-stack[data-layout=columns]>.ld-card.ld-topic-above{margin-bottom:0}",
-      ".ld-stack[data-layout=grid] .ld-topic-group.ld-topic-primary{grid-column:1/-1}",
-      ".ld-topic-group>.ld-card{display:block;width:100%;margin:0 0 var(--gap) 0}",
-      ".ld-topic-group>.ld-card:last-child{margin-bottom:0}",
+      ".ld-topic-unit{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 var(--gap);min-width:0}",
+      ".ld-topic-group>.ld-card,.ld-topic-unit>.ld-card{display:block;width:100%;margin:0 0 var(--gap) 0}",
+      ".ld-topic-group>:last-child,.ld-topic-unit>.ld-card:last-child{margin-bottom:0}",
+      "@media (min-width:641px){.ld-topic-group .ld-sechead{white-space:normal;overflow-wrap:anywhere}}",
       ".ld-topic-part{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin:0}",
       ".ld-topic-call{margin:0;padding:8px 12px;background:var(--card2);border:1px solid var(--border);border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}",
       ".ld-codebox{margin:0;background:var(--card2);border:1px solid var(--border);border-radius:8px;min-width:0}",
@@ -1238,13 +1237,16 @@ window.LimeDOMPages = (function () {
         if (safeId(topic.id + "-" + entry.id)) exCard.id = topic.id + "-" + entry.id;
         exBody.appendChild(codeBox(sourceOf(entry.build)));
         LimeDOM.end();
-        group.appendChild(exCard);
+        var unit = document.createElement("div");
+        unit.className = "ld-topic-unit";
+        unit.appendChild(exCard);
+        group.appendChild(unit);
         if (entry.opens) {
           var result = document.createElement("p");
           result.className = "ld-topic-result";
           result.textContent = single ? "Result" : "Result — " + entry.title;
           result.hidden = true;
-          group.appendChild(result);
+          unit.appendChild(result);
           state.demos[entry.id] = { entry: entry, exCard: exCard,
             result: result, made: null, row: null };
         } else {
@@ -1298,7 +1300,6 @@ window.LimeDOMPages = (function () {
     var live = {};
     var host = demoHost(opts, stack);
     var settleTimer = null;
-    var aboveCard = null;
 
     var scoreOfTopic = function (topic, words) {
       if (!words.length) return 0;
@@ -1349,7 +1350,7 @@ window.LimeDOMPages = (function () {
         }
         state.shown = true;
         setHidden(state.group, false);
-        ranked.push({ score: score, pos: topic.pos, el: state.group, group: state.group });
+        ranked.push({ score: score, pos: topic.pos, el: state.group });
       });
       items.forEach(function (item, index) {
         var match = words.every(function (w) { return item.text.indexOf(w) !== -1; });
@@ -1360,28 +1361,12 @@ window.LimeDOMPages = (function () {
         ranked.push({ score: inHead ? 5 : 4, pos: index, el: item.el });
       });
       setHidden(emptyCard, !(words.length && !shownTopics && !shownCards));
-      if (aboveCard) aboveCard.classList.remove("ld-topic-above");
-      aboveCard = null;
       if (words.length) {
         ranked.sort(function (a, b) { return b.score - a.score || a.pos - b.pos; });
         var anchor = emptyCard;
         ranked.forEach(function (unit) {
           anchor.insertAdjacentElement("afterend", unit.el);
           anchor = unit.el;
-        });
-        Object.keys(live).forEach(function (id) {
-          live[id].group.classList.remove("ld-topic-primary");
-        });
-        var primaryGiven = false;
-        ranked.forEach(function (unit) {
-          if (!unit.group || primaryGiven) return;
-          unit.group.classList.add("ld-topic-primary");
-          primaryGiven = true;
-          aboveCard = unit.group.previousElementSibling;
-          while (aboveCard && aboveCard.style.display === "none") {
-            aboveCard = aboveCard.previousElementSibling;
-          }
-          if (aboveCard) aboveCard.classList.add("ld-topic-above");
         });
       } else {
         restoreOrder();
@@ -1541,6 +1526,7 @@ window.LimeDOMPages = (function () {
     var style = document.createElement("style");
     style.id = "ld-fn-styles";
     var mono = "font-family:ui-monospace,Menlo,Consolas,monospace";
+    var open = ".ld-stack.ld-fn-open[data-layout]";
     style.textContent = [
       ".ld-fn{font-size:14px;line-height:1.55}",
       ".ld-fn .ld-sechead{white-space:normal;overflow-wrap:anywhere}",
@@ -1566,11 +1552,18 @@ window.LimeDOMPages = (function () {
       ".ld-fn-shared>div{display:grid;gap:10px;padding:2px 14px 14px}",
       ".ld-fn-groups{padding:12px}",
       ".ld-fn-groups>div{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;line-height:1.3}",
-      ".ld-stack[data-layout=columns]>.ld-fn-top{column-span:all;-webkit-column-span:all;margin:0 0 var(--gap)}",
-      ".ld-stack[data-layout=columns]>.ld-fn-top.ld-topic-above{margin-bottom:0}",
-      ".ld-stack[data-layout=grid]>.ld-fn-top{grid-column:1/-1}",
-      ".ld-fn-top-index>*{grid-column:1/-1}",
-      "@media (min-width:981px){.ld-fn-top-index>.ld-radio{grid-column:1}.ld-fn-top-index>.ld-radio+.ld-fn-groups{grid-column:2/-1;align-self:stretch}}",
+      ".ld-fn-top,.ld-fn-left{display:contents}",
+      ".ld-fn-groups{grid-column:1/-1;column-span:all;-webkit-column-span:all}",
+      ".ld-stack[data-layout=columns]>.ld-fn-top .ld-card{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 var(--gap)}",
+      open + "{display:flow-root;column-count:auto;--ld-fn-one:calc((100% - var(--gap)*(var(--cols) - 1))/var(--cols))}",
+      ".ld-topic-group.ld-topic-primary{display:contents}",
+      open + ">.ld-card," + open + ">.ld-fn-top .ld-card," + open + ">.ld-topic-primary>*{margin:0 0 var(--gap)}",
+      "@media (min-width:641px){" +
+        open + " .ld-fn-left," + open + ">.ld-topic-primary>:first-child{display:block;float:left;clear:left;width:var(--ld-fn-one)}" +
+        open + ">:not(.ld-fn-top,.ld-topic-primary)," + open + ">.ld-topic-primary>:not(:first-child){width:var(--ld-fn-one);margin-left:calc(var(--ld-fn-one) + var(--gap))}}",
+      "@media (min-width:981px){" +
+        open + ">.ld-topic-primary>:first-child{clear:none;margin-left:var(--gap)}" +
+        open + ">:not(.ld-fn-top,.ld-topic-primary)," + open + ">.ld-topic-primary>:not(:first-child){margin-left:calc(2*(var(--ld-fn-one) + var(--gap)))}}",
       ".ld-fn-groups a{padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card2);color:var(--text);text-decoration:none}",
       ".ld-fn-groups a:hover{text-decoration:underline}",
       ".ld-fn-groups a:focus-visible{outline:2px solid var(--text);outline-offset:2px}",
@@ -1595,17 +1588,12 @@ window.LimeDOMPages = (function () {
     var search = beginSearch();
     var field = search.field;
     var stack = search.searchCard.parentElement;
-    var top = make("div", "ld-stack ld-fn-top");
-    top.setAttribute("data-layout", "grid");
+    var top = make("div", "ld-fn-top");
     var groupNav = make("nav", "ld-card ld-fn-groups");
     search.searchCard.before(top);
-    top.append(groupNav, search.searchCard);
-    new MutationObserver(function (changes, observer) {
-      var player = stack.querySelector(".ld-radio");
-      if (!player) return;
-      observer.disconnect();
-      top.prepend(player);
-    }).observe(stack, { childList: true });
+    var left = make("div", "ld-fn-left");
+    top.append(groupNav, left);
+    left.append(search.searchCard);
     var baseTitle = document.title;
     var slug = function (id) {
       return norm(id).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -1903,11 +1891,16 @@ window.LimeDOMPages = (function () {
       clearTimeout(settleTimer);
       pending.forEach(host.clear);
       pending = [];
-      Array.prototype.slice.call(stack.children).forEach(function (el) {
-        if (keep.indexOf(el) === -1 && !el.matches(".ld-radio")) LimeDOM.ui.dispose(el);
+      stack.classList.remove("ld-fn-open");
+      Array.prototype.slice.call(stack.children).concat(Array.prototype.slice.call(left.children, 1)).forEach(function (el) {
+        if (keep.indexOf(el) === -1) LimeDOM.ui.dispose(el);
       });
     };
-    var place = function (made) { pending = pending.concat(made.pending); return made.el; };
+    var place = function (made) {
+      pending = pending.concat(made.pending);
+      stack.classList.add("ld-fn-open");
+      return made.el.firstElementChild;
+    };
     var plural = function (n, one, many) { return n + " " + (n === 1 ? one : many || one + "s"); };
     var counted = function (list) {
       var properties = list.filter(function (page) { return page.rec.access; }).length;
@@ -1957,7 +1950,6 @@ window.LimeDOMPages = (function () {
     var showGroups = function (at, typed) {
       if (!at.page && at.words && typed) return;
       setHidden(groupNav, !!at.page);
-      top.classList.toggle("ld-fn-top-index", !at.page);
     };
 
     var showSearch = function (text) {
@@ -1969,7 +1961,8 @@ window.LimeDOMPages = (function () {
         return hasAll(norm(entry.version + " " + (entry.label || "")), result.words);
       });
       entries.forEach(function (entry) {
-        renderCard(logTitle(entry), noteBlocks(entry.notes), opts);
+        var card = renderCard(logTitle(entry), noteBlocks(entry.notes), opts);
+        if (result.full) left.append(card);
       });
       if (result.full) {
         place(result.full.guide ? guideGroup(result.full) : functionGroup(result.full, result.words));
@@ -1992,7 +1985,10 @@ window.LimeDOMPages = (function () {
       var shown = null;
       current = at.key;
       clearView();
-      if (!typed) field.value = at.words || "";
+      if (!typed) {
+        field.value = at.words || "";
+        stack.style.minHeight = "";
+      }
       showIndex(!at.words && !at.page);
       showGroups(at, typed);
       setHidden(home, !at.words && !at.page);
@@ -2005,9 +2001,6 @@ window.LimeDOMPages = (function () {
         search.status.textContent = (at.missing ? "There is no function named " + at.missing + ". " : "") +
           counted(pages) + " and " + plural(guides.length, "guide") + ".";
       }
-      var next = top.nextElementSibling;
-      while (next && next.style.display === "none") next = next.nextElementSibling;
-      top.classList.toggle("ld-topic-above", !!next && next.matches(".ld-topic-primary"));
       document.title = at.page ? at.page.title + " \u00b7 " + baseTitle : baseTitle;
       if (typed) settleTimer = setTimeout(function () { host.offer(pending); }, 300);
       else if (document.readyState === "loading") {
@@ -2051,9 +2044,13 @@ window.LimeDOMPages = (function () {
       else search.status.textContent = counted(pages) + " and " + plural(guides.length, "guide") + ".";
       settleTimer = setTimeout(function () { host.offer(pending); }, 300);
     };
+    stack.style.alignContent = "start";
     var typed = function () {
       var before = field.getBoundingClientRect().top;
+      stack.style.minHeight = Math.ceil(window.scrollY + window.innerHeight -
+        document.documentElement.scrollHeight + stack.offsetHeight + (window.scrollY ? 1 : 0)) + "px";
       typeSearch();
+      if (!field.value.trim()) stack.style.minHeight = "";
       var moved = field.getBoundingClientRect().top - before;
       if (moved) window.scrollBy({ top: moved, behavior: "instant" });
     };
@@ -2069,10 +2066,13 @@ window.LimeDOMPages = (function () {
     show(false);
     window.addEventListener("load", function () {
       var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-      if (target && stack.contains(target)) {
-        target.style.scrollMarginTop = "80px";
-        target.scrollIntoView();
+      if (!target || !stack.contains(target)) return;
+      if (target.getBoundingClientRect().top <= search.searchCard.getBoundingClientRect().top) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        return;
       }
+      target.style.scrollMarginTop = "80px";
+      target.scrollIntoView();
     });
   };
 
