@@ -1,4 +1,4 @@
-# 🌿 LimeDOM.js v0.6.5.3
+# 🌿 LimeDOM.js v0.6.5.4
 
 Updated: 2026-12-25
 
@@ -703,6 +703,10 @@ LimeDOM.nav.begin({ left: [
 
 ## 📜 Changelog (Condensed)
 
+## v0.6.5.4 - 2026-12-25
+- File import fixes: while a file is still being read, a newer file wins and the older result and its error note are dropped — also when the newer file is refused for its size. `onFile` still runs for each file that passes the field's checks. Inside a dialog, results and error notes appear after the form and go when the dialog closes. Over 10,000 chart values from an import show a note with the count instead of a chart; direct `add.chart` and `add.chartfile` keep drawing, and bar charts no longer fail on very long lists. Table mode shows "Empty file" for an empty file and "No data rows" for a header-only CSV.
+- Docs index: category links, then the search box, then the list; a group link clears the search and Back returns to it.
+
 ## v0.6.5.3 - 2026-12-25
 - Docs: every public function has its own container — signature, parameters, return values, errors and its own changelog — followed by its demo in the card directly below. The Docs index starts with a row of group links, and the search card counts functions and properties separately. Guides keep their walkthroughs and link to the containers instead of repeating option tables. The Common field options, Field builders and Cheat Sheet guides are folded into the containers after a fact check; the old Common field options address opens the `form.add.input` container.
 - Docs search opens whole guides without hiding table rows inside them. In the Log, the My links and Image album demos wait behind their Show demo button. The Demo page's router example gained a "Go to Vesper" button that calls `LimeDOM.router.go()` to open the second track.
@@ -715,7 +719,7 @@ LimeDOM.nav.begin({ left: [
 - Release builds now report raw, gzip and Brotli sizes of each exported file automatically — a private build-time report, not a browser tool, with no API and no published numbers.
 
 ## v0.6.5.0 - 2026-12-25
-- The public `LimeDOM.js` is minified automatically when the package is built; the readable development source is kept. No build step for pages that use LimeDOM; API, examples, CSS and player unchanged.
+- The public `LimeDOM.js` is minified automatically when the package is built; the readable source is kept privately and is not part of the package. No build step for pages that use LimeDOM; API, examples, CSS and player unchanged.
 
 ## v0.6.4.1 - 2026-12-24
 - Landscape: landscape windows at least 521px wide and at most 480px tall (a phone held sideways, or a desktop window that short) get a slimmer navbar and page header — the bar drops from 53px to about 39px and content starts about 80px higher. Other sizes are unchanged. CSS only.

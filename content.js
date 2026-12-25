@@ -1706,6 +1706,34 @@ window.LIMEDOM_CONTENT = {
  ],
  "log": [
   {
+   "version": "0.6.5.4",
+   "date": "2026-12-25",
+   "home": [
+    "File imports are more reliable: the newest file wins, results stay inside their dialog, very long lists give a note instead of a chart, and empty files say so. See the Log for the details."
+   ],
+   "notes": [
+    {
+     "text": "A file field with import now keeps only the newest file's result. Choosing a new file while an earlier one is still being read drops the earlier result and its error note, also when the new file is refused, for example for its size. onFile is still called for each file that passes the field's checks, and two files chosen one after the other, each fully read, still give two results.",
+     "topic": "countdown-files"
+    },
+    {
+     "text": "Import inside a dialog now shows its results and error notes inside that dialog, directly after the form, oldest first, and they go when the dialog closes. Fields on the page are unchanged.",
+     "topic": "dialogs-and-notifications"
+    },
+    {
+     "text": "An import of more than 10,000 chart values shows a note with the count instead of an unreadable chart, and repeated words count as one value per different word. LimeDOM.add.chart and LimeDOM.add.chartfile called directly have no limit, and bar charts no longer fail on very long lists.",
+     "topic": "tables-charts"
+    },
+    {
+     "text": "Table mode shows the existing empty-file notes: an empty or blank file shows \"Empty file\" and a header-only CSV shows \"No data rows\", instead of a blank card.",
+     "topic": "countdown-files"
+    },
+    {
+     "text": "The Docs index now shows the category links first, then the search box, then the list; with the player on a wide screen the links sit beside it. The links stay during a search; pressing one clears the search and goes to that group, and Back returns to the search."
+    }
+   ]
+  },
+  {
    "version": "0.6.5.3",
    "date": "2026-12-25",
    "home": [
@@ -1763,7 +1791,7 @@ window.LIMEDOM_CONTENT = {
    ],
    "notes": [
     {
-     "text": "The public LimeDOM.js file is minified automatically when the release package is built. The readable development source is kept; only the exported public file changes. Pages that use LimeDOM need no build step and no new tool: the API, the examples, LimeDOM.css and the player are unchanged. No file sizes are promised; they can change from version to version."
+     "text": "The public LimeDOM.js file is minified automatically when the release package is built. The readable source is kept privately and is not part of the package; only the exported public file changes. Pages that use LimeDOM need no build step and no new tool: the API, the examples, LimeDOM.css and the player are unchanged. No file sizes are promised; they can change from version to version."
     }
    ]
   },
@@ -2958,6 +2986,10 @@ window.LIMEDOM_CONTENT = {
     "Unknown values shapes draw an empty chart."
    ],
    "changelog": [
+    [
+     "0.6.5.4",
+     "Very long lists of values no longer fail to draw."
+    ],
     [
      "0.5.0",
      "Added support for bar charts (LimeDOM.add.chart)."
@@ -5252,7 +5284,10 @@ window.LIMEDOM_CONTENT = {
    "notes": [
     "By the file's name, a .txt with ping-style lines draws ping averages, another .txt shows its first 10 lines, and everything else draws a chart from CSV, TSV or JSON.",
     "TSV is detected by a .tsv name or a text/tab-separated-values MIME type.",
-    "A repeated event for the same selection does not import again, and a browser may not report choosing the very same file again."
+    "A repeated event for the same selection does not import again, and a browser may not report choosing the very same file again. Dropping the same file again does import it again.",
+    "More than 10,000 chart values from an import show a note with the count instead of a chart, and repeated words count as one value per different word. LimeDOM.add.chart and LimeDOM.add.chartfile called directly have no limit and keep drawing.",
+    "Table mode shows \"Empty file\" for an empty or blank file and \"No data rows\" for a header-only CSV, instead of a blank card.",
+    "A page that accepts files from visitors should set maxFileSize and maxTotalSize, so oversized files are refused by validation before anything is read."
    ],
    "params": [
     {
@@ -5365,7 +5400,7 @@ window.LIMEDOM_CONTENT = {
        "type": "true|object",
        "required": false,
        "default": "none",
-       "text": "Read the first new chosen or dropped file at once. It stays selected for validation, values() and FormData, the result is a new card on the page, and nothing is uploaded.",
+       "text": "Read the first new chosen or dropped file at once. It stays selected for validation, values() and FormData, and nothing is uploaded. On the page the result is a new card; inside a dialog it appears directly after the form, oldest first, and goes when the dialog closes. Only the newest file's result is kept: a file chosen while an earlier one is still being read replaces it, also when the newer file is refused, for example for its size.",
        "params": [
         {
          "name": "mode",
@@ -5393,7 +5428,7 @@ window.LIMEDOM_CONTENT = {
          "type": "function",
          "required": false,
          "default": "built-in result",
-         "text": "(file, url). Must be a function; anything else is ignored and the normal import runs. May be async. Owns the URL: call URL.revokeObjectURL(url) when finished."
+         "text": "(file, url). Must be a function; anything else is ignored and the normal import runs. May be async. Owns the URL: call URL.revokeObjectURL(url) when finished. Called instead of the built-in result, for each import whose file passes the field's checks, even when a newer file follows."
         }
        ]
       }
@@ -5410,6 +5445,10 @@ window.LIMEDOM_CONTENT = {
     "If reading or onFile fails, a note says \"Could not load file. See console for details.\" and the error is logged to the console."
    ],
    "changelog": [
+    [
+     "0.6.5.4",
+     "The newest file's result wins while an earlier one is still being read; import results follow their form inside a dialog; more than 10,000 chart values show a note; empty and header-only files show notes."
+    ],
     [
      "0.6.5.2",
      "Gained import, and the removed file picker's work moved into this field."

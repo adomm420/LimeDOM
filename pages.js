@@ -1566,8 +1566,11 @@ window.LimeDOMPages = (function () {
       ".ld-fn-shared>div{display:grid;gap:10px;padding:2px 14px 14px}",
       ".ld-fn-groups{padding:12px}",
       ".ld-fn-groups>div{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;line-height:1.3}",
-      ".ld-stack[data-layout=columns]>.ld-card.ld-fn-groups{column-span:all;-webkit-column-span:all;margin-top:var(--gap)}",
-      ".ld-stack[data-layout=grid]>.ld-fn-groups{grid-column:1/-1}",
+      ".ld-stack[data-layout=columns]>.ld-fn-top{column-span:all;-webkit-column-span:all;margin:0 0 var(--gap)}",
+      ".ld-stack[data-layout=columns]>.ld-fn-top.ld-topic-above{margin-bottom:0}",
+      ".ld-stack[data-layout=grid]>.ld-fn-top{grid-column:1/-1}",
+      ".ld-fn-top-index>*{grid-column:1/-1}",
+      "@media (min-width:981px){.ld-fn-top-index>.ld-radio{grid-column:1}.ld-fn-top-index>.ld-radio+.ld-fn-groups{grid-column:2/-1;align-self:stretch}}",
       ".ld-fn-groups a{padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card2);color:var(--text);text-decoration:none}",
       ".ld-fn-groups a:hover{text-decoration:underline}",
       ".ld-fn-groups a:focus-visible{outline:2px solid var(--text);outline-offset:2px}",
@@ -1592,6 +1595,17 @@ window.LimeDOMPages = (function () {
     var search = beginSearch();
     var field = search.field;
     var stack = search.searchCard.parentElement;
+    var top = make("div", "ld-stack ld-fn-top");
+    top.setAttribute("data-layout", "grid");
+    var groupNav = make("nav", "ld-card ld-fn-groups");
+    search.searchCard.before(top);
+    top.append(groupNav, search.searchCard);
+    new MutationObserver(function (changes, observer) {
+      var player = stack.querySelector(".ld-radio");
+      if (!player) return;
+      observer.disconnect();
+      top.prepend(player);
+    }).observe(stack, { childList: true });
     var baseTitle = document.title;
     var slug = function (id) {
       return norm(id).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -1900,37 +1914,50 @@ window.LimeDOMPages = (function () {
       return plural(list.length - properties, "function") + ", " + plural(properties, "property", "properties");
     };
 
-    var groupLinks = function (cards) {
-      var nav = make("nav", "ld-card ld-fn-groups");
-      nav.setAttribute("aria-label", "Function groups");
-      var row = make("div");
-      nav.append(row);
-      cards.forEach(function (card) {
-        var title = card.querySelector(".ld-sechead").textContent;
-        card.id = "group-" + slug(title);
-        var a = make("a", "", title);
-        a.href = "#" + card.id;
-        row.append(a);
+    var groups = [];
+    pages.forEach(function (page) {
+      var name = page.rec.group;
+      var group = groups.filter(function (g) { return g.name === name; })[0];
+      if (!group) groups.push(group = { name: name, pages: [] });
+      group.pages.push(page);
+    });
+    groups.push({ name: "Guides", pages: guides });
+    groupNav.setAttribute("aria-label", "Function groups");
+    var groupRow = make("div");
+    groupNav.append(groupRow);
+    groups.forEach(function (group) {
+      group.id = "group-" + slug(group.name);
+      var a = make("a", "", group.name);
+      a.href = location.pathname + "#" + group.id;
+      groupRow.append(a);
+      a.addEventListener("click", function (event) {
+        if (!field.value.trim() || event.button || event.metaKey || event.ctrlKey ||
+            event.shiftKey || event.altKey) return;
+        try { history.pushState(null, "", a.href); } catch (error) { return; }
+        event.preventDefault();
+        show(true);
+        var title = group.card.querySelector(".ld-sechead");
+        title.tabIndex = -1;
+        title.focus({ preventScroll: true });
+        group.card.scrollIntoView();
       });
-      cards[0].before(nav);
-      return nav;
-    };
+    });
 
     var showIndex = function (visible) {
       if (visible && !indexCards) {
-        var groups = [];
-        pages.forEach(function (page) {
-          var name = page.rec.group;
-          var group = groups.filter(function (g) { return g.name === name; })[0];
-          if (!group) groups.push(group = { name: name, pages: [] });
-          group.pages.push(page);
+        indexCards = groups.map(function (group) {
+          group.card = listCard(group.name, group.pages);
+          group.card.id = group.id;
+          return group.card;
         });
-        indexCards = groups.map(function (g) { return listCard(g.name, g.pages); });
-        indexCards.push(listCard("Guides", guides));
-        indexCards.unshift(groupLinks(indexCards));
         keep = keep.concat(indexCards);
       }
       (indexCards || []).forEach(function (card) { setHidden(card, !visible); });
+    };
+    var showGroups = function (at, typed) {
+      if (!at.page && at.words && typed) return;
+      setHidden(groupNav, !!at.page);
+      top.classList.toggle("ld-fn-top-index", !at.page);
     };
 
     var showSearch = function (text) {
@@ -1967,6 +1994,7 @@ window.LimeDOMPages = (function () {
       clearView();
       if (!typed) field.value = at.words || "";
       showIndex(!at.words && !at.page);
+      showGroups(at, typed);
       setHidden(home, !at.words && !at.page);
       if (at.words) showSearch(at.words);
       else if (at.page) {
@@ -1977,9 +2005,9 @@ window.LimeDOMPages = (function () {
         search.status.textContent = (at.missing ? "There is no function named " + at.missing + ". " : "") +
           counted(pages) + " and " + plural(guides.length, "guide") + ".";
       }
-      var next = search.searchCard.nextElementSibling;
+      var next = top.nextElementSibling;
       while (next && next.style.display === "none") next = next.nextElementSibling;
-      search.searchCard.classList.toggle("ld-topic-above", !!next && next.matches(".ld-topic-primary,.ld-fn-groups"));
+      top.classList.toggle("ld-topic-above", !!next && next.matches(".ld-topic-primary"));
       document.title = at.page ? at.page.title + " \u00b7 " + baseTitle : baseTitle;
       if (typed) settleTimer = setTimeout(function () { host.offer(pending); }, 300);
       else if (document.readyState === "loading") {
@@ -2017,14 +2045,21 @@ window.LimeDOMPages = (function () {
       current = null;
       clearView();
       showIndex(!text);
+      showGroups({ words: text }, true);
       setHidden(home, !text);
       if (text) showSearch(text);
       else search.status.textContent = counted(pages) + " and " + plural(guides.length, "guide") + ".";
       settleTimer = setTimeout(function () { host.offer(pending); }, 300);
     };
-    field.addEventListener("input", typeSearch);
+    var typed = function () {
+      var before = field.getBoundingClientRect().top;
+      typeSearch();
+      var moved = field.getBoundingClientRect().top - before;
+      if (moved) window.scrollBy({ top: moved, behavior: "instant" });
+    };
+    field.addEventListener("input", typed);
     field.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && field.value) { field.value = ""; typeSearch(); }
+      if (event.key === "Escape" && field.value) { field.value = ""; typed(); }
     });
     window.addEventListener("popstate", function () {
       var at = pageAt();

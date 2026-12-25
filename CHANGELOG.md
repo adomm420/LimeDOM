@@ -8,6 +8,20 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.5.4 - 2026-12-25
+
+### Fixed
+- File import on a file field: while a file is still being read, choosing a newer one drops the older result and its error note — also when the newer file is refused, for example for its size. `onFile` is still called for each file that passes the field's checks. Two files chosen one after the other, each fully read, still give two results.
+- Import inside a dialog shows its results and error notes inside that dialog, directly after the form, oldest first, and they go when the dialog closes. Fields on the page are unchanged.
+- Bar charts no longer fail on very long lists of values (tried with 200,000 and 1,000,000 values; line and pie charts already drew them).
+- `import:{mode:"table"}`: an empty or blank file shows "Empty file" and a header-only CSV shows "No data rows", instead of a blank card.
+
+### Changed
+- Importing more than 10,000 values as a chart shows a short note with the count instead of an unreadable chart ("10001 values are too many for a readable chart. The limit is 10000."). Repeated words count as one value per different word. `LimeDOM.add.chart` and `LimeDOM.add.chartfile` called directly have no limit and keep drawing.
+
+### Docs
+- The Docs index shows the category links first, then the search box, then the list; with the player on a wide screen the links sit beside it. The links stay during a search; pressing one clears the search and goes to that group, and Back returns to the search.
+
 ## v0.6.5.3 - 2026-12-25
 
 ### Docs
@@ -24,10 +38,10 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 ## v0.6.5.2 - 2026-12-25
 
 ### Removed
-- Breaking: `LimeDOM.add.filepicker()` is removed, with no alias or wrapper, together with its private helpers and text keys. Its work moved into the file field. Migration: `LimeDOM.add.filepicker({title:"Drop a file", hint:"CSV or JSON", accept:".csv,.json", mode:"table"})` becomes `LimeDOM.add.form().add.file({label:"Data file", dragDrop:true, dropTitle:"Drop a file", dropHint:"CSV or JSON", accept:".csv,.json", import:{mode:"table"}})`. An `onfile(file, url)` callback becomes `import:{onFile}`, `title2` becomes `import:{title}` and `limit` becomes `import:{limit}`. The old picker read 30 ping lines by default; `import` now reads 20 (`import:{limit}` changes it). The old picker headed results with `title2` or `title`, else "Chart" or "Ping averages"; import now titles charts with the file's name and ping logs "Ping Averages", and `import:{title}` chooses your own.
+- Breaking: `LimeDOM.add.filepicker()` is removed, with no alias or wrapper, together with its private helpers and text keys. Its work moved into the file field. Migration: `LimeDOM.add.filepicker({title:"Drop a file", hint:"CSV or JSON", accept:".csv,.json", mode:"table"})` becomes `LimeDOM.add.form().add.file({label:"Data file", dragDrop:true, dropTitle:"Drop a file", dropHint:"CSV or JSON", accept:".csv,.json", import:{mode:"table"}})`. An `onfile(file, url)` callback becomes `import:{onFile}`, `title2` becomes `import:{title}` and `limit` becomes `import:{limit}`. The old picker read 30 ping lines by default; `import` now reads 20 (`import:{limit}` changes it). The old picker headed results with `title2` or `title`, else "Chart" or "Ping averages"; import now titles charts with the file's name and ping logs "Ping Averages", and `import:{title}` chooses your own. The picker's `.ld-drop` styles are gone from `LimeDOM.css` with it.
 
 ### Added
-- `form.add.file({..., import})`: `import:true` or `import:{mode, title, limit, onFile}` reads the first dropped or chosen file at once. By the file's name, a `.txt` with ping-style lines draws ping averages, another `.txt` shows its first 10 lines, and everything else draws a chart from CSV, TSV or JSON; `mode` (`"chart"`, `"table"`, `"raw"`, `"pinglog"`) fixes the kind. Table mode reads CSV with `data.parseCSV`. The rest of the object goes to the chart. The file stays selected for validation, `values()` and FormData, the result is a new card on the page, and nothing is uploaded.
+- `form.add.file({..., import})`: `import:true` or `import:{mode, title, limit, onFile}` reads the first dropped or chosen file at once. By the file's name, a `.txt` with ping-style lines draws ping averages, another `.txt` shows its first 10 lines, and everything else draws a chart from CSV, TSV or JSON; `mode` (`"chart"`, `"table"`, `"raw"`, `"pinglog"`) fixes the kind. Table mode reads CSV with `data.parseCSV`. The rest of the object goes to the chart. The file stays selected for validation, `values()` and FormData. A chosen file now stays selected, so browsing for the same file again may do nothing, because the browser does not report it; dropping it again, or clearing the field first, imports it again. The result is a new card on the page, and nothing is uploaded.
 
 ### Unchanged
 - `form.add.file` without `import` and all its other options, the stand-alone `LimeDOM.add.file` (a plain native input), `LimeDOM.upload`, `add.chartfile`, `add.chartfilePingLog`, `data.parseCSV`, `data.toCSV` and `data.download`.
@@ -43,7 +57,7 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 ## v0.6.5.0 - 2026-12-25
 
 ### Changed
-- The public LimeDOM.js file is minified automatically when the release package is built. The readable development source is kept; only the exported public file changes. Pages that use LimeDOM need no build step and no new tool: the API, the examples, LimeDOM.css and the player are unchanged. No file sizes are promised; they can change from version to version.
+- The public LimeDOM.js file is minified automatically when the release package is built. The readable source is kept privately and is not part of the package; only the exported public file changes. Pages that use LimeDOM need no build step and no new tool: the API, the examples, LimeDOM.css and the player are unchanged. No file sizes are promised; they can change from version to version.
 
 ## v0.6.4.1 - 2026-12-24
 
@@ -59,7 +73,7 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 - With a language set, numbers and dates in messages, percentages, dates in data tables and data table sorting follow it; a data table sorts in the language it was built with. Numbers in table cells and charts are not reformatted; use `format: v => LimeDOM.language.number(v)`. Data tables built from plain values keep the `Value` and `Col 1` column names, because those are sortable data keys; simple tables translate them.
 - `text()`, `number()`, `date()` and `form.add.actions()` use the language set at the moment they are called. Toasts, dialogs and the image viewer use the language current when they open; everything else keeps the language it was built with.
 - Errors from `data.fetch()` and `upload()` can have a translated `message`; `name`, `status` and `data` never are.
-- Docs: new Translations topic, the offline Another language example scoped to its own card with `lang="lt"`, and a private tests/language.html suite.
+- Docs: new Translations topic, and the offline Another language example scoped to its own card with `lang="lt"`.
 - Docs, Log, Demo and Home: the Show demo control is a green button named after its demo that moves keyboard focus to its Result label; Open in Demo matches it as a real link; the first topic result keeps the page gap to the card above; Result labels sit half a gap above their demos; Home's Try the Demo card shows an Open the Demo button.
 
 ### Fixed
