@@ -259,7 +259,7 @@ Consolidated forms roadmap. The numbers below identify development milestones, n
 - Expired countdowns finish immediately. The navigation wraps on small screens.
 - Use Enter or Space for images and file selection. Arrow keys browse the album and Escape closes it.
 
-### v0.5.3.18 - 2025-09-18 (website)
+## v0.5.3.18 - 2025-09-18 (website)
 - Added local link cards, rendering in the main landmark and a shared version indicator.
 
 ## v0.5.3.10 - 2025-09-12 (Stable)
@@ -287,19 +287,19 @@ Consolidated forms roadmap. The numbers below identify development milestones, n
 - Extended Light Scheme palette (cards, borders, notes, tables).
 - Charts partially updated but still dark background.
 
-## v0.5.2.7 - 2025-09-08
+## v0.5.2.7 - 2025-09-09
 - Introduced **theme-aware charts** (bar + pie use `chartColors()`).
 - Charts now redraw on theme change events.
 - Initial chart CSS variables (`--chart-bg`, `--chart-axis`, `--chart-text`) referenced.
 - Bug: variables not yet present in CSS, fallback kept them dark.
 
-## v0.5.2.6 - 2025-09-07
+## v0.5.2.6 - 2025-09-09
 - Fixed Light Scheme palette (better contrast for `add.copy`, buttons, tables, notes).
 - Explicit background/text colors for all components.
 - Navbar section added in CSS (generic `.btn` styling).
 - First time scheme button hover rules introduced.
 
-## v0.5.2.5 - 2025-09-05 (Stable base at the time)
+## v0.5.2.5 - 2025-09-09 (Stable base at the time)
 - Reset baseline: full working demo, charts, copy, notes, filepicker.
 - First clean Light/Dark palette separation.
 - Stable reference point after experimental builds.

@@ -748,6 +748,17 @@ LimeDOM.nav.begin({ left: [
 - Topic search: clearing or escaping a search now restores every hidden table row on plain cards. Search results show up to three live demos; when the search changes, waiting demos take any free places and the rest keep their Show demo button.
 - Docs, Log, Demo and Home: Show demo becomes a named green button that keeps keyboard focus on its result; gaps between search-result blocks follow the page gap.
 
+## v0.6.3.0 - 2026-12-23
+- Added `LimeDOM.add.load(source, build, opts)`, one wrapper for loading, empty and error states with Retry, and `LimeDOM.data.fetch(url, {as, timeout, signal})`, which rejects every failure with a clear message.
+- A combobox can search a server: `options` may be a function `(text, {signal})`. A failed search can be tried again and never locks the form.
+- The navbar sticks to the top of the window. Docs and Log searches group each topic into one card with its rules, example and live result.
+- `load` is an `add` name now, so a component of your own cannot use it.
+
+## v0.6.2.0 - 2026-12-23
+- Added `LimeDOM.router(routes, {title})`: pages without reloading, with addresses such as `#/tracks/42?sort=plays` that work on any static host.
+- Leaving a page cleans up everything in it. Focus, the browser tab title and Back and Forward scrolling are handled.
+- Added `LimeDOM.add.link(label, address, {newTab})`, and nav items accept `href`. The word `link` cannot be used as a component name.
+
 ## v0.6.1.0 - 2026-12-23
 - Added `LimeDOM.component(name, build)` and `LimeDOM.add[name](props)` for reusable pieces with `{el, update, remove}` and builder-defined methods.
 - Plain tables keep words and numbers whole and scroll sideways when too wide; link cards drop a site icon that fails to load; `LimeDOM.ui.dispose()` logs a failing cleanup and continues.
@@ -825,7 +836,7 @@ LimeDOM.nav.begin({ left: [
 - Expired countdowns finish immediately. The navigation wraps on small screens.
 - Use Enter or Space for images and file selection. Arrow keys browse the album and Escape closes it.
 
-### v0.5.3.18 - 2025-09-18 (website)
+## v0.5.3.18 - 2025-09-18 (website)
 - Added local link cards, rendering in the main landmark and a shared version indicator.
 
 ## v0.5.3.10 - 2025-09-12 (Stable)
@@ -833,34 +844,71 @@ LimeDOM.nav.begin({ left: [
 - Charts: Theme-aware via CSS vars (`--chart-bg`, `--chart-axis`, `--chart-text`), auto blend dark/light.
 - Synced files: LimeDOM.js, LimeDOM.css, demo.html.
 
-### v0.5.3.9 - 2025-09-10 (Stable)
+## v0.5.3.9 - 2025-09-10 (Stable)
 - Improved Light Scheme palette (softer backgrounds, better text contrast).
 - Theme-aware charts (`drawBarChart`, `drawPieChart` use `--chart-*` CSS vars).
 - Scheme toggle button fixed with `.btn-invert` theme-appropriate base and soft hover states.
 - Navbar hover + theme switch visuals tuned.
 
-### v0.5.3.8 - 2025-09-09 (Stable)
+## v0.5.3.8 - 2025-09-09 (Stable)
 - Introduced `LimeDOM.nav.begin()` navbar.
 - Added Dark/Light scheme toggle.
 - Extended Light Scheme palette.
 - Charts partially updated but background remained dark.
 
-### v0.5.2.7 - 2025-09-08
+## v0.5.2.7 - 2025-09-09
 - Added theme-aware chart rendering via `chartColors()`.
 - Charts redraw on theme toggle.
 - Bug: CSS vars missing, charts still dark.
 
-### v0.5.2.6 - 2025-09-07
+## v0.5.2.6 - 2025-09-09
 - Fixed Light Scheme palette (copy buttons, notes, tables readable).
 - Explicit background/text for all components.
 - Added navbar CSS section, `.btn` styling.
 - First scheme toggle hover rules.
 
-### v0.5.2.5 - 2025-09-05 (Stable)
+## v0.5.2.5 - 2025-09-09 (Stable base at the time)
 - Reset baseline with Light/Dark palettes and working demo.
 
-### v0.5.2.1 - 2025-09-09 (Stable)
+## v0.5.2.1 - 2025-09-09 (Stable)
 - Build numbering introduced as regression tracker.
+
+## v0.5.2 - 2025-09-08 (Stable)
+- Added `LimeDOM.add.pie()` pie charts (labels outside + values inside).
+- Overlay navigation restricted to image bounds, with smart cursor (`w-resize` / `e-resize`).
+- Simplified webpage cards (favicon + title + description).
+- Restored filepicker styling (dashed border, centered text, hover highlight).
+- Removed duplicate chart titles (canvas handles titles only).
+- Cleaned CSS (removed old nav rules).
+- Unified global chart palette (`LimeDOM.palette`).
+
+## v0.5.0 - 2025-09-06
+- Added support for tables (`LimeDOM.add.table`).
+- Added support for bar charts (`LimeDOM.add.chart`).
+- Filepicker introduced with auto-detect for CSV/TSV/JSON and Ping-Check logs.
+- Inline CSV/JSON supported via `add.chartfile`.
+
+## v0.4.9 - 2025-09-01
+- Improved `webpage()` fallback: clean hostname used if metadata fails.
+
+## v0.4.8 - 2025-08-28
+- Added `add.images()` gallery with fullscreen overlay + ←/→ navigation.
+- Alt text defaults to filename if omitted.
+- Navigation clamped (no wrap-around).
+
+## v0.4.7 - 2025-08-25
+- Restored rich webpage cards.
+- Added `add.image()` single image overlay with Esc/backdrop close.
+
+## v0.4.5 - 2025-08-20
+- Renamed `tab.*` → `add.title` / `add.subtitle`.
+- Removed duplicate `clicktocopy`.
+
+## v0.4.4 - 2025-08-18
+- Added API reference section in banner.
+
+## v0.4.3 - 2025-08-17
+- Introduced `"columns"` masonry layout mode.
 
 ---
 

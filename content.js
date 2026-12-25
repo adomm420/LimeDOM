@@ -2318,6 +2318,14 @@ window.LIMEDOM_CONTENT = {
    ]
   },
   {
+   "version": "0.5.3.18",
+   "date": "2025-09-18",
+   "label": "website",
+   "notes": [
+    "Added local link cards, rendering in the main landmark and a shared version indicator."
+   ]
+  },
+  {
    "version": "0.5.3.10",
    "date": "2025-09-12",
    "label": "Stable",
@@ -2365,7 +2373,7 @@ window.LIMEDOM_CONTENT = {
   },
   {
    "version": "0.5.2.7",
-   "date": "2025-09-08",
+   "date": "2025-09-09",
    "notes": [
     {
      "text": "Theme-aware chart rendering via chartColors(); redraw on theme toggle; vars missing at this stage.",
@@ -2375,15 +2383,15 @@ window.LIMEDOM_CONTENT = {
   },
   {
    "version": "0.5.2.6",
-   "date": "2025-09-07",
+   "date": "2025-09-09",
    "notes": [
     "Fixed Light palette; explicit colors; navbar CSS + .btn styling; initial toggle hover rules."
    ]
   },
   {
    "version": "0.5.2.5",
-   "date": "2025-09-05",
-   "label": "Stable",
+   "date": "2025-09-09",
+   "label": "Stable base at the time",
    "notes": [
     "Reset baseline with Light/Dark palettes and working demo."
    ]
@@ -2394,6 +2402,76 @@ window.LIMEDOM_CONTENT = {
    "label": "Stable",
    "notes": [
     "Build numbering introduced as regression tracker."
+   ]
+  },
+  {
+   "version": "0.5.2",
+   "date": "2025-09-08",
+   "label": "Stable",
+   "notes": [
+    "Added LimeDOM.add.pie() pie charts (labels outside + values inside).",
+    "Overlay navigation restricted to image bounds, with smart cursor (w-resize / e-resize).",
+    "Simplified webpage cards (favicon + title + description).",
+    "Restored filepicker styling (dashed border, centered text, hover highlight).",
+    "Removed duplicate chart titles (canvas handles titles only).",
+    "Cleaned CSS (removed old nav rules).",
+    "Unified global chart palette (LimeDOM.palette)."
+   ]
+  },
+  {
+   "version": "0.5.0",
+   "date": "2025-09-06",
+   "notes": [
+    "Added support for tables (LimeDOM.add.table).",
+    "Added support for bar charts (LimeDOM.add.chart).",
+    "Filepicker introduced with auto-detect for CSV/TSV/JSON and Ping-Check logs.",
+    "Inline CSV/JSON supported via add.chartfile."
+   ]
+  },
+  {
+   "version": "0.4.9",
+   "date": "2025-09-01",
+   "notes": [
+    "Improved webpage() fallback: clean hostname used if metadata fails."
+   ]
+  },
+  {
+   "version": "0.4.8",
+   "date": "2025-08-28",
+   "notes": [
+    "Added add.images() gallery with fullscreen overlay + ←/→ navigation.",
+    "Alt text defaults to filename if omitted.",
+    "Navigation clamped (no wrap-around)."
+   ]
+  },
+  {
+   "version": "0.4.7",
+   "date": "2025-08-25",
+   "notes": [
+    "Restored rich webpage cards.",
+    "Added add.image() single image overlay with Esc/backdrop close."
+   ]
+  },
+  {
+   "version": "0.4.5",
+   "date": "2025-08-20",
+   "notes": [
+    "Renamed tab.* → add.title / add.subtitle.",
+    "Removed duplicate clicktocopy."
+   ]
+  },
+  {
+   "version": "0.4.4",
+   "date": "2025-08-18",
+   "notes": [
+    "Added API reference section in banner."
+   ]
+  },
+  {
+   "version": "0.4.3",
+   "date": "2025-08-17",
+   "notes": [
+    "Introduced \"columns\" masonry layout mode."
    ]
   }
  ],
