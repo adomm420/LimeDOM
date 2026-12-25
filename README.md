@@ -1,4 +1,4 @@
-# 🌿 LimeDOM.js v0.6.5.8
+# 🌿 LimeDOM.js v0.6.5.10
 
 Updated: 2026-12-25
 
@@ -704,6 +704,12 @@ LimeDOM.nav.begin({ left: [
 
 ## 📜 Changelog (Condensed)
 
+## v0.6.5.10 - 2026-12-25
+- Every version title in the Log, the changelog and the README is written the same way.
+
+## v0.6.5.9 - 2026-12-25
+- Home, About and Log no longer load the function reference, which only Docs shows. A search in the Log also finds guides by their title.
+
 ## v0.6.5.8 - 2026-12-25
 - Link cards show the path of their address, such as "adomm420/Ping-Monitor", when no title can be looked up. New `add.webpage(url, {title, description})` shows your own text without a lookup. GitHub users and repositories are read from GitHub's public API. Titles that were found are kept in the browser for 7 days.
 
@@ -804,56 +810,56 @@ LimeDOM.nav.begin({ left: [
 ## v0.5.3.23 - 2026-12-17
 - LimeDOM Radio now fits in one card alongside the other page content. The standalone player keeps its original layout.
 
-## v0.5.3.22 — 2026-12-17
+## v0.5.3.22 - 2026-12-17
 - Radio saves Play before loading and stops the timer while paused. Open the radio in a new tab to keep listening through page refreshes.
 
-## v0.5.3.21 — 2026-12-17
+## v0.5.3.21 - 2026-12-17
 - LimeDOM Radio remembers listening and mute in this tab. Reloading rejoins the live loop when allowed. Pause keeps it silent.
 
-## v0.5.3.20 — 2026-12-17
+## v0.5.3.20 - 2026-12-17
 - LimeDOM Radio now loops one track in the standalone player and on all five static pages.
 - Playback starts at 10% volume. Pause stops listening and Play rejoins the current point in the loop.
 
-## v0.5.3.19 — 2026-12-17
+## v0.5.3.19 - 2026-12-17
 - CSV, TSV and JSON imports check file names and types and report invalid chart values.
 - Expired countdowns finish immediately. The navigation wraps on small screens.
 - Use Enter or Space for images and file selection. Arrow keys browse the album and Escape closes it.
 
-### v0.5.3.18 — 2025-09-18 (website)
+### v0.5.3.18 - 2025-09-18 (website)
 - Added local link cards, rendering in the main landmark and a shared version indicator.
 
-## v0.5.3.10 — 2025-09-12 (Stable)
+## v0.5.3.10 - 2025-09-12 (Stable)
 - Images: Album mode default (single preview → overlay). Use `{ grid: true }` for thumbnails.
 - Charts: Theme-aware via CSS vars (`--chart-bg`, `--chart-axis`, `--chart-text`), auto blend dark/light.
 - Synced files: LimeDOM.js, LimeDOM.css, demo.html.
 
-### v0.5.3.9 — 2025-09-10 (Stable)
+### v0.5.3.9 - 2025-09-10 (Stable)
 - Improved Light Scheme palette (softer backgrounds, better text contrast).
 - Theme-aware charts (`drawBarChart`, `drawPieChart` use `--chart-*` CSS vars).
 - Scheme toggle button fixed with `.btn-invert` theme-appropriate base and soft hover states.
 - Navbar hover + theme switch visuals tuned.
 
-### v0.5.3.8 — 2025-09-09 (Stable)
+### v0.5.3.8 - 2025-09-09 (Stable)
 - Introduced `LimeDOM.nav.begin()` navbar.
 - Added Dark/Light scheme toggle.
 - Extended Light Scheme palette.
 - Charts partially updated but background remained dark.
 
-### v0.5.2.7 — 2025-09-08
+### v0.5.2.7 - 2025-09-08
 - Added theme-aware chart rendering via `chartColors()`.
 - Charts redraw on theme toggle.
 - Bug: CSS vars missing, charts still dark.
 
-### v0.5.2.6 — 2025-09-07
+### v0.5.2.6 - 2025-09-07
 - Fixed Light Scheme palette (copy buttons, notes, tables readable).
 - Explicit background/text for all components.
 - Added navbar CSS section, `.btn` styling.
 - First scheme toggle hover rules.
 
-### v0.5.2.5 — 2025-09-05 (Stable)
+### v0.5.2.5 - 2025-09-05 (Stable)
 - Reset baseline with Light/Dark palettes and working demo.
 
-### v0.5.2.1 — 2025-09-09 (Stable)
+### v0.5.2.1 - 2025-09-09 (Stable)
 - Build numbering introduced as regression tracker.
 
 ---

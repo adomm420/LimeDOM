@@ -145,7 +145,7 @@ window.LimeDOMPages = (function () {
   };
 
   var logTitle = function (entry) {
-    var title = "v" + entry.version + " " + (entry.sep || "·") + " " + entry.date;
+    var title = "v" + entry.version + " · " + entry.date;
     if (entry.label) title += " (" + entry.label + ")";
     return title;
   };
@@ -1307,7 +1307,8 @@ window.LimeDOMPages = (function () {
     var scoreOfTopic = function (topic, words) {
       if (!words.length) return 0;
       var inHead = words.every(function (w) {
-        return topic.demoHead.indexOf(w) !== -1 || topic.logHead.indexOf(w) !== -1;
+        return topic.title.indexOf(w) !== -1 || topic.demoHead.indexOf(w) !== -1 ||
+          topic.logHead.indexOf(w) !== -1;
       });
       if (inHead) return 3;
       var inText = words.every(function (w) {
@@ -1465,6 +1466,7 @@ window.LimeDOMPages = (function () {
           return !(b && b.type === "code" && entry.call && b.text === entry.call);
         }),
         source: norm(sourceText),
+        title: norm(entry.title),
         demoHead: norm(demos.map(function (d) {
           return d.title + " " + (d.words || []).join(" ");
         }).join(" ")),
