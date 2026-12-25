@@ -8,6 +8,19 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.5.8 - 2026-12-25
+
+### Link cards
+- `LimeDOM.add.webpage()` starts with the path of the address, so `github.com/adomm420/Ping-Monitor` shows "adomm420/Ping-Monitor" instead of "github.com". A bare domain still shows the domain.
+- New options: `LimeDOM.add.webpage(url, {title, description})` shows your own text. With a title, the title and description are not looked up.
+- GitHub users and repositories are read from GitHub's own public API (`api.github.com`), without a key or cookies, so their cards show the live name and description. Other sites still go through `api.microlink.io`.
+- Titles that were looked up stay in the browser for 7 days, for at most 50 addresses, in `localStorage` under `ld-previews`. Failed lookups are not kept, and cards with the same address share one request.
+- After GitHub or the preview service reports its limit, it is not asked again until the page is loaded again, or until the time it gives, at most 24 hours.
+- The accessible name of a card holds its title and its domain, not only the domain.
+
+### Fixes
+- LimeDOM starts when the browser blocks storage. Before, it stopped while reading the saved theme.
+
 ## v0.6.5.7 - 2026-12-25
 
 ### Docs

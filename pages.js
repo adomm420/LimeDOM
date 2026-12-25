@@ -253,7 +253,10 @@ window.LimeDOMPages = (function () {
       LimeDOM.add.webpage("github.com/adomm420");
       LimeDOM.add.webpage("github.com/adomm420/Ping-Monitor");
       LimeDOM.add.webpage("github.com/adomm420/YT-Zoom");
-      LimeDOM.add.webpage("linktr.ee/adomm420");
+      LimeDOM.add.webpage("linktr.ee/adomm420", {
+        title: "adomm420 Official: TikTok, Instagram, X, Twitch, Threads | Linktree",
+        description: "Gamer, programmer, developer"
+      });
       LimeDOM.end();
       }
     },
@@ -2116,7 +2119,9 @@ window.LimeDOMPages = (function () {
       if (!entry.home) return;
       renderCard(logTitle(entry), noteBlocks(entry.home), opts);
     });
-    (home.links || []).forEach(function (url) { LimeDOM.add.webpage(url); });
+    (home.links || []).forEach(function (link) {
+      LimeDOM.add.webpage(link && link.url || link, link);
+    });
   };
 
   var about = function (data, opts) {

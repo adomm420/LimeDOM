@@ -1,4 +1,4 @@
-# 🌿 LimeDOM.js v0.6.5.7
+# 🌿 LimeDOM.js v0.6.5.8
 
 Updated: 2026-12-25
 
@@ -38,7 +38,7 @@ In Multiple files, drop two files and browse for a third. Use Tab and Enter to m
 
 - 🌐 **Webpage Cards**
   - Auto-fetch title + description + favicon
-  - Graceful fallback if metadata fails (uses branding + hostname)
+  - Graceful fallback if metadata fails (uses the path of the address, or the domain)
 
 - 📝 **Notes & Quotes**
   - Simple styled blocks for text or citations
@@ -172,7 +172,7 @@ LimeDOM.end();
 
 ### Content
 
-A webpage card drops its site icon when the icon fails to load.
+A webpage card drops its site icon when the icon fails to load. For a GitHub user or repository it reads the title and description from api.github.com, which receives the name and allows 60 requests an hour. For any other site's page it asks api.microlink.io, which receives the full address and has a daily limit. Give a `title` to show your own text without that request. Titles that were found stay in the browser for 7 days, for at most 50 addresses (`localStorage`, key `ld-previews`).
 ```js
 // Copy buttons
 LimeDOM.add.copy(value);
@@ -180,6 +180,7 @@ LimeDOM.add.copy(label, value);
 
 // Webpage preview cards
 LimeDOM.add.webpage("urlLike");
+LimeDOM.add.webpage("example.com/page", {title: "My page", description: "Shown below the title"});
 
 // Notes & Quotes
 LimeDOM.add.note("Some text here...");
@@ -702,6 +703,9 @@ LimeDOM.nav.begin({ left: [
 ---
 
 ## 📜 Changelog (Condensed)
+
+## v0.6.5.8 - 2026-12-25
+- Link cards show the path of their address, such as "adomm420/Ping-Monitor", when no title can be looked up. New `add.webpage(url, {title, description})` shows your own text without a lookup. GitHub users and repositories are read from GitHub's public API. Titles that were found are kept in the browser for 7 days.
 
 ## v0.6.5.7 - 2026-12-25
 - Docs and Log: every card is one column wide. On wide screens a function shows its search, description and demo side by side.

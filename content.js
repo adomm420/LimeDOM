@@ -174,6 +174,10 @@ window.LIMEDOM_CONTENT = {
     },
     {
      "type": "code",
+     "text": "LimeDOM.add.webpage(\"github.com/adomm420/LimeDOM\", { title: \"LimeDOM.js\", description: \"The source code\" });   // your own text, no lookup"
+    },
+    {
+     "type": "code",
      "text": "// Notes & Quotes"
     },
     {
@@ -1706,6 +1710,28 @@ window.LIMEDOM_CONTENT = {
  ],
  "log": [
   {
+   "version": "0.6.5.8",
+   "date": "2026-12-25",
+   "home": [
+    "Link cards show a useful title, such as adomm420/Ping-Monitor, also when no title can be looked up."
+   ],
+   "notes": [
+    {
+     "text": "A link card now starts with the path of its address, so a GitHub link shows adomm420/Ping-Monitor instead of github.com. LimeDOM.add.webpage(address, {title, description}) shows your own text and looks nothing up.",
+     "topic": "content"
+    },
+    {
+     "text": "Titles that were looked up stay in the browser for 7 days, for at most 50 addresses. Cards with the same address share one request, and after a service reports its limit it is asked no more until that limit ends. Screen readers hear the title of each card, not only its domain.",
+     "topic": "content"
+    },
+    {
+     "text": "GitHub users and repositories are now read from GitHub's own public API, so their cards show the live name and description. No key or cookie is sent.",
+     "topic": "content"
+    },
+    "LimeDOM starts when the browser blocks storage. Before, it stopped while reading the saved theme."
+   ]
+  },
+  {
    "version": "0.6.5.7",
    "date": "2026-12-25",
    "home": [
@@ -2496,8 +2522,16 @@ window.LIMEDOM_CONTENT = {
   ],
   "links": [
    "github.com/adomm420",
-   "linktr.ee/adomm420",
-   "adomm420.eu"
+   {
+    "url": "linktr.ee/adomm420",
+    "title": "adomm420 Official: TikTok, Instagram, X, Twitch, Threads | Linktree",
+    "description": "Gamer, programmer, developer"
+   },
+   {
+    "url": "adomm420.eu",
+    "title": "@adomm420",
+    "description": "@adomm420 Projects and Social Media Links"
+   }
   ]
  },
  "about": [
@@ -2526,7 +2560,7 @@ window.LIMEDOM_CONTENT = {
     },
     {
      "type": "note",
-     "text": "🌐 Webpage Cards — Auto title/description/favicon; graceful fallback to branding + hostname."
+     "text": "🌐 Webpage Cards — Auto title/description/favicon; graceful fallback to the path or domain of the address."
     },
     {
      "type": "note",
@@ -2863,13 +2897,14 @@ window.LIMEDOM_CONTENT = {
    "id": "LimeDOM.add.webpage",
    "group": "Content builders",
    "purpose": "A link preview card.",
-   "signature": "LimeDOM.add.webpage(urlLike: string): HTMLElement",
+   "signature": "LimeDOM.add.webpage(urlLike: string, options?: object): HTMLElement",
    "description": [
     "Adds a card that previews an address: a URL, a bare domain or a local path. Another origin's page opens in a new tab; a same-origin address opens in the same tab. Anything that is neither a web, mail, tel or ftp address nor a safe same-site path shows a card with no link, such as javascript: or data:.",
-    "The favicon is requested for every address; for another origin's http(s) page the title and description are looked up too. Failures are silent."
+    "The title starts as the path of the address, such as adomm420/Ping-Monitor for github.com/adomm420/Ping-Monitor, or as the domain when there is no path. A local name is shown as written. For another origin's http(s) page the title and description are then looked up, unless you give a title. A GitHub user or repository is read from api.github.com, any other page through api.microlink.io. If the lookup fails, the first title stays. The favicon is requested for every address.",
+    "Titles that were found are kept in the visitor's browser for 7 days, for the latest 50 addresses, in localStorage under ld-previews. Failed lookups are never kept. When GitHub or Microlink answers that its limit is reached, that service is not asked again until the page is loaded again, or until the time it gives, at most 24 hours."
    ],
    "cautions": [
-    "Contacts outside services. The favicon comes from Google's favicon service for every address, including same-origin and local paths; it receives the host name only. For another origin's http(s) page, api.microlink.io looks up the title and description, and receives the full address. The demo therefore runs only when the reader presses Show demo."
+    "Contacts outside services. The favicon comes from Google's favicon service for every address, including same-origin and local paths; it receives the host name only. For a GitHub user or repository, api.github.com receives its name, without a key or cookies, and allows 60 requests an hour. For any other page of another origin, api.microlink.io receives the full address and has a daily limit. A title may therefore not arrive; give title to show your own text without that request. The demo runs only when the reader presses Show demo."
    ],
    "params": [
     {
@@ -2878,6 +2913,29 @@ window.LIMEDOM_CONTENT = {
      "required": true,
      "default": "",
      "text": "A URL, bare domain or local path."
+    },
+    {
+     "name": "options",
+     "type": "object",
+     "required": false,
+     "default": "{}",
+     "text": "Your own text for the card.",
+     "params": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": false,
+       "default": "",
+       "text": "The title, as plain text. When given, the title and description are not looked up. An empty title counts as not given."
+      },
+      {
+       "name": "description",
+       "type": "string",
+       "required": false,
+       "default": "",
+       "text": "The line below the title, as plain text. It is kept when a title is looked up. Hidden on screens up to 520 px wide, like every description."
+      }
+     ]
     }
    ],
    "returns": "The card, in every case, also inside a section.",
@@ -2889,6 +2947,10 @@ window.LIMEDOM_CONTENT = {
     [
      "0.5.8.0",
      "Security: add.webpage() shows javascript:, data: and other unsafe addresses as plain text instead of a link."
+    ],
+    [
+     "0.6.5.8",
+     "Added the title and description options. Without them the card starts with the path of the address, reads GitHub users and repositories from GitHub, keeps titles it has found for 7 days, and stops asking a service when its limit is reached."
     ]
    ],
    "demo": "my-links",
