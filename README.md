@@ -1,6 +1,6 @@
-# 🌿 LimeDOM.js v0.6.4.1
+# 🌿 LimeDOM.js v0.6.5.3
 
-Updated: 2026-12-24
+Updated: 2026-12-25
 
 **LimeDOM.js** is a minimal-effort JavaScript framework for building neat, responsive HTML UIs.  
 It comes with a tiny API for creating dashboards, config boards, and UI elements — all without external dependencies.
@@ -73,7 +73,7 @@ In Multiple files, drop two files and browse for a third. Use Tab and Enter to m
   - Use `form.add.file()` to keep files with a form. Preview, reorder and remove them before submitting.
   - See [Multiple files](#drag-and-drop-with-formaddfile) for a working example and defaults.
 
-- 📂 **File Picker**
+- 📂 **File import**
   - Drop or browse for one file to import immediately.
   - Auto-detects CSV/TSV/JSON → charts
   - Detects Ping-Check logs → average ping chart
@@ -200,8 +200,8 @@ LimeDOM.add.pie(values,   { title, height, showLabels, showValues, palette });
 // Countdown
 LimeDOM.add.countdown(Date.now() + 60000, { title: "One minute timer" });
 
-// File picker
-LimeDOM.add.filepicker({ title: "Drop a file", hint: "CSV/JSON/TSV or Ping log" });
+// File import
+LimeDOM.add.form().add.file({ label: "Data file", dragDrop: true, accept: ".csv,.tsv,.json,.txt", import: true });
 ```
 
 ### Forms
@@ -233,13 +233,13 @@ Each form owns its fields. You can call `form.add` after `LimeDOM.end()`. At the
 | `select`, `radioGroup` | Supply `options` as strings or objects with `label`, `value`, `disabled` and `selected`. Returns the select or the element with role radiogroup. |
 | `checkbox`, `switch` | Returns a checkbox. Use `checked` for state and `value` for the native submission token. |
 | `range` | Returns a slider. Set `min`, `max`, `step` and `showValue`. |
-| `file` | Native file control. Use `multiple:true` and `dragDrop:true` for a drop zone. See [file options](#drag-and-drop-with-formaddfile). The existing `LimeDOM.add.filepicker()` still imports files immediately. |
+| `file` | Native file control. Use `multiple:true` and `dragDrop:true` for a drop zone, and `import:true` to read the first file at once. See [file options](#drag-and-drop-with-formaddfile). |
 | `combobox` | Searchable dropdown for one choice. Takes the same options as `select`. See [searchable choice](#searchable-choice). |
 | `output` | Returns a display-only output. Use `for` to link one or more control IDs. |
 | `fieldset` | Returns `{el, add}`. Add children with the group's own builders. Use `legend` and `disabled`. |
 | `actions` | Returns the button row. Supply `submit` and `reset` labels, or extra `buttons` with `label` and `onClick`. |
 
-Use these builders on `form.add` inside a form. The same field builders (`input`, `textarea`, `select`, `checkbox`, `switch`, `radioGroup`, `range`, `file`, `output`) and `actions` are also available on `LimeDOM.add` for standalone fields (mounted in the current section or card). `LimeDOM.add.filepicker()` remains the separate file importer. `fieldset` and `repeat` are available on `form.add` / fieldset containers. Supply a visible `label` or `ariaLabel` and optional `help`. Give each submitted field a `name`. For value edits, `onInput` and `onChange` receive the current value and control context.
+Use these builders on `form.add` inside a form. The same field builders (`input`, `textarea`, `select`, `checkbox`, `switch`, `radioGroup`, `range`, `file`, `output`) and `actions` are also available on `LimeDOM.add` for standalone fields (mounted in the current section or card). `fieldset` and `repeat` are available on `form.add` / fieldset containers. Supply a visible `label` or `ariaLabel` and optional `help`. Give each submitted field a `name`. For value edits, `onInput` and `onChange` receive the current value and control context.
 
 - **Read** with `form.values()`. Text, typed inputs, single selects and radio choices use strings. A lone checkbox uses a boolean. Repeated text names, checkbox groups and multiple selects give arrays. A file gives a File or null and multiple files give an array. Disabled and unnamed controls and outputs are omitted.
 - **Update** with `form.setValues({day:"Friday"})`. Only supplied names change. No synthetic input events fire. For file fields, `setValues()` can clear a selection but cannot populate it. Use `form.reset()` to restore `defaultValue` and `defaultChecked`, falling back to initial values.
@@ -515,8 +515,8 @@ files.add.actions({submit:"Preview",reset:true});
   Invalid selections remain available for correction and block submission.
   Use resetField("attachments") or setValues({attachments:null}) to clear.
 - The enhanced field uses DataTransfer. Browsers without its constructor
-  retain the native picker. No automatic upload. The standalone
-  LimeDOM.add.filepicker() still imports one file immediately.
+  retain the native picker. No automatic upload. Give the field
+  `import:true` to read the first file at once.
 
 ### Validation, files and submission
 
@@ -674,7 +674,7 @@ stop();
 ```
 
 - Charts and countdowns stop by themselves once they are removed from the page. `LimeDOM.ui.dispose(element)` cleans up a whole section straight away. Do not reuse the element afterwards.
-- A filepicker `onfile(file, url)` callback owns the URL it receives. Call `URL.revokeObjectURL(url)` when you have finished with it.
+- A file field's `import` `onFile(file, url)` callback owns the URL it receives. Call `URL.revokeObjectURL(url)` when you have finished with it.
 
 ### Navbar
 ```js
@@ -702,6 +702,20 @@ LimeDOM.nav.begin({ left: [
 ---
 
 ## 📜 Changelog (Condensed)
+
+## v0.6.5.3 - 2026-12-25
+- Docs: every public function has its own container — signature, parameters, return values, errors and its own changelog — followed by its demo in the card directly below. The Docs index starts with a row of group links, and the search card counts functions and properties separately. Guides keep their walkthroughs and link to the containers instead of repeating option tables. The Common field options, Field builders and Cheat Sheet guides are folded into the containers after a fact check; the old Common field options address opens the `form.add.input` container.
+- Docs search opens whole guides without hiding table rows inside them. In the Log, the My links and Image album demos wait behind their Show demo button. The Demo page's router example gained a "Go to Vesper" button that calls `LimeDOM.router.go()` to open the second track.
+
+## v0.6.5.2 - 2026-12-25
+- Breaking: `LimeDOM.add.filepicker()` is removed; its work moved into the file field. Old `add.filepicker({title, hint, accept, mode})` becomes `add.form().add.file({label, dragDrop:true, dropTitle, dropHint, accept, import:{mode}})`; `onfile` becomes `import:{onFile}`, `title2` becomes `import:{title}`, `limit` becomes `import:{limit}`.
+- New `import` option on `form.add.file`: reads the first dropped or chosen file at once (chart, table, raw text or ping averages), the file stays selected, nothing is uploaded. `LimeDOM.add.file` (plain native input), `LimeDOM.upload`, `add.chartfile` and `add.chartfilePingLog` are unchanged.
+
+## v0.6.5.1 - 2026-12-25
+- Release builds now report raw, gzip and Brotli sizes of each exported file automatically — a private build-time report, not a browser tool, with no API and no published numbers.
+
+## v0.6.5.0 - 2026-12-25
+- The public `LimeDOM.js` is minified automatically when the package is built; the readable development source is kept. No build step for pages that use LimeDOM; API, examples, CSS and player unchanged.
 
 ## v0.6.4.1 - 2026-12-24
 - Landscape: landscape windows at least 521px wide and at most 480px tall (a phone held sideways, or a desktop window that short) get a slimmer navbar and page header — the bar drops from 53px to about 39px and content starts about 80px higher. Other sizes are unchanged. CSS only.

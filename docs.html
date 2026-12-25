@@ -1,7 +1,1701 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LimeDOM.js Docs</title><meta name="description" content="API reference and examples for LimeDOM.* API."><link rel="canonical" href="docs"><link rel="icon" href="favicon.svg"><meta name="theme-color" content="#000000"><meta property="og:type" content="website"><meta property="og:title" content="LimeDOM.js Docs"><meta property="og:description" content="API reference and examples for LimeDOM.* API."><meta property="og:url" content="docs"><meta property="og:image" content="og-cover.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LimeDOM.js Docs"><meta name="twitter:description" content="API reference and examples for LimeDOM.* API."><meta name="twitter:image" content="og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LimeDOM.js","operatingSystem":"Web","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"url":"docs","description":"Minimal-effort JS framework for neat, responsive HTML UIs."}</script>
 <link rel="stylesheet" href="player.css?v=0.5.3.26">
 <script defer src="player.js?v=0.5.3.26"></script>
-</head><body><a href="#main" class="ld-skip">Skip to main content</a><main id="main" tabindex="-1"></main><script src="LimeDOM.js?v=0.6.4.1"></script><link rel="stylesheet" href="LimeDOM.css?v=0.6.4.1"><script src="content.js?v=0.6.4.1"></script><script src="pages.js?v=0.6.4.1"></script><script>LimeDOM.page.title = "LimeDOM.js v" + LimeDOM.version;
+</head><body><a href="#main" class="ld-skip">Skip to main content</a><main id="main" tabindex="-1"></main><script src="LimeDOM.js?v=0.6.5.3"></script><link rel="stylesheet" href="LimeDOM.css?v=0.6.5.3"><script src="content.js?v=0.6.5.3"></script><script src="pages.js?v=0.6.5.3"></script><script id="ld-function-demos">LimeDOMPages.demos({
+  "LimeDOM.begin": function () {
+    const body = LimeDOM.begin("A section of its own");
+    LimeDOM.add.note("Everything between begin and end fills one card.");
+    const tag = body.tagName.toLowerCase();
+    LimeDOM.add.note("begin returns the section body, here a " + tag + " element.");
+    LimeDOM.end();
+  },
+  "LimeDOM.end": function () {
+    LimeDOM.begin("One section, closed");
+    LimeDOM.add.note("Everything after end lands outside this card.");
+    const done = LimeDOM.end();
+    LimeDOM.add.note("end() returned " + done + "; this note opened a card of its own.");
+  },
+  "LimeDOM.add.title": {
+    setup: () => document.querySelector("h1").textContent,
+    build: function () {
+      const old = document.querySelector("h1").textContent;
+      LimeDOM.begin("Set the page heading");
+      LimeDOM.add.actions({ submit: false, buttons: [
+        { label: "Set the heading", onClick: () => LimeDOM.add.title("A demo heading") },
+        { label: "Put it back", onClick: () => LimeDOM.add.title(old) }
+      ]});
+      LimeDOM.add.note("The page heading changes; the browser tab's title does not.");
+      LimeDOM.end();
+    },
+    cleanup: function (old) { LimeDOM.add.title(old); }
+  },
+  "LimeDOM.add.subtitle": {
+    setup: () => document.querySelector(".ld-header p").textContent,
+    build: function () {
+      const old = document.querySelector(".ld-header p").textContent;
+      LimeDOM.begin("Set the page subheading");
+      LimeDOM.add.actions({ submit: false, buttons: [
+        { label: "Set the subheading", onClick: () => LimeDOM.add.subtitle("A demo line") },
+        { label: "Put it back", onClick: () => LimeDOM.add.subtitle(old) }
+      ]});
+      LimeDOM.add.note("The line under the heading changes; the tab's title does not.");
+      LimeDOM.end();
+    },
+    cleanup: function (old) { LimeDOM.add.subtitle(old); }
+  },
+  "LimeDOM.add.note": function () {
+    LimeDOM.begin("One note");
+    const note = LimeDOM.add.note("A short paragraph of plain text.");
+    const tag = note.tagName.toLowerCase();
+    LimeDOM.add.note("add.note returned a " + tag + "; this line is a second note.");
+    LimeDOM.end();
+  },
+  "LimeDOM.add.link": function () {
+    LimeDOM.begin("Links");
+    const link = LimeDOM.add.link("The page for form.submit", "?f=form.submit");
+    LimeDOM.add.link("A bad address", "javascript:alert(1)");
+    LimeDOM.add.note("It made <" + link.localName + ">. The unsafe address is only text.");
+    LimeDOM.end();
+  },
+  "LimeDOM.add.images": function () {
+    LimeDOM.begin("An album of SVGs");
+    const svg = fill => "data:image/svg+xml," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200">' +
+      '<rect width="320" height="200" fill="' + fill + '"/></svg>'
+    );
+    LimeDOM.add.images([
+      { src: svg("#7a5c3e"), alt: "Brown" },
+      { src: svg("#3e5c76"), alt: "Blue" },
+      { src: svg("#5c7a3e"), alt: "Green" }
+    ]);
+    LimeDOM.end();
+  },
+  "LimeDOM.add.line": function () {
+    LimeDOM.begin("A line chart");
+    LimeDOM.add.line({
+      labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      series: { Steps: [4, 9, 6, 11, 7] }
+    }, { title: "Steps this week" });
+    LimeDOM.end();
+  },
+  "LimeDOM.add.chartfile": function () {
+    LimeDOM.begin("Chart a JSON blob");
+    const blob = new Blob([
+      JSON.stringify([
+        { label: "Mon", value: 4 }, { label: "Tue", value: 9 }, { label: "Wed", value: 6 }
+      ])
+    ], { type: "application/json" });
+    LimeDOM.add.chartfile(blob, { title: "Steps this week" });
+    LimeDOM.end();
+  },
+  "LimeDOM.add.chartfilePingLog": function () {
+    LimeDOM.begin("Ping averages from text");
+    const text = [
+      "09:00:01 api.example.com:42 8.8.8.8:11",
+      "09:00:31 api.example.com:55 8.8.8.8:9",
+      "09:01:01 api.example.com:38 8.8.8.8:14"
+    ].join("\n");
+    const blob = new Blob([text], { type: "text/plain" });
+    LimeDOM.add.chartfilePingLog(blob, { title: "Reply time by host" });
+    LimeDOM.end();
+  },
+  "dataTable.sort": function () {
+    LimeDOM.begin("Sort a table");
+    const table = LimeDOM.add.dataTable([
+      { track: "Low Tide", plays: 2310 },
+      { track: "Paper Boats", plays: 920 },
+      { track: "Evening Drive", plays: 1840 }
+    ]);
+    const out = LimeDOM.add.note("Press the button to sort by plays.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Sort by plays", onClick: () => {
+        out.textContent = "sort(plays, true) returned " + table.sort("plays", true) + ".";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "dataTable.filter": function () {
+    LimeDOM.begin("Filter a table");
+    const table = LimeDOM.add.dataTable([
+      { track: "Low Tide", artist: "June Park" },
+      { track: "Paper Boats", artist: "Ada Wren" },
+      { track: "Evening Drive", artist: "June Park" }
+    ]);
+    const out = LimeDOM.add.note("Press the button to keep the June Park rows.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Filter to June Park", onClick: () => {
+        out.textContent = "filter(June) kept " + table.filter("June") + " rows.";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "dataTable.setData": function () {
+    LimeDOM.begin("Replace the rows");
+    const table = LimeDOM.add.dataTable([
+      { name: "Ada", score: 9 },
+      { name: "Grace", score: 7 }
+    ]);
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Swap the rows", onClick: () => table.setData([
+        { name: "Linus", score: 8 },
+        { name: "Edsger", score: 6 },
+        { name: "Barbara", score: 10 }
+      ]) }
+    ]});
+    LimeDOM.end();
+  },
+  "dataTable.toCSV": function () {
+    LimeDOM.begin("The table as CSV");
+    const table = LimeDOM.add.dataTable([
+      { track: "Low Tide", plays: 2310 },
+      { track: "Paper Boats", plays: 920 }
+    ]);
+    LimeDOM.add.note(JSON.stringify(table.toCSV()));
+    LimeDOM.end();
+  },
+  "dataTable.exportCSV": function () {
+    LimeDOM.begin("Export the table");
+    const table = LimeDOM.add.dataTable([
+      { track: "Low Tide", plays: 2310 },
+      { track: "Paper Boats", plays: 920 }
+    ]);
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Export playlist.csv", onClick: () => table.exportCSV("playlist.csv") }
+    ]});
+    LimeDOM.end();
+  },
+  "tabs.select": function () {
+    LimeDOM.begin("Show one tab");
+    const tabs = LimeDOM.add.tabs([
+      { label: "First", content: "The first panel." },
+      { label: "Second", content: "The second panel." },
+      { label: "Third", content: "The third panel." }
+    ]);
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Select the second tab", onClick: () => tabs.select(1) }
+    ]});
+    LimeDOM.end();
+  },
+  "LimeDOM.add.accordion": function () {
+    LimeDOM.begin("An accordion");
+    LimeDOM.add.accordion([
+      { title: "Reading", content: "Built at once, with the first open.", open: true },
+      { title: "Writing", content: () => LimeDOM.add.note("Built by a function.") },
+      { title: "Sorting", content: "Only one panel is needed at a time." }
+    ], { single: true });
+    LimeDOM.end();
+  },
+  "accordion.open": function () {
+    LimeDOM.begin("Open one entry");
+    const list = LimeDOM.add.accordion([
+      { title: "First", content: "The first entry." },
+      { title: "Second", content: "The second entry." },
+      { title: "Third", content: "The third entry." }
+    ]);
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Open the second entry", onClick: () => list.open(1) }
+    ]});
+    LimeDOM.end();
+  },
+  "accordion.close": function () {
+    LimeDOM.begin("Close one entry");
+    const list = LimeDOM.add.accordion([
+      { title: "First", content: "The first entry.", open: true },
+      { title: "Second", content: "The second entry." }
+    ]);
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Close the first entry", onClick: () => list.close(0) }
+    ]});
+    LimeDOM.end();
+  },
+  "LimeDOM.add.progress": function () {
+    LimeDOM.begin("A progress bar");
+    const bar = LimeDOM.add.progress({ label: "Uploading", value: 0.6 });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Show unknown work", onClick: () => bar.set() },
+      { label: "Show three quarters", onClick: () => bar.set(0.75) }
+    ]});
+    LimeDOM.end();
+  },
+  "progress.set": function () {
+    LimeDOM.begin("Set the bar");
+    const bar = LimeDOM.add.progress({ label: "Copying", value: 0.2 });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Half", onClick: () => bar.set(0.5, "Halfway") },
+      { label: "All", onClick: () => bar.set(1, "Done") }
+    ]});
+    LimeDOM.end();
+  },
+  "progress.remove": function () {
+    LimeDOM.begin("Remove the bar");
+    const bar = LimeDOM.add.progress({ label: "Working", value: 0.4 });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Remove the bar", onClick: () => bar.remove() }
+    ]});
+    LimeDOM.end();
+  },
+  "LimeDOM.add.placeholder": function () {
+    LimeDOM.begin("Skeleton lines");
+    const wait = LimeDOM.add.placeholder({ lines: 3, label: "track list" });
+    setTimeout(() => wait.replace("The track list arrived."), 900);
+    LimeDOM.end();
+  },
+  "placeholder.replace": function () {
+    LimeDOM.begin("Replace the skeleton");
+    const wait = LimeDOM.add.placeholder({ lines: 2, label: "chart" });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Load", onClick: () => wait.replace("Loaded by placeholder.replace.") }
+    ]});
+    LimeDOM.end();
+  },
+  "placeholder.remove": function () {
+    LimeDOM.begin("Remove the skeleton");
+    const wait = LimeDOM.add.placeholder({ lines: 2, label: "chart" });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Remove it", onClick: () => wait.remove() }
+    ]});
+    LimeDOM.end();
+  },
+  "load.reload": function () {
+    LimeDOM.begin("Reload a load");
+    let n = 0;
+    const region = LimeDOM.add.load(
+      () => { n += 1; return [{ track: "Low Tide", plays: 2310 + n }]; },
+      rows => LimeDOM.add.dataTable(rows)
+    );
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Reload", onClick: () => region.reload() }
+    ]});
+    LimeDOM.end();
+  },
+  "load.remove": function () {
+    LimeDOM.begin("Remove a load region");
+    const region = LimeDOM.add.load(
+      () => [{ track: "Paper Boats", plays: 920 }],
+      rows => LimeDOM.add.dataTable(rows)
+    );
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Remove the region", onClick: () => region.remove() }
+    ]});
+    LimeDOM.end();
+  },
+  "state.get": function () {
+    LimeDOM.begin("Read a state");
+    const state = LimeDOM.state({ user: "Ada", score: 9 });
+    const all = state.get();
+    LimeDOM.add.note("get() gave " + JSON.stringify(all) + ".");
+    LimeDOM.add.note("get(\"user\") gave " + JSON.stringify(state.get("user")) + ".");
+    LimeDOM.end();
+  },
+  "state.set": function () {
+    LimeDOM.begin("Change a value");
+    const state = LimeDOM.state({ score: 3 });
+    LimeDOM.add.live(state, values => {
+      LimeDOM.add.note("The score is " + values.score + ".");
+    });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Set the score to 7", onClick: () => state.set({ score: 7 }) },
+      { label: "Set it with a key", onClick: () => state.set("score", 12) }
+    ]});
+    LimeDOM.end();
+  },
+  "state.reset": function () {
+    LimeDOM.begin("Reset to the start");
+    const state = LimeDOM.state({ score: 3 });
+    const out = LimeDOM.add.note("Score: 3");
+    const print = () => { out.textContent = "Score: " + state.get("score"); };
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Set to 9", onClick: () => { state.set({ score: 9 }); print(); } },
+      { label: "Reset", onClick: () => { state.reset(); print(); } }
+    ]});
+    LimeDOM.end();
+  },
+  "state.watch": function () {
+    LimeDOM.begin("Watch, then stop");
+    const state = LimeDOM.state({ score: 3 });
+    const out = LimeDOM.add.note("No change yet.");
+    const stop = state.watch(values => {
+      out.textContent = "Watched " + JSON.stringify(values) + ".";
+    });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Set to 7", onClick: () => state.set({ score: 7 }) },
+      { label: "Stop watching", onClick: () => stop() }
+    ]});
+    LimeDOM.end();
+  },
+  "live.update": function () {
+    LimeDOM.begin("Rebuild now");
+    const state = LimeDOM.state({ n: 0 });
+    const view = LimeDOM.add.live(state, () => {
+      const when = new Date().toLocaleTimeString();
+      LimeDOM.add.note("Last built at " + when + ".");
+    });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Rebuild now", onClick: () => view.update() }
+    ]});
+    LimeDOM.end();
+  },
+  "live.stop": function () {
+    LimeDOM.begin("Stop rebuilding");
+    const state = LimeDOM.state({ n: 0 });
+    const view = LimeDOM.add.live(state, values => {
+      LimeDOM.add.note("The count is " + values.n + ".");
+    });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Count one more", onClick: () => state.set({ n: state.get("n") + 1 }) },
+      { label: "Stop the view", onClick: () => view.stop() }
+    ]});
+    LimeDOM.end();
+  },
+  "form.connect": function () {
+    LimeDOM.begin("Link a field to a state");
+    const state = LimeDOM.state({ city: "Vilnius" });
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "city", label: "City" });
+    const out = LimeDOM.add.note("State city: Vilnius");
+    const stopLink = form.connect(state);
+    const stopWatch = state.watch(v => { out.textContent = "State city: " + v.city; });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Set the state to Kaunas", onClick: () => state.set({ city: "Kaunas" }) },
+      { label: "Stop the link", onClick: () => { stopLink(); stopWatch(); } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.add.input": function () {
+    LimeDOM.begin("One input");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const input = form.add.input({
+      name: "city", label: "City", value: "Vilnius",
+      maxLength: 40, counter: true, clearable: true
+    });
+    LimeDOM.add.note("add.input returned a " + input.tagName.toLowerCase() + " element.");
+    LimeDOM.end();
+  },
+  "form.add.textarea": function () {
+    LimeDOM.begin("One textarea");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const area = form.add.textarea({
+      name: "notes", label: "Notes", rows: 3, maxLength: 120, counter: true
+    });
+    LimeDOM.add.note("add.textarea returned a " + area.tagName.toLowerCase() + " element.");
+    LimeDOM.end();
+  },
+  "form.add.select": function () {
+    LimeDOM.begin("One select");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.select({
+      name: "track", label: "Track",
+      options: [
+        { label: "Calm", options: ["Low Tide", "Paper Boats"] },
+        { label: "Bright", options: ["Evening Drive"] }
+      ]
+    });
+    LimeDOM.end();
+  },
+  "form.add.checkbox": function () {
+    LimeDOM.begin("One checkbox");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const out = LimeDOM.add.note("");
+    const print = () => { out.textContent = "Checked: " + form.values().public; };
+    form.add.checkbox({ name: "public", label: "Public playlist", onChange: print });
+    print();
+    LimeDOM.end();
+  },
+  "form.add.switch": function () {
+    LimeDOM.begin("One switch");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const out = LimeDOM.add.note("");
+    const print = () => { out.textContent = "On: " + form.values().shuffle; };
+    form.add.switch({ name: "shuffle", label: "Shuffle", onChange: print });
+    print();
+    LimeDOM.end();
+  },
+  "form.add.radioGroup": function () {
+    LimeDOM.begin("One radio group");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const out = LimeDOM.add.note("");
+    const print = () => { out.textContent = "Choice: " + form.values().tempo; };
+    form.add.radioGroup({
+      name: "tempo", label: "Tempo", onChange: print,
+      options: ["Slow", "Middle", "Fast"]
+    });
+    print();
+    LimeDOM.end();
+  },
+  "form.add.checkboxGroup": function () {
+    LimeDOM.begin("One checkbox group");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const out = LimeDOM.add.note("");
+    const print = () => { out.textContent = "Days: " + form.values().days.join(", "); };
+    form.add.checkboxGroup({
+      name: "days", label: "Days", onChange: print,
+      options: ["Fri", "Sat", "Sun"], value: ["Sun"]
+    });
+    print();
+    LimeDOM.end();
+  },
+  "form.add.range": function () {
+    LimeDOM.begin("One slider");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const out = LimeDOM.add.note("");
+    const print = () => { out.textContent = "Volume: " + form.values().volume; };
+    form.add.range({
+      name: "volume", label: "Volume", min: 0, max: 10, value: 4,
+      showValue: true, onChange: print
+    });
+    print();
+    LimeDOM.end();
+  },
+  "form.add.output": function () {
+    LimeDOM.begin("An input and its output");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const input = form.add.input({ name: "city", label: "City", value: "Vilnius" });
+    const output = form.add.output({ name: "echo", label: "Echo", value: input.value });
+    input.addEventListener("input", () => { output.value = input.value; });
+    LimeDOM.add.note("Typing in the city field changes the output beside it.");
+    LimeDOM.end();
+  },
+  "form.add.row": function () {
+    LimeDOM.begin("Two fields side by side");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const row = form.add.row();
+    row.add.input({ name: "first", label: "First name" });
+    row.add.input({ name: "last", label: "Last name" });
+    LimeDOM.add.note("add.row returned the row element and its own add.");
+    LimeDOM.end();
+  },
+  "form.add.fieldset": function () {
+    LimeDOM.begin("A labelled group");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const group = form.add.fieldset({ legend: "Address" });
+    group.add.input({ name: "street", label: "Street" });
+    group.add.input({ name: "city", label: "City" });
+    LimeDOM.add.note("add.fieldset returned the group element and its own add.");
+    LimeDOM.end();
+  },
+  "form.add.field": function () {
+    LimeDOM.begin("Fields by kind");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.field({ kind: "input", name: "city", label: "City" });
+    form.add.field({ kind: "checkbox", name: "public", label: "Public" });
+    LimeDOM.add.note("kind picks the builder; an unknown kind builds a text input.");
+    LimeDOM.end();
+  },
+  "form.add.repeat": function () {
+    LimeDOM.begin("A repeat list");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.repeat({
+      name: "guests", label: "Guests", value: ["Ada", "Grace"],
+      addLabel: "Add a guest"
+    });
+    LimeDOM.add.note("values() gives " + JSON.stringify(form.values().guests) + ".");
+    LimeDOM.end();
+  },
+  "form.add.repeatGroup": function () {
+    LimeDOM.begin("A repeat group");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.repeatGroup({
+      name: "tracks", label: "Tracks", value: [{ title: "Low Tide" }],
+      build: row => { row.add.input({ name: "title", label: "Title" }); }
+    });
+    LimeDOM.add.note("values() gives " + JSON.stringify(form.values().tracks) + ".");
+    LimeDOM.end();
+  },
+  "form.add.tags": function () {
+    LimeDOM.begin("A tags field");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.tags({ name: "moods", label: "Moods", value: ["calm", "warm"] });
+    const out = LimeDOM.add.note("Tags: " + form.values().moods.join(", "));
+    form.watch(() => { out.textContent = "Tags: " + form.values().moods.join(", "); });
+    LimeDOM.end();
+  },
+  "form.add.actions": function () {
+    LimeDOM.begin("Form buttons");
+    const out = LimeDOM.add.note("Nothing submitted yet.");
+    const form = LimeDOM.add.form({
+      onSubmit: values => {
+        out.textContent = "Submitted " + JSON.stringify(values) + ".";
+        return false;
+      }
+    });
+    form.add.input({ name: "city", label: "City", value: "Vilnius", required: true });
+    form.add.actions({
+      submit: "Save", reset: true,
+      buttons: [{ label: "Check", onClick: () => {
+        out.textContent = "Valid: " + form.validate();
+      } }]
+    });
+    LimeDOM.end();
+  },
+  "repeat.addRow": function () {
+    LimeDOM.begin("Add a row");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const list = form.add.repeat({
+      name: "guests", label: "Guests", value: ["Ada"]
+    });
+    const out = LimeDOM.add.note("Rows: " + form.values().guests.join(", "));
+    form.watch(() => { out.textContent = "Rows: " + form.values().guests.join(", "); });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Add Grace", onClick: () => list.addRow("Grace") }
+    ]});
+    LimeDOM.end();
+  },
+  "repeat.removeRow": function () {
+    LimeDOM.begin("Remove a row");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const list = form.add.repeat({
+      name: "guests", label: "Guests", value: ["Ada", "Grace"]
+    });
+    const out = LimeDOM.add.note("Rows: " + form.values().guests.join(", "));
+    form.watch(() => { out.textContent = "Rows: " + form.values().guests.join(", "); });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Remove the last row", onClick: () => list.removeRow(1) }
+    ]});
+    LimeDOM.end();
+  },
+  "repeat.updateRow": function () {
+    LimeDOM.begin("Edit a row");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const list = form.add.repeat({
+      name: "guests", label: "Guests", value: ["Ada", "Grace"]
+    });
+    const out = LimeDOM.add.note("Rows: " + form.values().guests.join(", "));
+    form.watch(() => { out.textContent = "Rows: " + form.values().guests.join(", "); });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Edit the first row", onClick: () => list.updateRow(0, "Ada Lovelace") }
+    ]});
+    LimeDOM.end();
+  },
+  "repeat.moveRow": function () {
+    LimeDOM.begin("Move a row");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const list = form.add.repeat({
+      name: "guests", label: "Guests", value: ["Ada", "Grace"]
+    });
+    const out = LimeDOM.add.note("Rows: " + form.values().guests.join(", "));
+    form.watch(() => { out.textContent = "Rows: " + form.values().guests.join(", "); });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Move the second row up", onClick: () => list.moveRow(1, 0) }
+    ]});
+    LimeDOM.end();
+  },
+  "repeat.duplicateRow": function () {
+    LimeDOM.begin("Copy a row");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const list = form.add.repeat({
+      name: "guests", label: "Guests", value: ["Ada"]
+    });
+    const out = LimeDOM.add.note("Rows: " + form.values().guests.join(", "));
+    form.watch(() => { out.textContent = "Rows: " + form.values().guests.join(", "); });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Copy the first row", onClick: () => list.duplicateRow(0) }
+    ]});
+    LimeDOM.end();
+  },
+  "repeatGroup.add": function () {
+    LimeDOM.begin("Add a built row");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const group = form.add.repeatGroup({
+      name: "tracks", label: "Tracks", value: [{ title: "Low Tide" }],
+      build: row => { row.add.input({ name: "title", label: "Title" }); }
+    });
+    const out = LimeDOM.add.note("Rows: " + form.values().tracks.length);
+    form.watch(() => { out.textContent = "Rows: " + form.values().tracks.length; });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Add a row", onClick: () => group.add({ title: "Paper Boats" }) }
+    ]});
+    LimeDOM.end();
+  },
+  "repeatGroup.remove": function () {
+    LimeDOM.begin("Remove a built row");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const group = form.add.repeatGroup({
+      name: "tracks", label: "Tracks",
+      value: [{ title: "Low Tide" }, { title: "Paper Boats" }],
+      build: row => { row.add.input({ name: "title", label: "Title" }); }
+    });
+    const out = LimeDOM.add.note("Rows: " + form.values().tracks.length);
+    form.watch(() => { out.textContent = "Rows: " + form.values().tracks.length; });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Remove the last row", onClick: () => group.remove(1) }
+    ]});
+    LimeDOM.end();
+  },
+  "repeatGroup.move": function () {
+    LimeDOM.begin("Move a built row");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const group = form.add.repeatGroup({
+      name: "tracks", label: "Tracks", value: [{ title: "Low Tide" }, { title: "Boats" }],
+      build: row => { row.add.input({ name: "title", label: "Title" }); }
+    });
+    const titles = () => form.values().tracks.map(row => row.title).join(", ");
+    const out = LimeDOM.add.note("Rows: " + titles());
+    form.watch(() => { out.textContent = "Rows: " + titles(); });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Move the last row up", onClick: () => group.move(1, 0) }
+    ]});
+    LimeDOM.end();
+  },
+  "repeatGroup.duplicate": function () {
+    LimeDOM.begin("Copy a built row");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const group = form.add.repeatGroup({
+      name: "tracks", label: "Tracks", value: [{ title: "Low Tide" }],
+      build: row => { row.add.input({ name: "title", label: "Title" }); }
+    });
+    const out = LimeDOM.add.note("Rows: " + form.values().tracks.length);
+    form.watch(() => { out.textContent = "Rows: " + form.values().tracks.length; });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Copy the first row", onClick: () => group.duplicate(0) }
+    ]});
+    LimeDOM.end();
+  },
+  "repeatGroup.update": function () {
+    LimeDOM.begin("Edit one key of a row");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const group = form.add.repeatGroup({
+      name: "tracks", label: "Tracks", value: [{ title: "Low Tide", plays: 10 }],
+      build: row => { row.add.input({ name: "title", label: "Title" }); }
+    });
+    const out = LimeDOM.add.note(JSON.stringify(form.values().tracks));
+    const print = () => { out.textContent = JSON.stringify(form.values().tracks); };
+    form.watch(print);
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Retitle row 1", onClick: () => group.update(0, { title: "Evening Drive" }) }
+    ]});
+    LimeDOM.end();
+  },
+  "LimeDOM.add.input": function () {
+    LimeDOM.begin("An input outside any form");
+    const field = LimeDOM.add.input({
+      label: "Artist", value: "Aurelia", list: ["Aurelia", "North Sea", "June Park"]
+    });
+    const out = LimeDOM.add.note("Now: Aurelia");
+    field.addEventListener("input", () => { out.textContent = "Now: " + field.value; });
+    LimeDOM.end();
+  },
+  "LimeDOM.add.textarea": function () {
+    LimeDOM.begin("A textarea outside any form");
+    const field = LimeDOM.add.textarea({ label: "Notes", value: "Recorded at home." });
+    const out = LimeDOM.add.note("Now: " + field.value);
+    field.addEventListener("input", () => { out.textContent = "Now: " + field.value; });
+    LimeDOM.end();
+  },
+  "LimeDOM.add.select": function () {
+    LimeDOM.begin("A drop-down outside any form");
+    const field = LimeDOM.add.select({
+      label: "Track", value: "Low Tide",
+      options: ["Low Tide", "Paper Boats", "Evening Drive"]
+    });
+    const out = LimeDOM.add.note("Now: Low Tide");
+    field.addEventListener("change", () => { out.textContent = "Now: " + field.value; });
+    LimeDOM.end();
+  },
+  "LimeDOM.add.combobox": function () {
+    LimeDOM.begin("A searching select outside any form");
+    const field = LimeDOM.add.combobox({
+      label: "Track", value: "Low Tide",
+      options: ["Low Tide", "Paper Boats", "Evening Drive"]
+    });
+    const out = LimeDOM.add.note("Now: Low Tide");
+    field.addEventListener("change", () => { out.textContent = "Now: " + field.value; });
+    LimeDOM.end();
+  },
+  "LimeDOM.add.checkbox": function () {
+    LimeDOM.begin("A checkbox outside any form");
+    const field = LimeDOM.add.checkbox({ label: "Public", checked: true });
+    const out = LimeDOM.add.note("Checked: true");
+    const print = () => { out.textContent = "Checked: " + field.checked; };
+    field.addEventListener("change", print);
+    LimeDOM.end();
+  },
+  "LimeDOM.add.switch": function () {
+    LimeDOM.begin("A switch outside any form");
+    const field = LimeDOM.add.switch({ label: "Autoplay", checked: false });
+    const out = LimeDOM.add.note("On: false");
+    field.addEventListener("change", () => { out.textContent = "On: " + field.checked; });
+    LimeDOM.end();
+  },
+  "LimeDOM.add.radioGroup": function () {
+    LimeDOM.begin("One of several, outside any form");
+    const group = LimeDOM.add.radioGroup({
+      label: "Sort by", options: ["Plays", "Title"], value: "Plays"
+    });
+    const out = LimeDOM.add.note("Now: Plays");
+    group.addEventListener("change", () => {
+      const picked = group.querySelector("input:checked").value;
+      out.textContent = "Now: " + picked;
+    });
+    LimeDOM.end();
+  },
+  "LimeDOM.add.checkboxGroup": function () {
+    LimeDOM.begin("Several at once, outside any form");
+    const group = LimeDOM.add.checkboxGroup({
+      label: "Formats", options: ["Vinyl", "CD", "Cassette"], value: ["Vinyl"]
+    });
+    const out = LimeDOM.add.note("Now: Vinyl");
+    group.addEventListener("change", () => {
+      const picked = [...group.querySelectorAll("input:checked")].map(i => i.value);
+      out.textContent = "Now: " + picked.join(" and ");
+    });
+    LimeDOM.end();
+  },
+  "LimeDOM.add.range": function () {
+    LimeDOM.begin("A slider outside any form");
+    const field = LimeDOM.add.range({ label: "Volume", value: 3, min: 0, max: 10 });
+    const out = LimeDOM.add.note("Now: 3");
+    field.addEventListener("input", () => { out.textContent = "Now: " + field.value; });
+    LimeDOM.end();
+  },
+  "LimeDOM.add.output": function () {
+    LimeDOM.begin("A display-only read-out");
+    const readout = LimeDOM.add.output({ label: "Plays", value: "2310" });
+    const slider = LimeDOM.add.range({
+      label: "Set the plays", value: 2310, min: 0, max: 5000
+    });
+    slider.addEventListener("input", () => { readout.value = slider.value; });
+    LimeDOM.end();
+  },
+  "LimeDOM.add.actions": function () {
+    LimeDOM.begin("Buttons outside any form");
+    const out = LimeDOM.add.note("Nothing pressed yet.");
+    LimeDOM.add.actions({
+      submit: false,
+      buttons: [
+        { label: "Say hello", onClick: () => { out.textContent = "Hello from the row."; } },
+        { label: "Clear", onClick: () => { out.textContent = "Cleared."; } }
+      ]
+    });
+    LimeDOM.end();
+  },
+  "form.values": function () {
+    LimeDOM.begin("Read a form");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "city", label: "City", value: "Vilnius" });
+    form.add.checkboxGroup({
+      name: "days", label: "Days", options: ["Sat", "Sun"], value: ["Sun"]
+    });
+    const result = LimeDOM.add.note("");
+    const print = () => { result.textContent = JSON.stringify(form.values()); };
+    form.watch(print);
+    print();
+    LimeDOM.end();
+  },
+  "form.setValues": function () {
+    LimeDOM.begin("Set values");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("Artist: Aurelia");
+    form.watch(v => { out.textContent = "Artist: " + v.artist; });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Set to North Sea", onClick: () => form.setValues({ artist: "North Sea" }) }
+    ]});
+    LimeDOM.end();
+  },
+  "form.formData": function () {
+    LimeDOM.begin("Read the data");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("Press the button to read the data.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Read it", onClick: () => {
+        const data = form.formData();
+        out.textContent = [...data.entries()].map(e => e.join("=")).join(", ");
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.markSaved": function () {
+    LimeDOM.begin("Clear the dirty flags");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("isDirty: false");
+    const print = () => { out.textContent = "isDirty: " + form.isDirty(); };
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Edit the artist", onClick: () => {
+        form.setValues({ artist: "North Sea" });
+        print();
+      } },
+      { label: "Mark saved", onClick: () => { form.markSaved(); print(); } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.reset": function () {
+    LimeDOM.begin("Restore the saved values");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("Artist: Aurelia");
+    const print = () => { out.textContent = "Artist: " + form.values().artist; };
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Set it to North Sea", onClick: () => {
+        form.setValues({ artist: "North Sea" });
+        print();
+      } },
+      { label: "Reset", onClick: () => { form.reset(); print(); } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.resetField": function () {
+    LimeDOM.begin("Restore one field");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "track", label: "Track", value: "Low Tide" });
+    const out = LimeDOM.add.note("Track: Low Tide");
+    const print = () => { out.textContent = "Track: " + form.values().track; };
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Edit the track", onClick: () => {
+        form.setValues({ track: "Night Swim" });
+        print();
+      } },
+      { label: "Reset the track", onClick: () => { form.resetField("track"); print(); } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.isDirty": function () {
+    LimeDOM.begin("Unsaved changes");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("isDirty: false");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Edit the artist", onClick: () => {
+        form.setValues({ artist: "North Sea" });
+        out.textContent = "isDirty: " + form.isDirty() + ", isDirty(\"artist\"): " +
+          form.isDirty("artist");
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.isTouched": function () {
+    LimeDOM.begin("Interactions so far");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("isTouched: false");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Validate the artist", onClick: () => {
+        form.validateField("artist");
+        out.textContent = "isTouched: " + form.isTouched();
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.validate": function () {
+    LimeDOM.begin("Run the local checks");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", required: true });
+    const out = LimeDOM.add.note("validate() has not run.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Check the form", onClick: () => {
+        out.textContent = "validate() returned " + form.validate() + ".";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.validateAsync": function () {
+    LimeDOM.begin("Run every check");
+    const form = LimeDOM.add.form({
+      validateAsync: values => Promise.resolve(values.artist === "Aurelia" ? null : {})
+    });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("validateAsync() has not run.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Check it all", onClick: () => {
+        form.validateAsync().then(ok => { out.textContent = "It resolved " + ok + "."; });
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.validateField": function () {
+    LimeDOM.begin("Check one field");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", required: true });
+    const out = LimeDOM.add.note("validateField() has not run.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Check the artist", onClick: () => {
+        const ok = form.validateField("artist");
+        out.textContent = "validateField(\"artist\") returned " + ok + ".";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.setError": function () {
+    LimeDOM.begin("One server message");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("The message will sit under the field.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Reject the name", onClick: () => {
+        form.setError("artist", "That name is taken.");
+        out.textContent = "setError returned the form for chaining.";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.setErrors": function () {
+    LimeDOM.begin("Messages by field name");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    form.add.input({ name: "track", label: "Track", value: "Low Tide" });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Show two errors", onClick: () => {
+        form.setErrors({ artist: "That name is taken.", track: "Too short." });
+      } },
+      { label: "Clear them", onClick: () => form.setErrors() }
+    ]});
+    LimeDOM.end();
+  },
+  "form.clearErrors": function () {
+    LimeDOM.begin("Clear the errors");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Show an error", onClick: () => {
+        form.setError("artist", "That name is taken.");
+      } },
+      { label: "Clear the field", onClick: () => form.clearErrors("artist") }
+    ]});
+    LimeDOM.end();
+  },
+  "form.setStatus": function () {
+    LimeDOM.begin("The status line");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Saved", onClick: () => form.setStatus("Saved.", "success") },
+      { label: "Failed", onClick: () => form.setStatus("Could not save.", "error") },
+      { label: "Clear", onClick: () => form.setStatus("") }
+    ]});
+    LimeDOM.end();
+  },
+  "form.submit": function () {
+    LimeDOM.begin("Send it from code");
+    let finish;
+    const out = LimeDOM.add.note("Nothing has been sent.");
+    const form = LimeDOM.add.form({
+      onSubmit: () => new Promise(resolve => { finish = resolve; })
+    });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const send = () => form.submit().then(ok => { out.textContent = "Sent: " + ok; });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Send", onClick: send },
+      { label: "Finish the send", onClick: () => { if (finish) finish(true); } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.isSubmitting": function () {
+    LimeDOM.begin("While a send runs");
+    let finish;
+    const out = LimeDOM.add.note("isSubmitting: false");
+    const form = LimeDOM.add.form({ onSubmit: () => new Promise(r => { finish = r; }) });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Send", onClick: () => form.submit() },
+      { label: "Read the flag", onClick: () => {
+        out.textContent = "isSubmitting: " + form.isSubmitting();
+      } },
+      { label: "Finish", onClick: () => { if (finish) finish(true); } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.isValidating": function () {
+    LimeDOM.begin("While a check runs");
+    let finish;
+    const form = LimeDOM.add.form({ validateAsync: () => new Promise(r => (finish = r)) });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("isValidating: false");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Check it all", onClick: () => form.validateAsync() },
+      { label: "Read the flag", onClick: () => {
+        out.textContent = "isValidating: " + form.isValidating();
+      } },
+      { label: "Finish", onClick: () => { if (finish) finish(null); } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.cancelSubmit": function () {
+    LimeDOM.begin("End a running send");
+    let finish;
+    const out = LimeDOM.add.note("Nothing has been sent.");
+    const form = LimeDOM.add.form({
+      onSubmit: () => new Promise(resolve => { finish = resolve; })
+    });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const send = () => form.submit().then(ok => {
+      out.textContent = ok === undefined ? "The send was cancelled." : "Sent: " + ok;
+    });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Send", onClick: send },
+      { label: "Cancel the send", onClick: () => form.cancelSubmit() }
+    ]});
+    LimeDOM.end();
+  },
+  "form.getField": function () {
+    LimeDOM.begin("Read one control");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("Press the button to look it up.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Find the control", onClick: () => {
+        const el = form.getField("artist");
+        out.textContent = "It gave an " + el.tagName.toLowerCase() + " element.";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.focus": function () {
+    LimeDOM.begin("Move the focus");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    form.add.input({ name: "track", label: "Track", value: "Low Tide" });
+    const out = LimeDOM.add.note("Press the button to move the focus.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Focus the track", onClick: () => {
+        out.textContent = "focus(\"track\") returned " + form.focus("track") + ".";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.show": function () {
+    LimeDOM.begin("Show a hidden field");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    form.hide("artist");
+    const out = LimeDOM.add.note("values(): {}");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Show the artist", onClick: () => {
+        form.show("artist");
+        out.textContent = "values(): " + JSON.stringify(form.values());
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.hide": function () {
+    LimeDOM.begin("Hide a field");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("values(): " + JSON.stringify(form.values()));
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Hide the artist", onClick: () => {
+        form.hide("artist");
+        out.textContent = "values(): " + JSON.stringify(form.values());
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.enable": function () {
+    LimeDOM.begin("Unlock a field");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia", disabled: true });
+    const out = LimeDOM.add.note("values(): {}");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Unlock the artist", onClick: () => {
+        form.enable("artist");
+        out.textContent = "values(): " + JSON.stringify(form.values());
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.disable": function () {
+    LimeDOM.begin("Lock a field");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("values(): " + JSON.stringify(form.values()));
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Lock the artist", onClick: () => {
+        form.disable("artist");
+        out.textContent = "values(): " + JSON.stringify(form.values());
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.setOptions": function () {
+    LimeDOM.begin("Replace the choices");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const tracks = ["Low Tide", "Paper Boats"];
+    form.add.select({ name: "track", label: "Track", value: "Low Tide", options: tracks });
+    const out = LimeDOM.add.note("The choice is Low Tide.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Offer three", onClick: () => {
+        form.setOptions("track", ["Low Tide", "Paper Boats", "Evening Drive"]);
+        out.textContent = "Still chosen: " + form.values().track;
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.removeField": function () {
+    LimeDOM.begin("Discard a field");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    form.add.input({ name: "track", label: "Track", value: "Low Tide" });
+    const out = LimeDOM.add.note("Two fields are on the page.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Remove the track", onClick: () => {
+        out.textContent = "removeField returned " + form.removeField("track") + ".";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.watch": function () {
+    LimeDOM.begin("Run on every change");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("Artist: Aurelia");
+    const stop = form.watch(v => { out.textContent = "Artist: " + v.artist; });
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Set to North Sea", onClick: () => form.setValues({ artist: "North Sea" }) },
+      { label: "Stop watching", onClick: () => {
+        stop();
+        out.textContent = "The watcher is off.";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "form.destroy": function () {
+    LimeDOM.begin("Retire the form");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    const out = LimeDOM.add.note("The form is on the page.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Retire it", onClick: () => {
+        form.destroy();
+        out.textContent = "destroy() emptied values(): " + JSON.stringify(form.values());
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "LimeDOM.add.file": function () {
+    LimeDOM.begin("A plain file input");
+    const field = LimeDOM.add.file({
+      label: "Track list", accept: ".csv,.json", multiple: true
+    });
+    const out = LimeDOM.add.note("No file chosen yet.");
+    field.addEventListener("change", () => {
+      out.textContent = field.files.length + " file(s) chosen.";
+    });
+    LimeDOM.end();
+  },
+  "LimeDOM.upload": function () {
+    LimeDOM.begin("Upload and read the answer");
+    const out = LimeDOM.add.note("Sending...");
+    const done = result => {
+      out.textContent = "Resolved: ok " + result.ok + ", status " + result.status + ".";
+    };
+    LimeDOM.upload("data:text/plain,stored", {
+      data: JSON.stringify({ note: "A demo upload." }),
+      onProgress: part => { out.textContent = Math.round(part * 100) + "% sent"; }
+    }).then(done, done);
+    LimeDOM.add.note("This address answers at once, so onProgress has nothing to report.");
+    LimeDOM.end();
+  },
+  "LimeDOM.data.parseCSV": function () {
+    const text = 'Name,Score,Score\nAda,9,8\n"Grace, H.",7,10';
+    LimeDOM.begin("Rows from CSV text");
+    LimeDOM.add.table(LimeDOM.data.parseCSV(text));
+    LimeDOM.add.note(JSON.stringify(LimeDOM.data.parseCSV(text, { header: false })));
+    LimeDOM.end();
+  },
+  "LimeDOM.data.toCSV": function () {
+    LimeDOM.begin("Rows to CSV text");
+    const csv = LimeDOM.data.toCSV([
+      { track: "Evening Drive", artist: "June Park", plays: 1840 },
+      { track: "Paper Boats", artist: "Ada Wren", plays: 920 }
+    ]);
+    LimeDOM.add.note(JSON.stringify(csv));
+    LimeDOM.end();
+  },
+  "LimeDOM.data.download": function () {
+    LimeDOM.begin("Download a CSV file");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Download playlist.csv", onClick: () => LimeDOM.data.download(
+          "playlist.csv",
+          LimeDOM.data.toCSV([{ track: "Low Tide", artist: "June Park", plays: 2310 }]),
+          "text/csv") }
+    ]});
+    LimeDOM.end();
+  },
+  "LimeDOM.data.fetch": function () {
+    LimeDOM.begin("Fetch a data address");
+    const out = LimeDOM.add.note("Reading the address...");
+    const payload = JSON.stringify({ team: "Celtics", final: 103 });
+    const url = "data:application/json," + encodeURIComponent(payload);
+    LimeDOM.data.fetch(url).then(data => {
+      out.textContent = "Fetched: " + data.team + " scored " + data.final + ".";
+    });
+    LimeDOM.end();
+  },
+  "dialog.close": function () {
+    LimeDOM.begin("Close with a value");
+    const out = LimeDOM.add.note("The Save button closes the dialog.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Open it", onClick: () => {
+        const d = LimeDOM.ui.dialog({
+          title: "One choice",
+          actions: [{ label: "Save", onClick: it => { it.close("saved"); return false; } }]
+        });
+        d.result.then(v => { out.textContent = "Closed with " + JSON.stringify(v) + "."; });
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "LimeDOM.ui.confirm": function () {
+    LimeDOM.begin("A confirm question");
+    const out = LimeDOM.add.note("Nothing has been asked yet.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Ask", onClick: () => {
+        LimeDOM.ui.confirm("Delete the track?").then(ok => {
+          out.textContent = "The answer was " + ok + ".";
+        });
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "LimeDOM.ui.toast": function () {
+    LimeDOM.begin("A transient message");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Show a save", onClick: () => {
+        LimeDOM.ui.toast("Track saved.", { kind: "success", duration: 1200 });
+      } },
+      { label: "Show an error", onClick: () => {
+        LimeDOM.ui.toast("Could not save.", { kind: "error", duration: 1200 });
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "toast.close": function () {
+    LimeDOM.begin("Close the toast");
+    let toast = null;
+    const out = LimeDOM.add.note("close() has not run yet.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Show it", onClick: () => {
+        toast = LimeDOM.ui.toast("Uploading the set…", { duration: 1200 });
+      } },
+      { label: "Close it", onClick: () => {
+        if (toast) out.textContent = "close() returned " + toast.close() + ".";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "LimeDOM.ui.tooltip": function () {
+    LimeDOM.begin("A hover tooltip");
+    const row = LimeDOM.add.actions({ submit: false, buttons: [{ label: "Save" }] });
+    LimeDOM.ui.tooltip(row.querySelector("button"), "Keeps the set for later.");
+    LimeDOM.add.note("The tooltip shows on hover and on focus; Escape hides it.");
+    LimeDOM.end();
+  },
+  "tooltip.set": function () {
+    LimeDOM.begin("Change the text");
+    const target = LimeDOM.add.note("Point at this line.");
+    const tip = LimeDOM.ui.tooltip(target, "First text.");
+    const out = LimeDOM.add.note("The tooltip reads \"First text.\".");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Use the second text", onClick: () => {
+        tip.set("Second text.");
+        out.textContent = "The tooltip now reads \"Second text.\".";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "tooltip.destroy": function () {
+    LimeDOM.begin("Remove the tooltip");
+    const target = LimeDOM.add.note("Point at this line.");
+    const tip = LimeDOM.ui.tooltip(target, "A short-lived tooltip.");
+    tip.destroy();
+    LimeDOM.add.note("The tooltip is gone; pointing at the line shows nothing.");
+    LimeDOM.end();
+  },
+  "LimeDOM.ui.dispose": function () {
+    LimeDOM.begin("Release timers and listeners");
+    const state = LimeDOM.state({ plays: 10 });
+    const view = LimeDOM.add.live(state, v => {
+      LimeDOM.add.note("Plays: " + v.plays);
+    });
+    const out = LimeDOM.add.note("The live region is in use.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Retire the region", onClick: () => {
+        LimeDOM.ui.dispose(view.el);
+        out.textContent = "The live region and its rebuilds are gone.";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "LimeDOM.nav.begin": function () {
+    LimeDOM.begin("A navigation bar");
+    const say = text => () => { said.textContent = text; };
+    const bar = LimeDOM.nav.begin({
+      title: "Setlist",
+      left: [{ label: "Home", onClick: say("Home was pressed.") }],
+      right: [{ label: "Songs", invert: true, onClick: say("Songs was pressed.") }],
+      showTheme: false
+    });
+    const said = LimeDOM.add.note("Press a button in the bar.");
+    LimeDOM.add.note("On your page the bar stays at the top. Here it is moved into a card.");
+    bar.el.id = "setlist-bar";
+    bar.el.style.position = "static";
+    said.before(bar.el);
+    LimeDOM.end();
+  },
+  "LimeDOM.nav.end": function () {
+    LimeDOM.begin("A reserved call");
+    LimeDOM.nav.end();
+    LimeDOM.add.note("nav.end() is reserved: it does nothing today.");
+    LimeDOM.end();
+  },
+  "LimeDOM.theme.setTo": {
+    setup: () => LimeDOM.theme.current,
+    build: function () {
+      LimeDOM.begin("Change the theme");
+      const before = LimeDOM.theme.current;
+      LimeDOM.add.note("The choice is saved in this browser. You can put your own back.");
+      LimeDOM.add.actions({ submit: false, buttons: [
+        { label: "Dark", onClick: () => LimeDOM.theme.setTo("dark") },
+        { label: "Light", onClick: () => LimeDOM.theme.setTo("light") },
+        { label: "Put mine back", onClick: () => LimeDOM.theme.setTo(before) }
+      ]});
+      LimeDOM.end();
+    },
+    cleanup: function (theme) { LimeDOM.theme.setTo(theme); }
+  },
+  "LimeDOM.theme.toggle": {
+    setup: () => LimeDOM.theme.current,
+    build: function () {
+      LimeDOM.begin("Switch the theme");
+      const before = LimeDOM.theme.current;
+      LimeDOM.add.note("The choice is saved in this browser. You can put your own back.");
+      LimeDOM.add.actions({ submit: false, buttons: [
+        { label: "Toggle the theme", onClick: () => LimeDOM.theme.toggle() },
+        { label: "Put mine back", onClick: () => LimeDOM.theme.setTo(before) }
+      ]});
+      LimeDOM.end();
+    },
+    cleanup: function (theme) { LimeDOM.theme.setTo(theme); }
+  },
+  "LimeDOM.theme.onChange": {
+    setup: () => LimeDOM.theme.current,
+    build: function () {
+      LimeDOM.begin("Run on theme change");
+      const out = LimeDOM.add.note("Theme: " + LimeDOM.theme.current);
+      const stop = LimeDOM.theme.onChange(theme => {
+        if (out.isConnected) out.textContent = "Theme: " + theme;
+        else stop();
+      });
+      LimeDOM.add.actions({ submit: false, buttons: [
+        { label: "Toggle the theme", onClick: () => LimeDOM.theme.toggle() },
+        { label: "Stop watching", onClick: () => { stop(); out.textContent = "Off."; } }
+      ]});
+      LimeDOM.end();
+    },
+    cleanup: function (theme) { LimeDOM.theme.setTo(theme); }
+  },
+  "LimeDOM.language.reset": {
+    build: function () {
+      LimeDOM.begin("Back to the built-in language");
+      const out = LimeDOM.add.note("");
+      const show = () => {
+        out.textContent = "The word for Remove: " + LimeDOM.language.text("ld.action.remove");
+      };
+      const change = () => LimeDOM.language.set("lt", { "ld.action.remove": "Pašalinti" });
+      LimeDOM.add.actions({ submit: false, buttons: [
+        { label: "Use Lithuanian", onClick: () => { change(); show(); } },
+        { label: "Reset", onClick: () => { LimeDOM.language.reset(); show(); } }
+      ]});
+      show();
+      LimeDOM.end();
+    },
+    cleanup: () => LimeDOM.language.reset()
+  },
+  "LimeDOM.language.text": function () {
+    LimeDOM.begin("A message with placeholders");
+    LimeDOM.add.note(LimeDOM.language.text("ld.table.column", { number: 2 }));
+    LimeDOM.end();
+  },
+  "LimeDOM.language.number": function () {
+    LimeDOM.begin("Format a number");
+    LimeDOM.add.note(LimeDOM.language.number(2310));
+    LimeDOM.add.note(LimeDOM.language.number(0.75, { style: "percent" }));
+    LimeDOM.end();
+  },
+  "LimeDOM.language.date": function () {
+    LimeDOM.begin("Format a date");
+    LimeDOM.add.note(LimeDOM.language.date(new Date(2026, 11, 25)));
+    LimeDOM.add.note(LimeDOM.language.date("2026-12-25", { weekday: "long" }));
+    LimeDOM.end();
+  },
+  "component.update": {
+    build: function () {
+      LimeDOM.component("demoTrack", props => {
+        LimeDOM.add.note(props.title + " · " + props.artist);
+      });
+      const card = LimeDOM.add.demoTrack({ title: "Low Tide", artist: "North Sea" });
+      LimeDOM.add.actions({ submit: false, buttons: [
+        { label: "Retitle it", onClick: () => card.update(
+          { title: "Night Swim", artist: "North Sea" }) }
+      ]});
+    },
+    cleanup: function () { delete LimeDOM.add.demoTrack; }
+  },
+  "component.remove": {
+    build: function () {
+      LimeDOM.component("demoTrack", props => {
+        LimeDOM.add.note(props.title + " · " + props.artist);
+      });
+      const card = LimeDOM.add.demoTrack({ title: "Low Tide", artist: "North Sea" });
+      LimeDOM.add.note("The line above goes away when the button is pressed.");
+      LimeDOM.add.actions({ submit: false, buttons: [
+        { label: "Remove it", onClick: () => card.remove() }
+      ]});
+    },
+    cleanup: function () { delete LimeDOM.add.demoTrack; }
+  },
+  "form.el": function () {
+    LimeDOM.begin("The form element");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist", value: "Aurelia" });
+    LimeDOM.add.note("form.el is a " + form.el.tagName.toLowerCase() + " with " +
+      form.el.length + " control.");
+    LimeDOM.end();
+  },
+  "form.fields": function () {
+    LimeDOM.begin("The field records");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    form.add.input({ name: "artist", label: "Artist" });
+    form.add.input({ name: "track", label: "Track" });
+    LimeDOM.add.note("fields holds " + form.fields.length + " records: " +
+      form.fields.map(f => f.name).join(" and ") + ".");
+    LimeDOM.end();
+  },
+  "form.add": function () {
+    LimeDOM.begin("The form's builders");
+    const form = LimeDOM.add.form({ onSubmit: () => false });
+    const names = Object.keys(form.add).sort();
+    LimeDOM.add.note("form.add holds " + names.length + " builders, from " + names[0] +
+      " to " + names[names.length - 1] + ".");
+    LimeDOM.end();
+  },
+  "dataTable.el": function () {
+    LimeDOM.begin("The table region");
+    const table = LimeDOM.add.dataTable([
+      { track: "Low Tide", plays: 2310 },
+      { track: "Paper Boats", plays: 920 }
+    ]);
+    LimeDOM.add.note("table.el is a " + table.el.className + " element.");
+    LimeDOM.end();
+  },
+  "dataTable.rows": function () {
+    LimeDOM.begin("The rows on show");
+    const table = LimeDOM.add.dataTable([
+      { track: "Low Tide", plays: 2310 },
+      { track: "Paper Boats", plays: 920 }
+    ]);
+    const out = LimeDOM.add.note("rows holds both tracks.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Filter by Low", onClick: () => {
+        table.filter("Low");
+        out.textContent = "rows now holds: " + table.rows.map(row => row.track).join(", ");
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "dataTable.page": function () {
+    LimeDOM.begin("The page shown");
+    const table = LimeDOM.add.dataTable([
+      { track: "Low Tide" }, { track: "Paper Boats" }, { track: "Evening Drive" },
+      { track: "Night Swim" }, { track: "Harbour Lights" }
+    ], { pageSize: 2 });
+    LimeDOM.add.note("page is " + table.page + " of 3; the pager turns it.");
+    LimeDOM.end();
+  },
+  "LimeDOM.page.title": function () {
+    LimeDOM.begin("The page heading");
+    LimeDOM.add.note("page.title is \"" + LimeDOM.page.title + "\".");
+    LimeDOM.end();
+  },
+  "LimeDOM.page.icon": function () {
+    LimeDOM.begin("The favicon");
+    LimeDOM.add.note("The favicon lives at " + LimeDOM.page.icon + ".");
+    LimeDOM.end();
+  },
+  "LimeDOM.layout.mode": function () {
+    LimeDOM.begin("The page layout");
+    LimeDOM.add.note("The layout mode is \"" + LimeDOM.layout.mode + "\".");
+    LimeDOM.end();
+  },
+  "LimeDOM.layout.columns": function () {
+    LimeDOM.begin("The column count");
+    LimeDOM.add.note("The layout has " + LimeDOM.layout.columns + " column" +
+      (LimeDOM.layout.columns === 1 ? "." : "s."));
+    LimeDOM.end();
+  },
+  "LimeDOM.theme.current": function () {
+    LimeDOM.begin("The current theme");
+    LimeDOM.add.note("The theme is \"" + LimeDOM.theme.current + "\".");
+    LimeDOM.end();
+  },
+  "LimeDOM.language.locale": function () {
+    LimeDOM.begin("The current locale");
+    LimeDOM.add.note("The locale is \"" + LimeDOM.language.locale + "\".");
+    LimeDOM.end();
+  },
+  "LimeDOM.language.defaults": function () {
+    LimeDOM.begin("The built-in texts");
+    const keys = Object.keys(LimeDOM.language.defaults);
+    LimeDOM.add.note("The defaults hold " + keys.length + " message keys, among them \"" +
+      keys[0] + "\".");
+    LimeDOM.end();
+  },
+  "LimeDOM.palette": function () {
+    LimeDOM.begin("The chart colours");
+    LimeDOM.add.note("The palette holds " + LimeDOM.palette.length +
+      " colours, starting with " + LimeDOM.palette[0] + ".");
+    LimeDOM.end();
+  },
+  "LimeDOM.version": function () {
+    LimeDOM.begin("The library version");
+    LimeDOM.add.note("This page runs LimeDOM " + LimeDOM.version + ".");
+    LimeDOM.end();
+  },
+  "tabs.el": function () {
+    LimeDOM.begin("The tabs region");
+    const tabs = LimeDOM.add.tabs([
+      { label: "Singles", content: "The singles list." },
+      { label: "Albums", content: "The albums list." }
+    ]);
+    LimeDOM.add.note("tabs.el is a " + tabs.el.className + " element.");
+    LimeDOM.end();
+  },
+  "tabs.index": function () {
+    LimeDOM.begin("The tab shown");
+    const tabs = LimeDOM.add.tabs([
+      { label: "Singles", content: "The singles list." },
+      { label: "Albums", content: "The albums list." }
+    ]);
+    const out = LimeDOM.add.note("index is " + tabs.index + ".");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Show Albums", onClick: () => {
+        tabs.select(1);
+        out.textContent = "index is now " + tabs.index + ".";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "tabs.panels": function () {
+    LimeDOM.begin("The tab panels");
+    const tabs = LimeDOM.add.tabs([
+      { label: "Singles", content: "The singles list." },
+      { label: "Albums", content: "The albums list." }
+    ]);
+    const panels = tabs.panels;
+    LimeDOM.add.note("panels holds " + panels.length + " elements, the first a " +
+      panels[0].className + ".");
+    LimeDOM.end();
+  },
+  "accordion.el": function () {
+    LimeDOM.begin("The accordion region");
+    const list = LimeDOM.add.accordion([
+      { title: "Low Tide", content: "The first entry." },
+      { title: "Paper Boats", content: "The second entry." }
+    ]);
+    LimeDOM.add.note("list.el is a " + list.el.className + " element.");
+    LimeDOM.end();
+  },
+  "progress.el": function () {
+    LimeDOM.begin("The progress element");
+    const bar = LimeDOM.add.progress({ label: "Copying", value: 0.4 });
+    LimeDOM.add.note("bar.el is a " + bar.el.className + " element.");
+    LimeDOM.end();
+  },
+  "placeholder.el": function () {
+    LimeDOM.begin("The skeleton region");
+    const wait = LimeDOM.add.placeholder({ lines: 2, label: "chart" });
+    LimeDOM.add.note("wait.el is a " + wait.el.className + " element.");
+    LimeDOM.end();
+  },
+  "tooltip.el": function () {
+    LimeDOM.begin("The tooltip element");
+    const target = LimeDOM.add.note("Point at this line to see the tooltip.");
+    const tip = LimeDOM.ui.tooltip(target, "A plain note.");
+    LimeDOM.add.note("tip.el is a " + tip.el.className + " element.");
+    LimeDOM.end();
+  },
+  "toast.el": function () {
+    LimeDOM.begin("The toast element");
+    const out = LimeDOM.add.note("toast.el has not been read yet.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Show it", onClick: () => {
+        const toast = LimeDOM.ui.toast("Track saved.", { duration: 1200 });
+        out.textContent = "toast.el has class " + toast.el.className + ".";
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "dialog.el": function () {
+    LimeDOM.begin("The dialog element");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Open the dialog", onClick: () => {
+        LimeDOM.ui.dialog({
+          title: "Look inside",
+          content: d => LimeDOM.add.note(
+            "el is a " + d.el.tagName.toLowerCase() + ", class " + d.el.className + "."),
+          actions: [{ label: "Close", value: true }]
+        });
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "dialog.body": function () {
+    LimeDOM.begin("Where content goes");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Open the dialog", onClick: () => {
+        LimeDOM.ui.dialog({
+          title: "A place for content",
+          content: d => LimeDOM.add.note(
+            "This line sits in body, a " + d.body.tagName.toLowerCase() + " element."),
+          actions: [{ label: "Close", value: true }]
+        });
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "dialog.result": function () {
+    LimeDOM.begin("The chosen value");
+    const out = LimeDOM.add.note("Open it and pick a side.");
+    LimeDOM.add.actions({ submit: false, buttons: [
+      { label: "Ask", onClick: () => {
+        const d = LimeDOM.ui.dialog({
+          title: "Pick a side",
+          actions: [{ label: "Left", value: "left" }, { label: "Right", value: "right" }]
+        });
+        d.result.then(v => { out.textContent = "result: " + JSON.stringify(v); });
+      } }
+    ]});
+    LimeDOM.end();
+  },
+  "load.el": function () {
+    LimeDOM.begin("The load region");
+    const region = LimeDOM.add.load(
+      () => [{ track: "Low Tide" }],
+      rows => LimeDOM.add.dataTable(rows)
+    );
+    LimeDOM.add.note("region.el is a " + region.el.className + " element.");
+    LimeDOM.end();
+  },
+  "live.el": function () {
+    LimeDOM.begin("The live region");
+    const state = LimeDOM.state({ plays: 10 });
+    const view = LimeDOM.add.live(state, v => {
+      LimeDOM.add.note("Plays: " + v.plays);
+    });
+    LimeDOM.add.note("view.el is a " + view.el.className + " element.");
+    LimeDOM.end();
+  },
+  "component.el": {
+    build: function () {
+      LimeDOM.component("demoTrack", props => {
+        LimeDOM.add.note(props.title + " · " + props.artist);
+      });
+      const card = LimeDOM.add.demoTrack({ title: "Low Tide", artist: "North Sea" });
+      LimeDOM.add.note("card.el is a " + card.el.className + " element.");
+    },
+    cleanup: function () { delete LimeDOM.add.demoTrack; }
+  }
+});</script><script>LimeDOM.page.title = "LimeDOM.js v" + LimeDOM.version;
 LimeDOM.layout.mode = "columns";
 
 LimeDOM.add.title("LimeDOM.js v" + LimeDOM.version);

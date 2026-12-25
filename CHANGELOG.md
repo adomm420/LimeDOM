@@ -7,6 +7,44 @@
 All notable changes to **LimeDOM.js** will be documented here. Visit https://LimeDOM.eu for a live DEMO.
 
 ---
+
+## v0.6.5.3 - 2026-12-25
+
+### Docs
+- Every public function in the searchable docs has its own container: the signature, parameters with types, defaults and required state, callback shapes, return values, errors and the function's own changelog. The demo follows in its own card directly below the reference card, so the reference and the running example sit together.
+- The Docs index starts with a row of links to the groups, and the search card counts functions and properties separately: 148 functions and 30 properties.
+- Guides keep their walkthroughs and link to the function containers instead of repeating option tables.
+- Removed the Common field options, Field builders and Cheat Sheet guides after a fact check; their facts were merged into the function containers. The old Common field options address opens the `form.add.input` container.
+- Docs search opens whole guides and no longer hides table rows inside a guide.
+- In the Log, the My links and Image album search demos wait behind their Show demo button instead of opening on their own.
+
+### Demo
+- The router example gained a "Go to Vesper" button, which calls `LimeDOM.router.go("/tracks/:id", { params: { id: 2 } })` and opens the second track's page.
+
+## v0.6.5.2 - 2026-12-25
+
+### Removed
+- Breaking: `LimeDOM.add.filepicker()` is removed, with no alias or wrapper, together with its private helpers and text keys. Its work moved into the file field. Migration: `LimeDOM.add.filepicker({title:"Drop a file", hint:"CSV or JSON", accept:".csv,.json", mode:"table"})` becomes `LimeDOM.add.form().add.file({label:"Data file", dragDrop:true, dropTitle:"Drop a file", dropHint:"CSV or JSON", accept:".csv,.json", import:{mode:"table"}})`. An `onfile(file, url)` callback becomes `import:{onFile}`, `title2` becomes `import:{title}` and `limit` becomes `import:{limit}`. The old picker read 30 ping lines by default; `import` now reads 20 (`import:{limit}` changes it). The old picker headed results with `title2` or `title`, else "Chart" or "Ping averages"; import now titles charts with the file's name and ping logs "Ping Averages", and `import:{title}` chooses your own.
+
+### Added
+- `form.add.file({..., import})`: `import:true` or `import:{mode, title, limit, onFile}` reads the first dropped or chosen file at once. By the file's name, a `.txt` with ping-style lines draws ping averages, another `.txt` shows its first 10 lines, and everything else draws a chart from CSV, TSV or JSON; `mode` (`"chart"`, `"table"`, `"raw"`, `"pinglog"`) fixes the kind. Table mode reads CSV with `data.parseCSV`. The rest of the object goes to the chart. The file stays selected for validation, `values()` and FormData, the result is a new card on the page, and nothing is uploaded.
+
+### Unchanged
+- `form.add.file` without `import` and all its other options, the stand-alone `LimeDOM.add.file` (a plain native input), `LimeDOM.upload`, `add.chartfile`, `add.chartfilePingLog`, `data.parseCSV`, `data.toCSV` and `data.download`.
+
+### Docs
+- The searchable docs gained a php.net-style parameter reference for every public function: a signature line, a table of options with types, defaults and required state, callback shapes, returns and limits, beside the live demos. Shared option groups (common field options, form-only keys, field builders) are written once and linked, not duplicated.
+
+## v0.6.5.1 - 2026-12-25
+
+### Changed
+- Building a release package now reports the raw, gzip and Brotli sizes of each exported file automatically. The report is part of the private build process only: it is not a browser tool, it adds no API, and no sizes are published. Nothing changes for pages that use LimeDOM.
+
+## v0.6.5.0 - 2026-12-25
+
+### Changed
+- The public LimeDOM.js file is minified automatically when the release package is built. The readable development source is kept; only the exported public file changes. Pages that use LimeDOM need no build step and no new tool: the API, the examples, LimeDOM.css and the player are unchanged. No file sizes are promised; they can change from version to version.
+
 ## v0.6.4.1 - 2026-12-24
 
 ### Changed

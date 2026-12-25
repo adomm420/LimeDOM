@@ -130,12 +130,10 @@ window.LimeDOMPages = (function () {
       !document.getElementById(id));
   };
 
-  var renderCard = function (title, id, blocks, opts) {
+  var renderCard = function (title, blocks, opts) {
     var body = LimeDOM.begin(title);
     var card = cardOf(body);
-    var validId = safeId(id) ? id : null;
-    if (validId) card.id = validId;
-    renderBlocks(blocks, opts, validId);
+    renderBlocks(blocks, opts);
     LimeDOM.end();
     return card;
   };
@@ -195,18 +193,6 @@ window.LimeDOMPages = (function () {
         setHidden(item.el, !match);
         if (!match) return;
         shown++;
-        var headMatch = words.every(function (w) { return item.head.indexOf(w) !== -1; });
-        (item.tables || []).forEach(function (table) {
-          var anyRow = table.rows.some(function (row) {
-            return words.every(function (w) { return row.text.indexOf(w) !== -1; });
-          });
-          var whole = headMatch || !anyRow;
-          table.rows.forEach(function (row) {
-            var rowMatch = whole ||
-              words.every(function (w) { return row.text.indexOf(w) !== -1; });
-            setHidden(row.el, !rowMatch);
-          });
-        });
       });
       setHidden(emptyCard, !(words.length && !shown));
       search.status.textContent = words.length
@@ -244,18 +230,6 @@ window.LimeDOMPages = (function () {
     }
   };
 
-  var cardTables = function (card) {
-    return Array.prototype.map.call(card.querySelectorAll("table"), function (tbl) {
-      var rows = Array.prototype.filter.call(tbl.querySelectorAll("tr"),
-        function (tr) { return tr.querySelector("td"); });
-      return {
-        rows: rows.map(function (tr) {
-          return { el: tr, text: norm(tr.textContent) };
-        })
-      };
-    });
-  };
-
   var DEMOS = [
     {
       id: "quote",
@@ -263,7 +237,7 @@ window.LimeDOMPages = (function () {
       words: ["quote", "author", "saying", "note"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Quote");
+      LimeDOM.begin("Quote");
       LimeDOM.add.quote("Simplicity is the ultimate sophistication.", "Leonardo da Vinci");
       LimeDOM.end();
       }
@@ -273,8 +247,9 @@ window.LimeDOMPages = (function () {
       title: "My links",
       words: ["links", "webpage", "github", "url", "card"],
       opens: true,
+      wait: true,
       build: function () {
-  LimeDOM.begin("My links");
+      LimeDOM.begin("My links");
       LimeDOM.add.webpage("github.com/adomm420");
       LimeDOM.add.webpage("github.com/adomm420/Ping-Monitor");
       LimeDOM.add.webpage("github.com/adomm420/YT-Zoom");
@@ -288,7 +263,7 @@ window.LimeDOMPages = (function () {
       words: ["copy", "clipboard", "colour", "hex", "swatch", "button"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Copy buttons");
+      LimeDOM.begin("Copy buttons");
       LimeDOM.add.copy("#1db954");
       LimeDOM.add.copy(["API key: abc-123-xyz", "abc-123-xyz"]);
       LimeDOM.end();
@@ -300,7 +275,7 @@ window.LimeDOMPages = (function () {
       words: ["table", "scoreboard", "nba", "boston", "celtics", "lakers", "points", "quarter"],
       opens: true,
       build: function () {
-  LimeDOM.begin("NBA Scoreboard");
+      LimeDOM.begin("NBA Scoreboard");
       LimeDOM.add.table([
         { Team: "Boston Celtics",     Q1: 25, Q2: 27, Q3: 22, Q4: 29, Final: 103 },
         { Team: "Los Angeles Lakers", Q1: 28, Q2: 24, Q3: 31, Q4: 26, Final: 109 }
@@ -314,7 +289,7 @@ window.LimeDOMPages = (function () {
       words: ["chart", "bar", "celtics", "points", "quarter"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Celtics points by quarter");
+      LimeDOM.begin("Celtics points by quarter");
       LimeDOM.add.chart(
         [
           { label: "Q1", value: 25 },
@@ -334,7 +309,7 @@ window.LimeDOMPages = (function () {
       words: ["chart", "bar", "lakers", "points", "quarter"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Lakers points by quarter");
+      LimeDOM.begin("Lakers points by quarter");
       LimeDOM.add.chart(
         [
           { label: "Q1", value: 28 },
@@ -354,7 +329,7 @@ window.LimeDOMPages = (function () {
       words: ["pie", "chart", "lakers", "quarter", "points"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Pie Chart — Lakers by quarter");
+      LimeDOM.begin("Pie Chart — Lakers by quarter");
       LimeDOM.add.pie({ Q1:28, Q2:24, Q3:31, Q4:26 }, { title: "Points", showValues: true });
       LimeDOM.end();
       }
@@ -365,7 +340,7 @@ window.LimeDOMPages = (function () {
       words: ["pie", "chart", "celtics", "quarter", "points"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Pie Chart — Celtics by quarter");
+      LimeDOM.begin("Pie Chart — Celtics by quarter");
       LimeDOM.add.pie({ Q1:25, Q2:27, Q3:22, Q4:29 }, { title: "Points", showValues: true });
       LimeDOM.end();
       }
@@ -376,7 +351,7 @@ window.LimeDOMPages = (function () {
       words: ["pie", "chart", "versus", "comparison", "celtics", "lakers"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Pie Chart — Celtics vs Lakers");
+      LimeDOM.begin("Pie Chart — Celtics vs Lakers");
       LimeDOM.add.pie({ Celtics:103, Lakers:109 }, { title: "Points", showValues: true });
       LimeDOM.end();
       }
@@ -386,8 +361,9 @@ window.LimeDOMPages = (function () {
       title: "Image album",
       words: ["images", "album", "grid", "overlay", "preview", "photos"],
       opens: true,
+      wait: true,
       build: function () {
-  LimeDOM.begin("Image album");
+      LimeDOM.begin("Image album");
       LimeDOM.add.images([
         "https://picsum.photos/seed/lime1/600/360",
         "https://picsum.photos/seed/lime2/600/360",
@@ -403,8 +379,9 @@ window.LimeDOMPages = (function () {
       words: ["form", "playlist", "preview", "fields", "validation", "repeat", "credits", "cover"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Build a playlist");
-      LimeDOM.add.note("Local preview only. Add a credit, leave its name blank and select Preview to see how to correct a row.");
+      LimeDOM.begin("Build a playlist");
+      LimeDOM.add.note("Local preview only. Add a credit, leave its name blank and select " +
+        "Preview to see how to correct a row.");
       const playlist = LimeDOM.add.form({
         ariaLabel: "Playlist preview", errorSummary:true,
         onSubmit(values, {form}) {
@@ -415,31 +392,43 @@ window.LimeDOMPages = (function () {
             (artists.length ? " · " + artists.join(", ") : "") +
             (values.cover ? " · " + values.cover.name : "") +
             (values.moods.length ? " · " + values.moods.join(", ") : "") +
-            (values.credits.length ? " · Credits: " + values.credits.map(c=>c.artist.trim()+" ("+c.role+")").join(", ") : "");
+            (values.credits.length ? " · Credits: " + values.credits.map(c=>c.artist.trim()+
+              " ("+c.role+")").join(", ") : "");
           form.setStatus("Preview updated. Nothing was uploaded.", "success");
           return false;
         }
       });
       playlist.add.input({label:"Playlist name", name:"title", required:true, maxLength:60,
-        placeholder:"Evening mix", list:["Evening mix","Morning run"], counter:true, clearable:true,
+        placeholder:"Evening mix", list:["Evening mix","Morning run"],
+        counter:true, clearable:true,
         validate: v => v.trim() ? null : "Enter a playlist name."});
       const playback = playlist.add.fieldset({legend:"Playback"});
-      playback.add.radioGroup({name:"order", label:"Track order", options:["In order","Shuffle"], value:"In order"});
-      playback.add.range({name:"tracks", label:"Tracks", min:1, max:25, value:10, showValue:true});
+      playback.add.radioGroup({name:"order", label:"Track order", 
+        options:["In order","Shuffle"], value:"In order"});
+      playback.add.range({name:"tracks", label:"Tracks", min:1, max:25, value:10,
+        showValue:true});
       playback.add.switch({name:"repeat", label:"Repeat playlist"});
-      playback.add.select({name:"cycles", label:"Repeat for", options:["2 plays","3 plays","Until stopped"],
+      playback.add.select({name:"cycles", label:"Repeat for", 
+        options:["2 plays","3 plays","Until stopped"],
         when: values => values.repeat});
       playlist.add.repeat({name:"artists", label:"Artist", maxItems:4, placeholder:"Optional",
         addLabel:"Add artist", maxLength:60});
-      playlist.add.checkboxGroup({name:"moods",label:"Mood",options:["Calm","Upbeat","Focus"],maxSelected:2,help:"Choose up to two."});
-      playlist.add.repeatGroup({name:"credits",label:"Credit",minItems:0,maxItems:4,addLabel:"Add credit",build(row){
+      playlist.add.checkboxGroup({name:"moods",label:"Mood",options:["Calm","Upbeat","Focus"],
+        maxSelected:2,help:"Choose up to two."});
+      playlist.add.repeatGroup({name:"credits",label:"Credit",minItems:0,maxItems:4,
+        addLabel:"Add credit",build(row){
         row.add.input({name:"artist",label:"Name",required:true,maxLength:60,
           messages:{valueMissing:"Enter a name or remove this credit."},
           validate:v=>v.trim() ? null : "Enter a name or remove this credit."});
-        row.add.select({name:"role",label:"Role",options:[{label:"Performance",options:["Vocals","Guitar","Keys"]},{label:"Studio",options:["Producer","Engineer"]}]});
+        row.add.select({name:"role",label:"Role",options:[
+          {label:"Performance",options:["Vocals","Guitar","Keys"]},
+          {label:"Studio",options:["Producer","Engineer"]}]});
       }});
-      playlist.add.file({name:"cover", label:"Cover image", accept:"image/*", fileTypes:"image/*",maxFileSize:5242880,preview:true,help:"Optional image, up to 5 MiB. Stays on this device."});
-      const preview = playlist.add.output({label:"Preview", value:"Choose your settings and select Preview."});
+      playlist.add.file({name:"cover", label:"Cover image", accept:"image/*",
+        fileTypes:"image/*",maxFileSize:5242880,preview:true,
+        help:"Optional image, up to 5 MiB. Stays on this device."});
+      const preview = playlist.add.output({label:"Preview",
+        value:"Choose your settings and select Preview."});
       playlist.add.actions({submit:"Preview",reset:true});
       LimeDOM.end();
       }
@@ -450,23 +439,26 @@ window.LimeDOMPages = (function () {
       words: ["files", "drag", "drop", "attachments", "sortable", "preview"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Multiple files");
+      LimeDOM.begin("Multiple files");
       const attachments = LimeDOM.add.form({
         ariaLabel:"Multiple files", errorSummary:true, validateOn:"change",
         onSubmit(values,{form}) {
           const batch=values.attachments;
           const bytes=batch.reduce((sum,file)=>sum+file.size,0);
-          form.setStatus(batch.length+" file"+(batch.length===1?"":"s")+" · "+bytes.toLocaleString()+
+          form.setStatus(batch.length+" file"+(batch.length===1?"":"s")+" · "+
+            bytes.toLocaleString()+
             " bytes · "+batch.map(file=>file.name).join(", ")+". Nothing uploaded.","success");
           return false;
         }
       });
       attachments.add.file({
         name:"attachments", label:"Attachments", required:true, multiple:true, dragDrop:true,
-        dropTitle:"Drop files here", dropHint:"Or click to browse. New files are added to the list.",
+        dropTitle:"Drop files here", dropHint:"Or click to browse. New files are added to " +
+          "the list.",
         append:true, duplicates:false, preview:true, sortable:true,
         maxFiles:8, maxFileSize:5242880, maxTotalSize:20971520,
-        help:"Up to 8 files, 5 MiB each and 20 MiB total. Matching name, size and modification time count as a duplicate. Files stay on this device."
+        help:"Up to 8 files, 5 MiB each and 20 MiB total. Matching name, size and " +
+          "modification time count as a duplicate. Files stay on this device."
       });
       attachments.add.actions({submit:"Preview files",reset:true});
       LimeDOM.end();
@@ -479,7 +471,8 @@ window.LimeDOMPages = (function () {
       opens: true,
       build: function () {
         LimeDOM.begin("Searchable choice");
-        LimeDOM.add.note("Type part of a name, or use the arrow keys and Enter. Nothing is sent.");
+        LimeDOM.add.note("Type part of a name, or use the arrow keys and Enter. Nothing is " +
+          "sent.");
         const seat = LimeDOM.add.form({
           ariaLabel:"Searchable choice",
           onSubmit(values,{form}) {
@@ -512,7 +505,8 @@ window.LimeDOMPages = (function () {
       opens: true,
       build: function () {
         LimeDOM.begin("Server combobox");
-        LimeDOM.add.note("Simulated data: the options come from a local list, with a short delay. No server is contacted and nothing leaves this device.");
+        LimeDOM.add.note("Simulated data: the options come from a local list, with a short " +
+          "delay. No server is contacted and nothing leaves this device.");
         const stations = ["Aberdeen","Aviemore","Elgin","Inverness","Lagos",
                           "Leiden","Lisbon","Ljubljana","London","Lund"];
         let failNext = false;
@@ -553,10 +547,12 @@ window.LimeDOMPages = (function () {
       opens: true,
       build: function () {
         LimeDOM.begin("Shared data");
-        LimeDOM.add.note("One state feeds the form, the summary and the button. Nothing is sent.");
+        LimeDOM.add.note("One state feeds the form, the summary and the button. Nothing is " +
+          "sent.");
         const plays = LimeDOM.state({name:"", plays:"0"});
         const track = LimeDOM.add.form({ariaLabel:"Shared data"});
-        track.add.input({name:"name", label:"Track name", placeholder:"Evening Drive", maxLength:60});
+        track.add.input({name:"name", label:"Track name", placeholder:"Evening Drive",
+          maxLength:60});
         track.add.input({name:"plays", label:"Plays", type:"number", min:0, max:999999});
         track.connect(plays);
         LimeDOM.add.live(plays, values => {
@@ -566,7 +562,8 @@ window.LimeDOMPages = (function () {
             (count === 1 ? " play." : " plays."));
         });
         LimeDOM.add.actions({submit:false, buttons:[
-          {label:"Add one play", onClick() { plays.set("plays", (Number(plays.get("plays")) || 0) + 1); }}
+          {label:"Add one play", onClick() { plays.set("plays",
+            (Number(plays.get("plays")) || 0) + 1); }}
         ]});
         LimeDOM.end();
       }
@@ -579,7 +576,8 @@ window.LimeDOMPages = (function () {
       opens: true,
       build: function () {
         LimeDOM.begin("Loading states");
-        LimeDOM.add.note("Simulated data: the source is a function over a local list, with a timer for the delay. No server is contacted and nothing leaves this device.");
+        LimeDOM.add.note("Simulated data: the source is a function over a local list, with a " +
+          "timer for the delay. No server is contacted and nothing leaves this device.");
         let answer = "rows";
         LimeDOM.add.actions({submit:false, buttons:[
           {label:"Answer with rows", onClick() { answer = "rows"; }},
@@ -615,9 +613,11 @@ window.LimeDOMPages = (function () {
       title: "Custom components",
       words: ["component", "custom", "reuse", "props", "play", "button"],
       opens: true,
+      cleanup: function () { delete LimeDOM.add.demoTrack; },
       build: function () {
-  LimeDOM.begin("Custom components");
-      LimeDOM.add.note("One LimeDOM.component call, two track cards with different props. Each Play button counts on its own card.");
+      LimeDOM.begin("Custom components");
+      LimeDOM.add.note("One LimeDOM.component call, two track cards with different props. " +
+        "Each Play button counts on its own card.");
       LimeDOM.component("demoTrack", (props) => {
         let plays = 0;
         const view = LimeDOM.add.note(props.title + " · " + props.artist + " — 0 plays");
@@ -627,14 +627,14 @@ window.LimeDOMPages = (function () {
         play.textContent = "Play";
         play.addEventListener("click", () => {
           plays += 1;
-          view.textContent = props.title + " · " + props.artist + " — " + plays + (plays === 1 ? " play" : " plays");
+          view.textContent = props.title + " · " + props.artist + " — " + plays +
+            (plays === 1 ? " play" : " plays");
         });
         view.parentElement.appendChild(play);
       });
       LimeDOM.add.demoTrack({ title: "Night Drive", artist: "Aurelia" });
       LimeDOM.add.demoTrack({ title: "Low Tide", artist: "North Sea" });
       LimeDOM.end();
-
       }
     },
     {
@@ -643,17 +643,20 @@ window.LimeDOMPages = (function () {
       words: ["router", "pages", "navigation", "reload", "links", "hash", "tracks", "start", "stop"],
       opens: false,
       build: function () {
-  LimeDOM.begin("Pages without reloading");
-      LimeDOM.add.note("A tiny site with three pages: a list, an item page that reads its id from the address, and an unknown address. Press Start. The example opens at the bottom of this page, below all the cards. Use its links and your browser's Back button. Nothing else on this page changes; Stop ends it.");
+      LimeDOM.begin("Pages without reloading");
+      LimeDOM.add.note("A tiny site with three pages: a list, an item page that reads its id " +
+        "from the address, and an unknown address. Press Start. The example opens at the " +
+        "bottom of this page, below all the cards. Use its links and your browser's Back " +
+        "button. Nothing else on this page changes; Stop ends it.");
       var pageTracks = {
         1: { title: "Aurora", artist: "Borderland" },
         2: { title: "Vesper", artist: "Night Swim" }
       };
       var pageExample = null;
-      var pageStop = function () {
-        LimeDOM.add.actions({ submit: false, buttons: [
+      var pageStop = function (more) {
+        LimeDOM.add.actions({ submit: false, buttons: (more || []).concat([
           { label: "Stop the example", onClick: function () { stopExample(); } }
-        ] });
+        ]) });
       };
       var scrollExampleIntoView = function (focusHead) {
         var view = document.querySelector(".ld-view");
@@ -689,7 +692,8 @@ window.LimeDOMPages = (function () {
       var startExample = function (move, focusHead) {
         if (pageExample) return;
         if (location.hash.indexOf("#/") !== 0) {
-          try { history.replaceState(null, "", location.pathname + location.search + "#/tracks"); } catch (e) {}
+          try { history.replaceState(null, "", location.pathname + location.search +
+            "#/tracks"); } catch (e) {}
         }
         pageExample = LimeDOM.router({
           "/tracks": function () {
@@ -700,7 +704,9 @@ window.LimeDOMPages = (function () {
                 LimeDOM.router.link("/tracks/:id", { params: { id: Number(id) } }));
             });
             LimeDOM.add.link("An unknown address", LimeDOM.router.link("/nowhere"));
-            pageStop();
+            pageStop([{ label: "Go to Vesper", onClick: function () {
+              LimeDOM.router.go("/tracks/:id", { params: { id: 2 } });
+            } }]);
             LimeDOM.end();
           },
           "/tracks/:id": function (route) {
@@ -730,7 +736,9 @@ window.LimeDOMPages = (function () {
         if (!pageExample) return;
         pageExample = null;
         LimeDOM.router.stop();
-        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+        try {
+          history.replaceState(null, "", location.pathname + location.search);
+        } catch (e) {}
         var buttons = pageButtons.querySelectorAll("button");
         buttons[0].disabled = false;
         buttons[1].disabled = true;
@@ -739,7 +747,8 @@ window.LimeDOMPages = (function () {
         if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
       };
       var pageButtons = LimeDOM.add.actions({ submit: false, buttons: [
-        { label: "Start the example", primary: true, onClick: function () { startExample(true, true); } },
+        { label: "Start the example", primary: true,
+          onClick: function () { startExample(true, true); } },
         { label: "Stop the example", onClick: stopExample }
       ] });
       pageButtons.querySelectorAll("button")[1].disabled = true;
@@ -754,8 +763,13 @@ window.LimeDOMPages = (function () {
               "number", "date", "start", "stop"],
       opens: false,
       build: function () {
-  LimeDOM.begin("Another language");
-      LimeDOM.add.note("Press Start for a small Lithuanian example. It opens at the bottom of this page, below all the cards. Only the example's own card is translated: the language is set while that card is built and returned to English straight after, because every control keeps the language it was built with. The example card carries its own lang=\"lt\", so screen readers read it in Lithuanian. Nothing else on this page changes. Stop removes the example.");
+      LimeDOM.begin("Another language");
+      LimeDOM.add.note("Press Start for a small Lithuanian example. It opens at the bottom " +
+        "of this page, below all the cards. Only the example's own card is translated: the " +
+        "language is set while that card is built and returned to English straight after, " +
+        "because every control keeps the language it was built with. The example card " +
+        "carries its own lang=\"lt\", so screen readers read it in Lithuanian. Nothing else " +
+        "on this page changes. Stop removes the example.");
       var langExample = null;
       var startExample = function () {
         if (langExample) return;
@@ -766,15 +780,18 @@ window.LimeDOMPages = (function () {
         try {
           LimeDOM.language.set("lt", {
             "ld.form.submit": "Siųsti",
-            "ld.table.rows": { one: "{count} eilutė", few: "{count} eilutės", other: "{count} eilučių" },
+            "ld.table.rows": { one: "{count} eilutė", few: "{count} eilutės",
+              other: "{count} eilučių" },
             "shop.greeting": "Labas, {name}"
           }, { fallback: { "shop.greeting": "Hello, {name}" } });
           langExample = LimeDOM.begin("Pavyzdys lietuviškai");
           LimeDOM.add.note(LimeDOM.language.text("shop.greeting", { name: "Ona" }));
-          var langForm = LimeDOM.add.form({ ariaLabel: "Pavyzdys", onSubmit: function () { return false; } });
+          var langForm = LimeDOM.add.form({ ariaLabel: "Pavyzdys",
+            onSubmit: function () { return false; } });
           langForm.add.input({ name: "vardas", label: "Vardas", maxLength: 40 });
           langForm.add.actions();
-          LimeDOM.add.note(LimeDOM.language.number(1234.5, { style: "currency", currency: "EUR" }));
+          LimeDOM.add.note(LimeDOM.language.number(1234.5, { style: "currency",
+            currency: "EUR" }));
           LimeDOM.add.note(LimeDOM.language.date(new Date(), { dateStyle: "medium" }));
           LimeDOM.add.note(LimeDOM.language.text("ld.table.rows", { count: 3 }));
           LimeDOM.end();
@@ -817,10 +834,12 @@ window.LimeDOMPages = (function () {
       words: ["upload", "progress", "bar", "simulate", "cancel", "signal"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Upload progress");
-      LimeDOM.add.note("Simulated upload. The bar moves on a timer and nothing leaves this device.");
+      LimeDOM.begin("Upload progress");
+      LimeDOM.add.note("Simulated upload. The bar moves on a timer and nothing leaves this " +
+        "device.");
       const transfer = LimeDOM.add.form({
-        ariaLabel:"Simulated upload", pendingMessage:"Simulating upload…", successMessage:"Simulation finished. Nothing was uploaded.",
+        ariaLabel:"Simulated upload", pendingMessage:"Simulating upload…",
+        successMessage:"Simulation finished. Nothing was uploaded.",
         async onSubmit(values,{progress,signal}) {
           for (let step=0; step<=20 && !signal.aborted; step++) {
             progress(step/20,"Simulated upload");
@@ -828,7 +847,8 @@ window.LimeDOMPages = (function () {
           }
         }
       });
-      transfer.add.actions({submit:"Start simulation",buttons:[{label:"Cancel",onClick:()=>transfer.cancelSubmit()}]});
+      transfer.add.actions({submit:"Start simulation",buttons:[{label:"Cancel",
+        onClick:()=>transfer.cancelSubmit()}]});
       LimeDOM.end();
       }
     },
@@ -838,7 +858,7 @@ window.LimeDOMPages = (function () {
       words: ["datatable", "library", "tracks", "sort", "filter", "page", "export", "csv"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Track library");
+      LimeDOM.begin("Track library");
       LimeDOM.add.dataTable([
         {track:"Evening Drive",artist:"June Park",plays:1840,added:"2026-03-14"},
         {track:"Paper Boats",artist:"Ada Wren",plays:920,added:"2026-05-02"},
@@ -848,9 +868,11 @@ window.LimeDOMPages = (function () {
         {track:"Second Sun",artist:"Mira Holt",plays:3050,added:"2025-09-18"},
         {track:"Quiet Rooms",artist:"Tomas Reed",plays:null,added:"2026-10-01"}
       ],{
-        caption:"Sample tracks", sortable:true, filter:true, pageSize:3, stack:true, exportName:"sample-tracks.csv",
+        caption:"Sample tracks", sortable:true, filter:true, pageSize:3, stack:true,
+        exportName:"sample-tracks.csv",
         columns:[{key:"track",label:"Track"},{key:"artist",label:"Artist"},
-          {key:"plays",label:"Plays",align:"right",format:v=>v==null ? "No data" : v.toLocaleString()},{key:"added",label:"Added"}]
+          {key:"plays",label:"Plays",align:"right",
+            format:v=>v==null ? "No data" : v.toLocaleString()},{key:"added",label:"Added"}]
       });
       LimeDOM.end();
       }
@@ -861,20 +883,25 @@ window.LimeDOMPages = (function () {
       words: ["tabs", "line", "chart", "accordion", "placeholder", "loading", "panels"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Tabs and line chart");
+      LimeDOM.begin("Tabs and line chart");
       LimeDOM.add.tabs([
         {label:"Plays",content(){
-          LimeDOM.add.line({labels:["Mon","Tue","Wed","Thu","Fri","Sat"],series:{Radio:[12,19,14,22,30,41],Library:[8,9,15,13,18,24]}},{title:"Sample plays"});
+          LimeDOM.add.line({labels:["Mon","Tue","Wed","Thu","Fri","Sat"],
+            series:{Radio:[12,19,14,22,30,41],Library:[8,9,15,13,18,24]}},
+            {title:"Sample plays"});
         }},
         {label:"Questions",content(){
           LimeDOM.add.accordion([
-            {title:"When is a tab built?",content:"The first time you open it. Charts in other tabs do no work until then.",open:true},
-            {title:"Can I use the keyboard?",content:"Yes. Use the arrow keys, Home and End to move between tabs."}
+            {title:"When is a tab built?",content:"The first time you open it. Charts in " +
+              "other tabs do no work until then.",open:true},
+            {title:"Can I use the keyboard?",content:"Yes. Use the arrow keys, Home and End " +
+              "to move between tabs."}
           ],{single:true});
         }},
         {label:"Loading",content(){
           const waiting=LimeDOM.add.placeholder({lines:3,label:"Loading sample"});
-          setTimeout(()=>waiting.replace("Loaded. This placeholder was replaced after two seconds."),2000);
+          setTimeout(()=>waiting.replace("Loaded. This placeholder was replaced after two " +
+            "seconds."),2000);
         }}
       ],{label:"Sample panels"});
       LimeDOM.end();
@@ -886,21 +913,27 @@ window.LimeDOMPages = (function () {
       words: ["dialog", "modal", "confirm", "toast", "tooltip", "rename", "delete"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Dialogs and notifications");
+      LimeDOM.begin("Dialogs and notifications");
       const messages = LimeDOM.add.actions({submit:false,buttons:[
         {label:"Rename",onClick(){
           LimeDOM.ui.dialog({
             title:"Rename playlist",
             content(dialog){
-              const rename=LimeDOM.add.form({onSubmit(values){ dialog.close(values.name.trim()); return false; }});
-              rename.add.input({name:"name",label:"New name",required:true,maxLength:60,validate:v=>v.trim() ? null : "Enter a name."});
-              rename.add.actions({submit:"Rename",buttons:[{label:"Cancel",onClick:()=>dialog.close()}]});
+              const rename=LimeDOM.add.form({onSubmit(values){ dialog.close(values.name.trim());
+                return false; }});
+              rename.add.input({name:"name",label:"New name",required:true,maxLength:60,
+                validate:v=>v.trim() ? null : "Enter a name."});
+              rename.add.actions({submit:"Rename",buttons:[{label:"Cancel",
+                onClick:()=>dialog.close()}]});
             }
-          }).result.then(name=>{ if (name) LimeDOM.ui.toast("Renamed to "+name+" in this preview.",{kind:"success"}); });
+          }).result.then(name=>{ if (name) LimeDOM.ui.toast("Renamed to "+name+
+            " in this preview.",{kind:"success"}); });
         }},
         {label:"Delete",async onClick(){
-          if (!await LimeDOM.ui.confirm("Delete the sample playlist? Nothing real is removed.",{title:"Delete playlist",confirm:"Delete",danger:true})) return;
-          LimeDOM.ui.toast("Sample playlist deleted.",{action:{label:"Undo",onClick:()=>LimeDOM.ui.toast("Restored.",{kind:"success"})}});
+          if (!await LimeDOM.ui.confirm("Delete the sample playlist? Nothing real is removed.",
+            {title:"Delete playlist",confirm:"Delete",danger:true})) return;
+          LimeDOM.ui.toast("Sample playlist deleted.",{action:{label:"Undo",
+            onClick:()=>LimeDOM.ui.toast("Restored.",{kind:"success"})}});
         }}
       ]});
       LimeDOM.ui.tooltip(messages.querySelector("button"),"Opens a dialog with its own form");
@@ -908,18 +941,17 @@ window.LimeDOMPages = (function () {
       }
     },
     {
-      id: "filepicker",
+      id: "import-file",
       title: "Try your own file",
-      words: ["filepicker", "file", "csv", "json", "tsv", "import", "drop", "parse"],
+      words: ["import", "file", "csv", "json", "tsv", "drop", "parse", "ping"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Try your own file");
-      LimeDOM.add.note("This picker reads one file immediately. Use Multiple files above to keep a list instead.");
-      LimeDOM.add.filepicker({
-        title: "Drop CSV/JSON/TSV or Ping-Check .txt",
-        hint:  "Auto-detect & render",
-        accept: ".csv,.tsv,.json,.txt",
-        limit: 40
+      LimeDOM.begin("Try your own file");
+      LimeDOM.add.note("Choose a CSV, TSV or JSON file to draw a chart. Nothing is uploaded.");
+      const form = LimeDOM.add.form();
+      form.add.file({
+        name:"data", label:"Data file", dragDrop:true, dropTitle:"Drop a data file here",
+        accept:".csv,.tsv,.json,.txt", import:true
       });
       LimeDOM.end();
       }
@@ -930,7 +962,7 @@ window.LimeDOMPages = (function () {
       words: ["countdown", "timer", "minutes", "nap"],
       opens: true,
       build: function () {
-  LimeDOM.begin("Countdown example");
+      LimeDOM.begin("Countdown example");
       LimeDOM.add.countdown(Date.now()+2*60e3, { title:"2 min timer", start:Date.now() });
       LimeDOM.end();
       }
@@ -941,10 +973,13 @@ window.LimeDOMPages = (function () {
       words: ["radio", "player", "music", "track", "play", "live", "nap", "timer"],
       opens: false,
       build: function () {
-  LimeDOM.begin("LimeDOM Radio");
-      LimeDOM.add.note("The player at the top of this page loops one track. Press Play to join the live moment, or open it in a new tab to keep listening while you browse.");
-      LimeDOM.add.note("Try the ∞ button beside the track time: it opens a nap timer with separate hour and minute controls.");
-      LimeDOM.add.note("See player.html for the standalone player and PLAYER.md for setup and checks.");
+      LimeDOM.begin("LimeDOM Radio");
+      LimeDOM.add.note("The player at the top of this page loops one track. Press Play to " +
+        "join the live moment, or open it in a new tab to keep listening while you browse.");
+      LimeDOM.add.note("Try the ∞ button beside the track time: it opens a nap timer with " +
+        "separate hour and minute controls.");
+      LimeDOM.add.note("See player.html for the standalone player and PLAYER.md for setup " +
+        "and checks.");
       LimeDOM.end();
       }
     }
@@ -1039,7 +1074,7 @@ window.LimeDOMPages = (function () {
     } else done(fallback());
   };
 
-  var codeBox = function (source) {
+  var codeBox = function (source, always) {
     var box = document.createElement("div");
     box.className = "ld-codebox";
     var head = document.createElement("div");
@@ -1059,13 +1094,14 @@ window.LimeDOMPages = (function () {
     var code = document.createElement("code");
     code.textContent = source;
     pre.appendChild(code);
-    if (String(source).split("\n").length > 15) {
-      pre.hidden = true;
+    var long = String(source).split("\n").length > 15;
+    if (long || always) {
+      pre.hidden = long;
       var toggle = document.createElement("button");
       toggle.type = "button";
       toggle.className = "ld-btn";
-      toggle.textContent = "Show code";
-      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = long ? "Show code" : "Hide code";
+      toggle.setAttribute("aria-expanded", long ? "false" : "true");
       toggle.addEventListener("click", function () {
         pre.hidden = !pre.hidden;
         toggle.textContent = pre.hidden ? "Show code" : "Hide code";
@@ -1078,38 +1114,38 @@ window.LimeDOMPages = (function () {
     return box;
   };
 
-  var finishTopicSearch = function (search, items, topics, opts, logEntries, plainFirst) {
-    topicStyles();
-    var field = search.field;
-    var stack = items.length ? items[0].el.parentElement : document.querySelector(".ld-stack");
-    var emptyBody = LimeDOM.begin("No results");
-    LimeDOM.add.note("No cards match the search. Clear the field to see everything again.");
-    LimeDOM.end();
-    var emptyCard = cardOf(emptyBody);
-    setHidden(emptyCard, true);
-    search.searchCard.insertAdjacentElement("afterend", emptyCard);
+  var startDemo = function (entry) {
+    var before = entry.setup ? entry.setup() : undefined;
+    var run;
+    try {
+      run = runDemo(entry);
+    } catch (error) {
+      console.error("[LimeDOM] demo failed:", entry.id, error);
+      LimeDOM.end();
+      run = runDemo({ build: function () {
+        LimeDOM.add.note("This demo could not start. See the console for details.");
+      } });
+    }
+    run.before = before;
+    return run;
+  };
 
-    var live = {};
+  var endDemo = function (dstate) {
+    if (!dstate.entry.cleanup || dstate.ended) return;
+    dstate.ended = true;
+    try { dstate.entry.cleanup(dstate.before); }
+    catch (error) { console.error("[LimeDOM] demo cleanup failed:", dstate.entry.id, error); }
+  };
+
+  var searchLink = function (title) {
+    var a = document.createElement("a");
+    a.href = "?q=" + encodeURIComponent(title);
+    a.textContent = title;
+    return a;
+  };
+
+  var demoHost = function (opts, stack, linkTo) {
     var liveDemos = [];
-    var settleTimer = null;
-    var aboveCard = null;
-    var logStates = {};
-
-    var scoreOfTopic = function (topic, words) {
-      if (!words.length) return 0;
-      var inHead = words.every(function (w) {
-        return (topic.item ? topic.item.head.indexOf(w) !== -1 : false) ||
-          topic.demoHead.indexOf(w) !== -1 ||
-          topic.logHead.indexOf(w) !== -1;
-      });
-      if (inHead) return 3;
-      var inText = words.every(function (w) {
-        return (topic.item ? topic.item.text.indexOf(w) !== -1 : false) ||
-          topic.logText.indexOf(w) !== -1;
-      });
-      if (inText) return 2;
-      return words.every(function (w) { return topic.source.indexOf(w) !== -1; }) ? 1 : 0;
-    };
 
     var buildDemo = function (dstate) {
       if (dstate.made) return;
@@ -1118,7 +1154,10 @@ window.LimeDOMPages = (function () {
         clearDemo(oldest);
         showRow(oldest);
       }
-      var made = runDemo(dstate.entry).made;
+      var run = startDemo(dstate.entry);
+      var made = run.made;
+      dstate.before = run.before;
+      dstate.ended = false;
       var anchor = dstate.result;
       made.forEach(function (el) {
         anchor.insertAdjacentElement("afterend", el);
@@ -1150,6 +1189,7 @@ window.LimeDOMPages = (function () {
       });
       dstate.made = null;
       dstate.result.hidden = true;
+      endDemo(dstate);
     };
 
     var showRow = function (dstate) {
@@ -1160,6 +1200,16 @@ window.LimeDOMPages = (function () {
       });
       dstate.exCard.lastElementChild.appendChild(dstate.row);
     };
+
+    var offer = function (pending) {
+      pending.forEach(function (dstate) {
+        if (dstate.made) return;
+        if (liveDemos.length < 3 && !dstate.entry.wait) buildDemo(dstate);
+        else if (!dstate.row) showRow(dstate);
+      });
+    };
+
+    window.addEventListener("pagehide", function () { liveDemos.forEach(endDemo); });
 
     var buildGroup = function (state) {
       var topic = state.topic;
@@ -1177,7 +1227,7 @@ window.LimeDOMPages = (function () {
       call.textContent = topic.card.call;
       body.appendChild(call);
       partLabel(body, "Description and rules");
-      renderBlocks(topic.blocks, opts, null);
+      renderBlocks(topic.blocks, opts, topic.id);
       LimeDOM.end();
       group.appendChild(card);
       state.demos = {};
@@ -1219,10 +1269,7 @@ window.LimeDOMPages = (function () {
           links.className = "ld-note ld-topic-links";
           topic.see.forEach(function (other, index) {
             if (index) links.appendChild(document.createTextNode(", "));
-            var a = document.createElement("a");
-            a.href = "?q=" + encodeURIComponent(other.title);
-            a.textContent = other.title;
-            links.appendChild(a);
+            links.appendChild(linkTo ? linkTo(other) : searchLink(other.title));
           });
           tail.appendChild(links);
         }
@@ -1230,9 +1277,40 @@ window.LimeDOMPages = (function () {
         state.tail = cardOf(tail);
         group.appendChild(state.tail);
       }
-      if (topic.item) topic.item.el.insertAdjacentElement("beforebegin", group);
-      else stack.appendChild(group);
+      stack.appendChild(group);
       return state;
+    };
+
+    return { build: buildDemo, clear: clearDemo, offer: offer, group: buildGroup };
+  };
+
+  var finishTopicSearch = function (search, items, topics, opts) {
+    topicStyles();
+    var field = search.field;
+    var stack = items.length ? items[0].el.parentElement : document.querySelector(".ld-stack");
+    var emptyBody = LimeDOM.begin("No results");
+    LimeDOM.add.note("No cards match the search. Clear the field to see everything again.");
+    LimeDOM.end();
+    var emptyCard = cardOf(emptyBody);
+    setHidden(emptyCard, true);
+    search.searchCard.insertAdjacentElement("afterend", emptyCard);
+
+    var live = {};
+    var host = demoHost(opts, stack);
+    var settleTimer = null;
+    var aboveCard = null;
+
+    var scoreOfTopic = function (topic, words) {
+      if (!words.length) return 0;
+      var inHead = words.every(function (w) {
+        return topic.demoHead.indexOf(w) !== -1 || topic.logHead.indexOf(w) !== -1;
+      });
+      if (inHead) return 3;
+      var inText = words.every(function (w) {
+        return topic.logText.indexOf(w) !== -1;
+      });
+      if (inText) return 2;
+      return words.every(function (w) { return topic.source.indexOf(w) !== -1; }) ? 1 : 0;
     };
 
     var restoreOrder = function () {
@@ -1248,34 +1326,14 @@ window.LimeDOMPages = (function () {
       var ranked = [];
       var shownTopics = 0;
       var shownCards = 0;
-      var matched = {};
-      (logEntries || []).forEach(function (entry, index) {
-        var head = norm(entry.version + " " + (entry.label || ""));
-        var match = words.length && words.every(function (w) {
-          return head.indexOf(w) !== -1;
-        });
-        var state = logStates[entry.version];
-        if (state && !match) setHidden(state.el, true);
-        if (!match) return;
-        if (!state) {
-          state = logStates[entry.version] = {
-            el: renderCard(logTitle(entry), null, noteBlocks(entry.notes), opts)
-          };
-          setHidden(state.el, true);
-        }
-        setHidden(state.el, false);
-        shownCards++;
-        ranked.push({ score: 4, pos: index, el: state.el });
-      });
       topics.forEach(function (topic) {
         var score = scoreOfTopic(topic, words);
         var state = live[topic.id];
         var show = words.length && score > 0;
-        if (topic.item) setHidden(topic.item.el, true);
         if (!show) {
           if (state) {
             Object.keys(state.demos).forEach(function (id) {
-              clearDemo(state.demos[id]);
+              host.clear(state.demos[id]);
             });
             state.group.remove();
             delete live[topic.id];
@@ -1283,40 +1341,23 @@ window.LimeDOMPages = (function () {
           }
           return;
         }
-        matched[topic.id] = true;
         shownTopics++;
         if (!state) {
           state = live[topic.id] = { topic: topic, shown: false, group: null,
             demos: {}, tail: null };
-          buildGroup(state);
+          host.group(state);
         }
         state.shown = true;
         setHidden(state.group, false);
         ranked.push({ score: score, pos: topic.pos, el: state.group, group: state.group });
       });
       items.forEach(function (item, index) {
-        if (matched[item.id]) return;
-        var topic = item.topic;
-        if (topic && words.length) { setHidden(item.el, true); return; }
-        if (topic) { setHidden(item.el, false); return; }
         var match = words.every(function (w) { return item.text.indexOf(w) !== -1; });
         setHidden(item.el, !match);
         if (!match) return;
         shownCards++;
-        var plainScore = words.every(function (w) { return item.head.indexOf(w) !== -1; }) ? 3 : 2;
-        if (plainFirst) plainScore += 2;
-        ranked.push({ score: plainScore, pos: index, el: item.el });
-        var headMatch = words.every(function (w) { return item.head.indexOf(w) !== -1; });
-        (item.tables || []).forEach(function (table) {
-          var anyRow = table.rows.some(function (row) {
-            return words.every(function (w) { return row.text.indexOf(w) !== -1; });
-          });
-          var whole = headMatch || !anyRow;
-          table.rows.forEach(function (row) {
-            setHidden(row.el, !(whole ||
-              words.every(function (w) { return row.text.indexOf(w) !== -1; })));
-          });
-        });
+        var inHead = words.every(function (w) { return item.head.indexOf(w) !== -1; });
+        ranked.push({ score: inHead ? 5 : 4, pos: index, el: item.el });
       });
       setHidden(emptyCard, !(words.length && !shownTopics && !shownCards));
       if (aboveCard) aboveCard.classList.remove("ld-topic-above");
@@ -1363,10 +1404,7 @@ window.LimeDOMPages = (function () {
           if (dstate && !dstate.made) pending.push(dstate);
         });
       });
-      pending.forEach(function (dstate) {
-        if (liveDemos.length < 3) buildDemo(dstate);
-        else if (!dstate.row) showRow(dstate);
-      });
+      host.offer(pending);
     };
 
     var scheduleSettle = function () {
@@ -1419,7 +1457,7 @@ window.LimeDOMPages = (function () {
     };
   };
 
-  var buildTopics = function (entries, byId, items, logsByTopic, resolve) {
+  var buildTopics = function (entries, byId, logsByTopic, resolve) {
     var topics = [];
     (entries || []).forEach(function (entry, index) {
       var demos = (entry.demos || []).map(function (id) { return DEMOS_BY_ID[id]; })
@@ -1431,7 +1469,6 @@ window.LimeDOMPages = (function () {
         id: entry.id,
         pos: index,
         card: entry,
-        item: items ? items[index] : null,
         demos: demos,
         logs: logs,
         see: (entry.see || []).map(function (id) { return byId[id]; }).filter(Boolean),
@@ -1464,26 +1501,550 @@ window.LimeDOMPages = (function () {
     return logsByTopic;
   };
 
+  var FUNCTION_DEMOS = Object.create(null);
+  var demos = function (map) {
+    Object.keys(map || {}).forEach(function (id) {
+      var item = typeof map[id] === "function" ? { build: map[id] } : map[id];
+      FUNCTION_DEMOS[id] = { id: id, title: id, words: [], opens: true, build: item.build,
+        setup: item.setup, cleanup: item.cleanup, wait: !!item.wait };
+    });
+  };
+
+  var make = function (tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+
+  var dotted = function (node, text) {
+    String(text).split(".").forEach(function (part, index) {
+      if (index) node.append(".", document.createElement("wbr"));
+      node.append(part);
+    });
+    return node;
+  };
+
+  var newestFirst = function (rows) {
+    var numbers = function (row) { return String(row[0]).split(".").map(Number); };
+    return rows.slice().sort(function (a, b) {
+      var x = numbers(a), y = numbers(b);
+      for (var i = 0; i < Math.max(x.length, y.length); i++) {
+        if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0);
+      }
+      return 0;
+    });
+  };
+
+  var functionStyles = function () {
+    if (document.getElementById("ld-fn-styles")) return;
+    var style = document.createElement("style");
+    style.id = "ld-fn-styles";
+    var mono = "font-family:ui-monospace,Menlo,Consolas,monospace";
+    style.textContent = [
+      ".ld-fn{font-size:14px;line-height:1.55}",
+      ".ld-fn .ld-sechead{white-space:normal;overflow-wrap:anywhere}",
+      ".ld-fn .ld-sechead:focus{outline:none}",
+      ".ld-fn-ref>.ld-sechead{font-size:22px;" + mono + "}",
+      ".ld-fn-ref p,.ld-fn-ref ul,.ld-params{margin:0;max-width:80ch}",
+      ".ld-fn-ref ul{padding-left:18px}",
+      ".ld-fn-ref li+li{margin-top:4px}",
+      ".ld-fn-part{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--border);font-size:16px;line-height:1.3}",
+      ".ld-fn .ld-topic-call{max-width:none;font-size:13px}",
+      ".ld-fn-caution{max-width:80ch;padding:8px 12px;border:1px solid var(--border);border-left:3px solid var(--text);border-radius:8px}",
+      ".ld-params dt{margin-top:12px;overflow-wrap:anywhere}",
+      ".ld-params>dt:first-child{margin-top:0}",
+      ".ld-params dt code{font-size:14px;font-weight:700;" + mono + "}",
+      ".ld-param-type{margin-left:8px;font-size:13px;opacity:.85;" + mono + "}",
+      ".ld-param-need{margin-left:8px;font-size:13px;opacity:.85}",
+      ".ld-params dd{margin:2px 0 0}",
+      ".ld-params .ld-params{margin-top:10px;padding-left:14px;border-left:2px solid var(--border)}",
+      ".ld-params .ld-param-hit{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}",
+      ".ld-fn-shared{max-width:80ch;margin-top:8px;border:1px solid var(--border);border-radius:8px}",
+      ".ld-fn-shared>summary{padding:11px 14px;cursor:pointer;font-weight:600}",
+      ".ld-fn-shared>summary:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:8px}",
+      ".ld-fn-shared>div{display:grid;gap:10px;padding:2px 14px 14px}",
+      ".ld-fn-groups{padding:12px}",
+      ".ld-fn-groups>div{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;line-height:1.3}",
+      ".ld-stack[data-layout=columns]>.ld-card.ld-fn-groups{column-span:all;-webkit-column-span:all;margin-top:var(--gap)}",
+      ".ld-stack[data-layout=grid]>.ld-fn-groups{grid-column:1/-1}",
+      ".ld-fn-groups a{padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card2);color:var(--text);text-decoration:none}",
+      ".ld-fn-groups a:hover{text-decoration:underline}",
+      ".ld-fn-groups a:focus-visible{outline:2px solid var(--text);outline-offset:2px}",
+      ".ld-stack>.ld-card[id^=group-]{scroll-margin-top:80px}",
+      ".ld-fn-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:13px;line-height:1.4}",
+      ".ld-fn-list .ld-link{overflow-wrap:anywhere}",
+      ".ld-fn-list .ld-fn-name{font-weight:600;" + mono + "}",
+      ".ld-fn-list span{display:block}",
+      ".ld-fn-why{opacity:.85}",
+      ".ld-fn a.ld-link{display:inline;padding:0}",
+      ".ld-fn-demo .ld-topic-result{margin:4px 0 0}",
+      ".ld-fn-demo .ld-secbody>.ld-card{padding:12px 14px;border:1px solid var(--border)}"
+    ].join("\n");
+    document.head.appendChild(style);
+  };
+
+  var docsPages = function (data, opts, resolveBlocks) {
+    topicStyles();
+    functionStyles();
+    var functions = Array.isArray(data.functions) ? data.functions : [];
+    var sets = data.sharedParams && typeof data.sharedParams === "object" ? data.sharedParams : {};
+    var search = beginSearch();
+    var field = search.field;
+    var stack = search.searchCard.parentElement;
+    var baseTitle = document.title;
+    var slug = function (id) {
+      return norm(id).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    };
+
+    var byId = Object.create(null);
+    var guides = data.docs.map(function (entry) {
+      var blocks = resolveBlocks(entry.blocks);
+      var guide = { guide: true, id: entry.id, title: entry.title, entry: entry, blocks: blocks,
+        purpose: entry.summary || "" };
+      var head = entry.title + " " + (entry.tags || []).join(" ");
+      guide.head = norm(head);
+      guide.text = norm(head + " " + guide.purpose + " " + blockText(blocks, opts, entry.id));
+      byId[entry.id] = guide;
+      return guide;
+    });
+    var flat = function (params, path, set) {
+      var list = [];
+      (params || []).forEach(function (p) {
+        var name = path + p.name;
+        list.push({ name: name, last: p.name, text: p.text || "", set: set });
+        list = list.concat(flat(p.params, p.name === "options" && !path ? "" : name + ".", set));
+      });
+      return list;
+    };
+    var pages = functions.map(function (rec) {
+      var entry = rec.demo ? DEMOS_BY_ID[rec.demo] : FUNCTION_DEMOS[rec.id];
+      var own = flat(rec.params, "");
+      var shared = [];
+      (rec.shared || []).forEach(function (id) {
+        if (sets[id]) shared = shared.concat(flat(sets[id].params, "", sets[id].title));
+      });
+      var names = function (list) { return list.map(function (p) { return p.name; }).join(" "); };
+      var texts = function (list) { return list.map(function (p) { return p.text; }).join(" "); };
+      var name = norm(rec.id);
+      var tiers = [name];
+      [rec.purpose + " " + rec.group, names(own), names(shared),
+        [].concat(rec.signature || [], rec.description || [], rec.cautions || [], rec.notes || [],
+          rec.returns || "", rec.errors || [], (rec.changelog || []).map(function (c) { return c.join(" "); }),
+          texts(own), texts(shared)).join(" "),
+        entry ? entry.title + " " + entry.words.join(" ") + " " + sourceOf(entry.build) : ""
+      ].forEach(function (text) { tiers.push(tiers[tiers.length - 1] + " " + norm(text)); });
+      var page = { id: rec.id, title: rec.id, purpose: rec.purpose, rec: rec, demo: entry || null,
+        name: name, last: name.split(".").pop(), params: own.concat(shared), own: own, tiers: tiers };
+      byId[rec.id] = page;
+      return page;
+    });
+    var topicsById = {};
+    buildTopics(data.docs, byId, logsByTopicOf(data, byId), resolveBlocks)
+      .forEach(function (topic) { topicsById[topic.id] = topic; });
+
+    var addressOf = function (page) {
+      return location.pathname + (page.guide ? "#" + page.id : "?f=" + encodeURIComponent(page.id));
+    };
+    var linkTo = function (page, cls) {
+      var a = make("a", cls || "ld-link");
+      dotted(a, page.title);
+      a.href = addressOf(page);
+      a.setAttribute("data-page", page.id);
+      follow(a);
+      return a;
+    };
+    var follow = function (a) {
+      a.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+            event.shiftKey || event.altKey) return;
+        try { history.pushState(null, "", a.href); } catch (error) { return; }
+        event.preventDefault();
+        show(true);
+      });
+    };
+    var pageAt = function () {
+      var query = new URLSearchParams(location.search);
+      var q = (query.get("q") || "").trim();
+      if (q) return { key: "q:" + q, words: q };
+      var f = query.get("f");
+      if (f) return { key: "f:" + f, page: byId[f] && !byId[f].guide ? byId[f] : null, missing: f };
+      var hash = "";
+      try { hash = decodeURIComponent(location.hash.slice(1)); } catch (error) {}
+      var moved = data.moved && typeof data.moved === "object" ? data.moved[hash] : "";
+      if (moved && byId[moved]) return { key: "f:" + moved, page: byId[moved] };
+      if (byId[hash] && byId[hash].guide) return { key: "g:" + hash, page: byId[hash] };
+      return { key: "", group: hash.indexOf("group-") === 0 };
+    };
+
+    var host = demoHost(opts, stack, linkTo);
+    var listCard = function (title, list, why) {
+      var body = LimeDOM.begin(title);
+      var ul = make("ul", "ld-fn-list");
+      list.forEach(function (page) {
+        var li = make("li");
+        li.append(linkTo(page, "ld-link" + (page.guide ? "" : " ld-fn-name")));
+        if (page.purpose) li.append(make("span", "", page.purpose));
+        var reason = why && why(page);
+        if (reason) li.append(make("span", "ld-fn-why", reason));
+        ul.append(li);
+      });
+      body.append(ul);
+      LimeDOM.end();
+      return cardOf(body);
+    };
+
+    var paramList = function (params, words) {
+      var dl = make("dl", "ld-params");
+      (params || []).forEach(function (p) {
+        var dt = make("dt");
+        dt.append(make("code", "", p.name));
+        if (p.type) dt.append(" ", make("span", "ld-param-type", p.type));
+        dt.append(" ", make("span", "ld-param-need", p.required ? "required"
+          : p.default ? "optional, default " + p.default : "optional"));
+        var hit = (words || []).some(function (w) { return w.length > 2 && norm(p.name).indexOf(w) !== -1; });
+        if (hit) dt.className = "ld-param-hit";
+        var dd = make("dd", "", p.text);
+        if (p.params && p.params.length) dd.append(paramList(p.params, words));
+        dl.append(dt, dd);
+      });
+      return dl;
+    };
+
+    var functionGroup = function (page, words) {
+      var rec = page.rec;
+      var group = make("div", "ld-topic-group ld-topic-primary ld-fn");
+      var body = LimeDOM.begin(rec.id);
+      var card = cardOf(body);
+      var id = slug(rec.id);
+      card.classList.add("ld-fn-ref");
+      if (safeId(id)) card.id = id;
+      var title = card.querySelector(".ld-sechead");
+      title.textContent = "";
+      dotted(title, rec.id);
+      var part = function (text) { body.append(make("h3", "ld-fn-part", text)); };
+      var lines = function (list) {
+        if (list.length === 1) { body.append(make("p", "", list[0])); return; }
+        var ul = make("ul");
+        list.forEach(function (text) { ul.append(make("li", "", text)); });
+        body.append(ul);
+      };
+      body.append(make("p", "", rec.id + " \u2014 " + rec.purpose));
+
+      part("Description");
+      var call = make("p", "ld-topic-call");
+      [].concat(rec.signature || []).forEach(function (line, index) {
+        if (index) call.append("\n");
+        var at = line.search(/[(:]/);
+        call.append(make("strong", "", at < 0 ? line : line.slice(0, at)), at < 0 ? "" : line.slice(at));
+      });
+      body.append(call);
+      if (rec.access) {
+        body.append(make("p", "", "Property, " + rec.access + (rec.default ? ". Default: " + rec.default : "") + "."));
+      }
+      (rec.description || []).forEach(function (text) { body.append(make("p", "", text)); });
+      [["Caution", rec.cautions], ["Note", rec.notes]].forEach(function (kind) {
+        (kind[1] || []).forEach(function (text) {
+          var p = make("p", kind[0] === "Caution" ? "ld-fn-caution" : "");
+          p.append(make("strong", "", kind[0] + ": "), text);
+          body.append(p);
+        });
+      });
+
+      var shared = (rec.shared || []).map(function (key) { return sets[key]; }).filter(Boolean);
+      if ((rec.params && rec.params.length) || shared.length) {
+        part("Parameters");
+        if (rec.params && rec.params.length) body.append(paramList(rec.params, words));
+        shared.forEach(function (set) {
+          var box = make("details", "ld-fn-shared");
+          var inside = make("div");
+          box.append(make("summary", "", set.title), inside);
+          if (set.text) inside.append(make("p", "", set.text));
+          inside.append(paramList(set.params, words));
+          box.open = !!inside.querySelector(".ld-param-hit");
+          body.append(box);
+        });
+      }
+      if (rec.returns) { part("Return values"); lines([].concat(rec.returns)); }
+      if (rec.errors && rec.errors.length) { part("Errors"); lines(rec.errors); }
+      if (rec.changelog && rec.changelog.length) {
+        part("Changelog");
+        LimeDOM.add.table(newestFirst(rec.changelog).map(function (row) {
+          return { "Version": row[0], "What changed": row[1] };
+        }));
+      }
+      var see = (rec.see || []).map(function (key) { return byId[key]; }).filter(Boolean);
+      if (see.length) {
+        part("See also");
+        var ul = make("ul");
+        see.forEach(function (other) {
+          var li = make("li");
+          li.append(linkTo(other), other.purpose ? " \u2014 " + other.purpose : "");
+          ul.append(li);
+        });
+        body.append(ul);
+      }
+      LimeDOM.end();
+      group.append(card);
+
+      var pending = [];
+      if (page.demo) {
+        var demoBody = LimeDOM.begin("Demo");
+        var demoBox = cardOf(demoBody);
+        demoBox.classList.add("ld-fn-demo");
+        if (safeId(id + "-demo")) demoBox.id = id + "-demo";
+        demoBody.append(codeBox(sourceOf(page.demo.build), true));
+        if (page.demo.opens) {
+          var result = make("p", "ld-topic-result", "Result");
+          result.hidden = true;
+          demoBody.append(result);
+          pending.push({ entry: page.demo, exCard: demoBox, result: result, made: null, row: null });
+        } else {
+          demoBody.append(make("p", "", "This example takes over the page, so it runs in Demo."),
+            demoAction("Open in Demo", page.demo.title,
+              pickServer("demo.html", "/demo", opts) + "#" + page.demo.id));
+        }
+        LimeDOM.end();
+        group.append(demoBox);
+      }
+      stack.append(group);
+      return { el: group, pending: pending };
+    };
+
+    var guideGroup = function (guide) {
+      var topic = topicsById[guide.id];
+      var state = { topic: topic, group: null };
+      if (topic) host.group(state);
+      else {
+        state.group = make("div", "ld-topic-group");
+        state.group.append(renderCard(guide.title, guide.blocks, opts));
+        stack.append(state.group);
+      }
+      state.group.classList.add("ld-topic-primary");
+      if (safeId(guide.id)) state.group.firstElementChild.id = guide.id;
+      return { el: state.group, pending: Object.keys(state.demos || {}).map(function (id) {
+        return state.demos[id];
+      }) };
+    };
+
+    var hasAll = function (text, words) {
+      return words.every(function (w) { return text.indexOf(w) !== -1; });
+    };
+    var guideScore = function (guide, words) {
+      var topic = topicsById[guide.id];
+      var add = function (key) { return topic ? " " + topic[key] : ""; };
+      if (hasAll(guide.head + add("demoHead") + add("logHead"), words)) return 3;
+      if (hasAll(guide.text + add("demoHead") + add("logHead") + add("logText"), words)) return 2;
+      return topic && hasAll(topic.source, words) ? 1 : 0;
+    };
+    var find = function (text) {
+      var query = norm(text).trim().replace(/\(\)?$/, "");
+      var words = query.split(/\s+/).filter(Boolean);
+      var found = pages.map(function (page, pos) {
+        var score = page.name === query ? 100 : page.last === query ? 90 : 0;
+        for (var i = 0; !score && i < page.tiers.length; i++) {
+          if (hasAll(page.tiers[i], words)) score = 80 - i;
+        }
+        return { page: page, score: score, pos: pos };
+      }).filter(function (hit) { return hit.score; })
+        .sort(function (a, b) { return b.score - a.score || a.pos - b.pos; });
+      var foundGuides = guides.map(function (guide, pos) {
+        return { page: guide, score: guideScore(guide, words), pos: pos };
+      }).filter(function (hit) { return hit.score; })
+        .sort(function (a, b) { return b.score - a.score || a.pos - b.pos; });
+      var only = function (list) { return list.length === 1 ? list[0] : null; };
+      var pick = function (test) { return only(found.map(function (h) { return h.page; }).filter(test)); };
+      var full = pick(function (p) { return p.name === query; }) ||
+        pick(function (p) { return p.last === query; }) ||
+        only(guides.filter(function (g) { return norm(g.title) === query || g.id === query; })) ||
+        pick(function (p) { return p.own.some(function (o) { return norm(o.last) === query; }); });
+      if (!full && found.length + foundGuides.length === 1) full = (found[0] || foundGuides[0]).page;
+      var pageOf = function (hit) { return hit.page; };
+      return { words: words, full: full, functions: found.map(pageOf), guides: foundGuides.map(pageOf) };
+    };
+    var reasonFor = function (words) {
+      return function (page) {
+        if (page.guide || hasAll(page.tiers[1], words)) return "";
+        var param = null;
+        page.params.some(function (p) {
+          return words.some(function (w) { return norm(p.name).indexOf(w) !== -1; }) && (param = p);
+        });
+        if (param) return (param.set || "Parameter") + ": " + param.name + ". " + param.text;
+        return hasAll(page.tiers[4], words) ? "Mentioned in its text." : "Used in its demo.";
+      };
+    };
+
+    var indexCards = null;
+    var keep = Array.prototype.slice.call(stack.children);
+    var home = make("a", "ld-link", "All functions and guides");
+    home.href = location.pathname;
+    follow(home);
+    search.searchCard.append(home);
+    var current = null;
+    var opened = null;
+    var settleTimer = null;
+    var pending = [];
+
+    var clearView = function () {
+      clearTimeout(settleTimer);
+      pending.forEach(host.clear);
+      pending = [];
+      Array.prototype.slice.call(stack.children).forEach(function (el) {
+        if (keep.indexOf(el) === -1 && !el.matches(".ld-radio")) LimeDOM.ui.dispose(el);
+      });
+    };
+    var place = function (made) { pending = pending.concat(made.pending); return made.el; };
+    var plural = function (n, one, many) { return n + " " + (n === 1 ? one : many || one + "s"); };
+    var counted = function (list) {
+      var properties = list.filter(function (page) { return page.rec.access; }).length;
+      return plural(list.length - properties, "function") + ", " + plural(properties, "property", "properties");
+    };
+
+    var groupLinks = function (cards) {
+      var nav = make("nav", "ld-card ld-fn-groups");
+      nav.setAttribute("aria-label", "Function groups");
+      var row = make("div");
+      nav.append(row);
+      cards.forEach(function (card) {
+        var title = card.querySelector(".ld-sechead").textContent;
+        card.id = "group-" + slug(title);
+        var a = make("a", "", title);
+        a.href = "#" + card.id;
+        row.append(a);
+      });
+      cards[0].before(nav);
+      return nav;
+    };
+
+    var showIndex = function (visible) {
+      if (visible && !indexCards) {
+        var groups = [];
+        pages.forEach(function (page) {
+          var name = page.rec.group;
+          var group = groups.filter(function (g) { return g.name === name; })[0];
+          if (!group) groups.push(group = { name: name, pages: [] });
+          group.pages.push(page);
+        });
+        indexCards = groups.map(function (g) { return listCard(g.name, g.pages); });
+        indexCards.push(listCard("Guides", guides));
+        indexCards.unshift(groupLinks(indexCards));
+        keep = keep.concat(indexCards);
+      }
+      (indexCards || []).forEach(function (card) { setHidden(card, !visible); });
+    };
+
+    var showSearch = function (text) {
+      var result = find(text);
+      var rest = function (page) { return page !== result.full; };
+      var more = result.functions.filter(rest);
+      var moreGuides = result.guides.filter(rest);
+      var entries = (Array.isArray(data.log) ? data.log : []).filter(function (entry) {
+        return hasAll(norm(entry.version + " " + (entry.label || "")), result.words);
+      });
+      entries.forEach(function (entry) {
+        renderCard(logTitle(entry), noteBlocks(entry.notes), opts);
+      });
+      if (result.full) {
+        place(result.full.guide ? guideGroup(result.full) : functionGroup(result.full, result.words));
+      }
+      if (more.length) listCard(result.full ? "More functions" : "Functions", more, reasonFor(result.words));
+      if (moreGuides.length) listCard("Guides", moreGuides);
+      if (!result.full && !more.length && !moreGuides.length && !entries.length) {
+        LimeDOM.begin("No results");
+        LimeDOM.add.note("Nothing matches the search. Clear the field to see everything again.");
+        LimeDOM.end();
+      }
+      search.status.textContent = (result.full ? result.full.title + " is shown in full. Also found: " : "Found: ") +
+        counted(more) + ", " + plural(moreGuides.length, "guide") + ", " +
+        plural(entries.length, "log entry", "log entries") + ".";
+    };
+
+    var show = function (moved, typed) {
+      var at = pageAt();
+      if (at.key === current) return;
+      var shown = null;
+      current = at.key;
+      clearView();
+      if (!typed) field.value = at.words || "";
+      showIndex(!at.words && !at.page);
+      setHidden(home, !at.words && !at.page);
+      if (at.words) showSearch(at.words);
+      else if (at.page) {
+        opened = at.page.id;
+        shown = place(at.page.guide ? guideGroup(at.page) : functionGroup(at.page));
+        search.status.textContent = "";
+      } else {
+        search.status.textContent = (at.missing ? "There is no function named " + at.missing + ". " : "") +
+          counted(pages) + " and " + plural(guides.length, "guide") + ".";
+      }
+      var next = search.searchCard.nextElementSibling;
+      while (next && next.style.display === "none") next = next.nextElementSibling;
+      search.searchCard.classList.toggle("ld-topic-above", !!next && next.matches(".ld-topic-primary,.ld-fn-groups"));
+      document.title = at.page ? at.page.title + " \u00b7 " + baseTitle : baseTitle;
+      if (typed) settleTimer = setTimeout(function () { host.offer(pending); }, 300);
+      else if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { host.offer(pending); }, { once: true });
+      } else host.offer(pending);
+      if (moved && shown) {
+        var title = shown.querySelector(".ld-sechead");
+        title.tabIndex = -1;
+        title.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+        if (shown.getBoundingClientRect().top > window.innerHeight / 2) {
+          shown.style.scrollMarginTop = "80px";
+          shown.scrollIntoView();
+        }
+      } else if (moved) {
+        window.scrollTo(0, 0);
+      } else if (!at.words && !at.page && opened) {
+        var link = stack.querySelector('[data-page="' + CSS.escape(opened) + '"]');
+        if (link && document.activeElement === document.body) link.focus({ preventScroll: true });
+      }
+    };
+
+    var typeSearch = function () {
+      var text = field.value.trim();
+      var url = location.pathname + (text ? "?q=" + encodeURIComponent(text) : "");
+      try {
+        if (pageAt().page) history.pushState(null, "", url);
+        else history.replaceState(null, "", url);
+      } catch (error) {
+        return showTyped(text);
+      }
+      show(false, true);
+    };
+    var showTyped = function (text) {
+      current = null;
+      clearView();
+      showIndex(!text);
+      setHidden(home, !text);
+      if (text) showSearch(text);
+      else search.status.textContent = counted(pages) + " and " + plural(guides.length, "guide") + ".";
+      settleTimer = setTimeout(function () { host.offer(pending); }, 300);
+    };
+    field.addEventListener("input", typeSearch);
+    field.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && field.value) { field.value = ""; typeSearch(); }
+    });
+    window.addEventListener("popstate", function () {
+      var at = pageAt();
+      if (location.hash && !at.key && !at.group && current) return;
+      show(false);
+    });
+    show(false);
+    window.addEventListener("load", function () {
+      var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (target && stack.contains(target)) {
+        target.style.scrollMarginTop = "80px";
+        target.scrollIntoView();
+      }
+    });
+  };
+
   var docs = function (data, opts) {
     var entries = data && Array.isArray(data.docs) ? data.docs : null;
     if (!entries) { unavailable(); return; }
-    var resolveBlocks = resolveShared(data);
-    var search = beginSearch();
-    var byId = {};
-    entries.forEach(function (entry) { byId[entry.id] = entry; });
-    var items = entries.map(function (entry) {
-      var blocks = resolveBlocks(entry.blocks);
-      var el = renderCard(entry.title, entry.id, blocks, opts);
-      var head = norm(entry.title + " " + (entry.tags || []).join(" "));
-      var text = norm(entry.title + " " + (entry.tags || []).join(" ") + " " +
-        blockText(blocks, opts, el.id || null));
-      var item = { el: el, head: head, text: text, tables: cardTables(el), id: entry.id };
-      item.topic = DEMOS.some(function (d) { return (entry.demos || []).indexOf(d.id) !== -1; });
-      return item;
-    });
-    var topics = buildTopics(entries, byId, items, logsByTopicOf(data, byId), resolveBlocks);
-    if (topics.length) finishTopicSearch(search, items, topics, opts, data.log);
-    else finishSearch(search, items);
+    docsPages(data, opts, resolveShared(data));
   };
 
   var log = function (data, opts) {
@@ -1492,7 +2053,7 @@ window.LimeDOMPages = (function () {
     topicStyles();
     var search = beginSearch();
     var items = entries.map(function (entry) {
-      var el = renderCard(logTitle(entry), null, noteBlocks(entry.notes), opts);
+      var el = renderCard(logTitle(entry), noteBlocks(entry.notes), opts);
       var head = norm(logTitle(entry) + " " + entry.version + " " + entry.date + " " +
         (entry.label || ""));
       var text = norm(logTitle(entry) + " " + entry.version + " " + entry.date + " " +
@@ -1503,9 +2064,9 @@ window.LimeDOMPages = (function () {
     (Array.isArray(data && data.docs) ? data.docs : []).forEach(function (entry) {
       byId[entry.id] = entry;
     });
-    var topics = buildTopics(data && data.docs, byId, null,
+    var topics = buildTopics(data && data.docs, byId,
       logsByTopicOf(data, byId), resolveShared(data));
-    if (topics.length) finishTopicSearch(search, items, topics, opts, null, true);
+    if (topics.length) finishTopicSearch(search, items, topics, opts);
     else finishSearch(search, items);
   };
 
@@ -1514,11 +2075,11 @@ window.LimeDOMPages = (function () {
     if (!home || !Array.isArray(home.cards)) { unavailable(); return; }
     topicStyles();
     (home.cards || []).forEach(function (card) {
-      renderCard(card.title, null, card.blocks, opts);
+      renderCard(card.title, card.blocks, opts);
     });
     (Array.isArray(data.log) ? data.log : []).forEach(function (entry) {
       if (!entry.home) return;
-      renderCard(logTitle(entry), null, noteBlocks(entry.home), opts);
+      renderCard(logTitle(entry), noteBlocks(entry.home), opts);
     });
     (home.links || []).forEach(function (url) { LimeDOM.add.webpage(url); });
   };
@@ -1528,7 +2089,7 @@ window.LimeDOMPages = (function () {
     if (!entries) { unavailable(); return; }
     topicStyles();
     entries.forEach(function (entry) {
-      if (entry.title) renderCard(entry.title, null, entry.blocks, opts);
+      if (entry.title) renderCard(entry.title, entry.blocks, opts);
       else renderBlocks(entry.blocks, opts, null);
     });
   };
@@ -1565,5 +2126,5 @@ window.LimeDOMPages = (function () {
     });
   };
 
-  return { docs: docs, log: log, homeNews: homeNews, about: about, demo: demo };
+  return { docs: docs, demos: demos, log: log, homeNews: homeNews, about: about, demo: demo };
 })();
