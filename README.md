@@ -1,6 +1,6 @@
-# 🌿 LimeDOM.js v0.6.5.11
+# 🌿 LimeDOM.js v0.6.5.13
 
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 **LimeDOM.js** is a minimal-effort JavaScript framework for building neat, responsive HTML UIs.  
 It comes with a tiny API for creating dashboards, config boards, and UI elements — all without external dependencies.
@@ -162,7 +162,7 @@ Copy **`LimeDOM.js`** and **`LimeDOM.css`** into your project and include them i
 LimeDOM.page.title = "My Dashboard";
 LimeDOM.page.icon  = "favicon.svg";   // set <link rel="icon">
 
-LimeDOM.layout.mode = "columns";      // "columns" or "grid"
+LimeDOM.layout.mode = "columns";      // "columns", "grid" or "columns:auto"
 LimeDOM.layout.columns = 3;           // 1..6 columns
 
 LimeDOM.begin("Section title");

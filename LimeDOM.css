@@ -184,6 +184,13 @@ a.ld-skip:focus {
   column-count:var(--cols);
   column-gap:var(--gap)
 }
+.ld-stack[data-layout="columns"][data-cols="auto"]{
+  column-count:var(--ld-auto,3);
+  column-width:auto;
+  width:100%
+}
+.ld-wrap:has(> .ld-stack[data-layout="columns"][data-cols="auto"]){max-width:none}
+
 .ld-stack[data-layout="columns"]>.ld-card,
 .ld-stack[data-layout="columns"]>.ld-toprow{
   break-inside:avoid;

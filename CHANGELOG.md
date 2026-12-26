@@ -8,6 +8,11 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.5.13 - 2026-12-26
+
+### Layout
+- `LimeDOM.layout.mode = "columns:auto"` shows one column fewer than a 363px card would fit and stretches the cards across the page, instead of a fixed count. The count follows the window as it is resized. `LimeDOM.layout.columns` still sets a fixed count, and the grid and column modes work as before.
+
 ## v0.6.5.11 - 2026-12-26
 
 ### Performance

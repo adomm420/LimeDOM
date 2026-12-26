@@ -1586,6 +1586,7 @@ window.LimeDOMPages = (function () {
       ".ld-fn-groups{grid-column:1/-1;column-span:all;-webkit-column-span:all}",
       ".ld-stack[data-layout=columns]>.ld-fn-top .ld-card{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 var(--gap)}",
       open + "{display:flow-root;column-count:auto;--ld-fn-one:calc((100% - var(--gap)*(var(--cols) - 1))/var(--cols))}",
+      open + "[data-cols]{column-width:auto;column-count:auto;width:auto;margin-left:0;margin-right:0}",
       ".ld-topic-group.ld-topic-primary{display:contents}",
       open + ">.ld-card," + open + ">.ld-fn-top .ld-card," + open + ">.ld-topic-primary>*{margin:0 0 var(--gap)}",
       "@media (min-width:641px){" +
