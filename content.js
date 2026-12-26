@@ -2508,6 +2508,10 @@ window.LIMEDOM_CONTENT = {
       "type": "list",
       "items": [
        {
+        "name": "Desktop and mobile",
+        "text": "One page fits phones and wide screens."
+       },
+       {
         "name": "Cards",
         "text": "Put your content in cards that arrange themselves to fit the screen."
        },
