@@ -1,4 +1,4 @@
-# 🌿 LimeDOM.js v0.6.5.10
+# 🌿 LimeDOM.js v0.6.5.11
 
 Updated: 2026-12-25
 
@@ -11,7 +11,7 @@ For chart imports, use CSV or TSV with a label and a numeric value per row. A he
 
 ### Single-track player
 
-Open [player.html](player.html) for the standalone player. The Home, About, Demo and Log pages display the radio as the first card in the page layout; the Docs page has no player. The player remembers Play, Pause and mute in the same tab. Refresh tries to resume if you were listening. The timer follows the audio. If the browser blocks playback, click the page background or press Play. Choose **Open radio in new tab** to keep the song playing while refreshing the site. PHP and the LimeDOM library are optional for the player.
+Open [player.html](player.html) for the standalone player. The Home, Demo and Log pages display the radio as the first card in the page layout; the Docs page has no player. The player remembers Play, Pause and mute in the same tab. Refresh tries to resume if you were listening. The timer follows the audio. If the browser blocks playback, click the page background or press Play. Choose **Open radio in new tab** to keep the song playing while refreshing the site. PHP and the LimeDOM library are optional for the player.
 
 The **∞** button opens a small stop-timer panel. Use the plus and minus controls to set hours and minutes separately, like an alarm clock. Infinity keeps play endless; the countdown follows playback and stops the music at 00:00:00.
 
@@ -703,6 +703,9 @@ LimeDOM.nav.begin({ left: [
 ---
 
 ## 📜 Changelog (Condensed)
+
+## v0.6.5.11 - 2026-12-26
+- Performance: charts, link previews, the combobox, tooltips, the countdown, select option groups and the image viewer do their work with far fewer steps, and nothing in the API changed. The preview service is asked at most two requests at a time, so titles of many new cards arrive a little later. After a service reports its limit, the block now ends by itself, at most 24 hours or one hour when it gives no time, without a reload.
 
 ## v0.6.5.10 - 2026-12-25
 - Every version title in the Log, the changelog and the README is written the same way.

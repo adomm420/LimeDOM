@@ -1,6 +1,115 @@
 window.LIMEDOM_CONTENT = {
  "docs": [
   {
+   "id": "getting-started",
+   "title": "Getting started",
+   "tags": [
+    "getting-started",
+    "start",
+    "begin",
+    "beginner",
+    "first",
+    "page",
+    "install",
+    "installation",
+    "setup",
+    "quick",
+    "tutorial",
+    "guide"
+   ],
+   "blocks": [
+    {
+     "type": "note",
+     "text": "Build a working page in a few minutes. You need a text editor and a browser. There is nothing to install and no build step."
+    },
+    {
+     "type": "linknote",
+     "text": "Step 1: get the files. Download the ZIP and copy LimeDOM.js and LimeDOM.css into a new folder. The other files in the ZIP are the demo and documentation, and your page does not need them.",
+     "url": "https://github.com/adomm420/LimeDOM/releases/latest",
+     "label": "Download LimeDOM"
+    },
+    {
+     "type": "note",
+     "text": "Step 2: make the page. Create a file named index.html in the same folder and paste this in:"
+    },
+    {
+     "type": "code",
+     "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>My first page</title>\n  <link rel=\"stylesheet\" href=\"LimeDOM.css\">\n  <script src=\"LimeDOM.js\"></script>\n</head>\n<body>\n<script>\n  LimeDOM.page.title = \"My first page\";\n\n  LimeDOM.begin(\"Hello\");\n  LimeDOM.add.note(\"This card was made with LimeDOM.\");\n  LimeDOM.end();\n</script>\n</body>\n</html>"
+    },
+    {
+     "type": "note",
+     "text": "Step 3: open it. Double-click index.html. You should see a heading and one card. If the page is empty or has no styling, check that all three files are in the same folder and that their names match exactly."
+    },
+    {
+     "type": "note",
+     "text": "Everything between begin() and end() goes into one card, in the order you write it. Put each example below just before the closing </script> tag, after the code that is already there."
+    },
+    {
+     "type": "note",
+     "text": "Step 4: show some numbers. This adds a card with a chart and a table:"
+    },
+    {
+     "type": "code",
+     "text": "LimeDOM.begin(\"Fruit sold\");\nLimeDOM.add.chart({ Apples: 5, Oranges: 3, Pears: 4 }, { title: \"This week\" });\nLimeDOM.add.table([\n  { Fruit: \"Apples\", Sold: 5 },\n  { Fruit: \"Oranges\", Sold: 3 },\n  { Fruit: \"Pears\", Sold: 4 }\n]);\nLimeDOM.end();"
+    },
+    {
+     "type": "note",
+     "text": "Step 5: ask for something. This adds a form that checks the name is filled in, then shows a message:"
+    },
+    {
+     "type": "code",
+     "text": "LimeDOM.begin(\"Say hello\");\nconst form = LimeDOM.add.form({\n  onSubmit(values) {\n    LimeDOM.ui.toast(\"Hello, \" + values.name, { kind: \"success\" });\n    return false;\n  }\n});\nform.add.input({ name: \"name\", label: \"Your name\", required: true });\nform.add.actions({ submit: \"Say hello\" });\nLimeDOM.end();"
+    },
+    {
+     "type": "note",
+     "text": "Nothing is sent anywhere: return false stops the form from being sent. When you do send it to a server, the server must check the values again."
+    },
+    {
+     "type": "note",
+     "text": "Step 6: add a menu with a light and dark switch:"
+    },
+    {
+     "type": "code",
+     "text": "LimeDOM.nav.begin({\n  title: \"My site\",\n  left: [{ label: \"Home\", href: \"index.html\" }],\n  showTheme: true\n});"
+    },
+    {
+     "type": "note",
+     "text": "Step 7: look at it on a phone. LimeDOM picks the number of columns to suit the window. LimeDOM.layout.columns = 2 fixes the number, but then phones get two narrow columns as well, so leave it out unless you need it."
+    },
+    {
+     "type": "linknote",
+     "text": "Step 8: put it online. Upload the folder to any web host. Keep the file names exactly as they are:",
+     "url": "#file-names",
+     "label": "File names and capital letters"
+    },
+    {
+     "type": "linknote",
+     "text": "Next: see what else LimeDOM can show.",
+     "url": "demo.html",
+     "server": "/demo",
+     "label": "Open the Demo"
+    },
+    {
+     "type": "linknote",
+     "text": "Or go on with a guide:",
+     "url": "#page-layout",
+     "label": "Page & Layout"
+    },
+    {
+     "type": "linknote",
+     "text": "Fields, rules and sending:",
+     "url": "#forms",
+     "label": "Forms"
+    },
+    {
+     "type": "linknote",
+     "text": "Bar, line and pie:",
+     "url": "#tables-charts",
+     "label": "Tables & Charts"
+    }
+   ]
+  },
+  {
    "id": "api-overview",
    "title": "API Overview",
    "tags": [
@@ -1710,6 +1819,18 @@ window.LIMEDOM_CONTENT = {
  ],
  "log": [
   {
+   "version": "0.6.5.11",
+   "date": "2026-12-26",
+   "home": [
+    "Charts, link previews and the combobox work with far fewer steps, and nothing in the API changed."
+   ],
+   "notes": [
+    "Charts, link previews, the combobox, tooltips, the countdown, select option groups and the image viewer do their work with far fewer steps. A 10,000-value bar chart reads the theme's colours once per draw instead of about 20,000 times, saved preview titles are read once however many cards are shown, a combobox no longer forces the page to lay out while typing, tooltips keep no listeners while idle, a select option group is added in one step, and the countdown and image viewer touch only what changed.",
+    "The preview service, api.microlink.io, is asked at most two requests at a time, so with many new cards at once the titles arrive a little later; GitHub is not capped. After a service reports its limit, it is asked no more until the time it gives, at most 24 hours, or one hour when it gives none, and the block ends by itself without a reload.",
+    "Nothing in the public API changed: no option, default or piece of stored data was added, removed or changed."
+   ]
+  },
+  {
    "version": "0.6.5.10",
    "date": "2026-12-25",
    "notes": [
@@ -1719,9 +1840,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.5.9",
    "date": "2026-12-25",
-   "home": [
-    "Pages load less text, and a search in the Log finds guides by their title."
-   ],
    "notes": [
     "Home, About and Log no longer load the function reference, which only Docs shows. It is now in docs.html instead of content.js, so content.js is about a third of its former size.",
     "A search in the Log also finds guides by their title, so Translations finds the guide Translations."
@@ -1730,9 +1848,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.5.8",
    "date": "2026-12-25",
-   "home": [
-    "Link cards show a useful title, such as adomm420/Ping-Monitor, also when no title can be looked up."
-   ],
    "notes": [
     {
      "text": "A link card now starts with the path of its address, so a GitHub link shows adomm420/Ping-Monitor instead of github.com. LimeDOM.add.webpage(address, {title, description}) shows your own text and looks nothing up.",
@@ -1752,9 +1867,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.5.7",
    "date": "2026-12-25",
-   "home": [
-    "In Docs, the search, a function and its demo now sit side by side."
-   ],
    "notes": [
     "Every card in Docs is one column wide. In three columns the search, the description of a function and its demo start side by side; in two columns the description is below the search and the demo beside them. Guides and properties follow the same rule, and phones are unchanged.",
     "A guide found by a search in the Log is one column wide too. Long card titles in guides wrap instead of being cut off on wide screens."
@@ -1763,9 +1875,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.5.6",
    "date": "2026-12-25",
-   "home": [
-    "The Docs page no longer shows the radio player. The other pages keep it."
-   ],
    "notes": [
     {
      "text": "The Docs page no longer shows the radio player and no longer loads its files. Home, About, Demo and Log keep the player, and the LimeDOM Radio guide now says where it is.",
@@ -1776,9 +1885,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.5.5",
    "date": "2026-12-25",
-   "home": [
-    "The Docs search takes one column, with the function groups beside it."
-   ],
    "notes": [
     {
      "text": "The search on the Docs index is one column wide again, like the function groups. It is the first card of the left column, below the category links, and the groups fill the space beside and under it. The search field also stays in place when a search finds nothing."
@@ -1788,9 +1894,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.5.4",
    "date": "2026-12-25",
-   "home": [
-    "File imports are more reliable: the newest file wins, results stay inside their dialog, very long lists give a note instead of a chart, and empty files say so. See the Log for the details."
-   ],
    "notes": [
     {
      "text": "A file field with import now keeps only the newest file's result. Choosing a new file while an earlier one is still being read drops the earlier result and its error note, also when the new file is refused, for example for its size. onFile is still called for each file that passes the field's checks, and two files chosen one after the other, each fully read, still give two results.",
@@ -1816,9 +1919,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.5.3",
    "date": "2026-12-25",
-   "home": [
-    "The searchable docs now give every function its own container, and its demo in the card right below it. Three guide pages folded into the containers."
-   ],
    "notes": [
     {
      "text": "The docs give every public function its own container: the signature, parameters with types, defaults and required state, return values, errors and the function's own changelog. The demo follows in its own card directly below the reference card, so the reference and the running example sit together. The guides keep their walkthroughs and link to the containers instead of repeating option tables."
@@ -1838,9 +1938,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.5.2",
    "date": "2026-12-25",
-   "home": [
-    "Breaking change: the standalone file picker is gone and its work moved into the file field. Drop a CSV, TSV, JSON or ping log on a file field with import:true to see it drawn. See the Log for the migration."
-   ],
    "notes": [
     {
      "text": "Breaking: LimeDOM.add.filepicker is removed, with no alias or wrapper. Its work moved into the file field. Old: LimeDOM.add.filepicker({title:\"Drop a file\", hint:\"CSV or JSON\", accept:\".csv,.json\", mode:\"table\"}). New: LimeDOM.add.form().add.file({label:\"Data file\", dragDrop:true, dropTitle:\"Drop a file\", dropHint:\"CSV or JSON\", accept:\".csv,.json\", import:{mode:\"table\"}}). An onfile(file, url) callback becomes import:{onFile}, title2 becomes import:{title} and limit becomes import:{limit}. The old picker read 30 ping lines by default; import now reads 20 (import:{limit} changes it). The old picker headed results with title2 or title, else \"Chart\" or \"Ping averages\"; import now titles charts with the file's name and ping logs \"Ping Averages\", and import:{title} chooses your own."
@@ -1866,9 +1963,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.5.0",
    "date": "2026-12-25",
-   "home": [
-    "The public LimeDOM.js download is now minified automatically when the package is built. Same API, same examples, and pages need no build step — include the file as before."
-   ],
    "notes": [
     {
      "text": "The public LimeDOM.js file is minified automatically when the release package is built. The readable source is kept privately and is not part of the package; only the exported public file changes. Pages that use LimeDOM need no build step and no new tool: the API, the examples, LimeDOM.css and the player are unchanged. No file sizes are promised; they can change from version to version."
@@ -1878,9 +1972,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.4.1",
    "date": "2026-12-24",
-   "home": [
-    "Hold a phone sideways: the navbar and the page header take less height, so more of the page fits. Buttons stay big enough to tap."
-   ],
    "notes": [
     {
      "text": "Landscape: a landscape window at least 521px wide and at most 480px tall — usually a phone held sideways, but also a desktop window that short — now gets a slimmer navbar and page header. The bar goes from 53px to about 39px, the gap to the page header from 40px to 10px, and the page's content starts about 80px higher. Buttons keep 32px, the safe-area padding is honoured, the bar still sticks to the top, and links stop just below it. Other sizes keep the usual look, and turning the phone applies the right one. CSS only; no API change.",
@@ -1891,9 +1982,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.4.0",
    "date": "2026-12-23",
-   "home": [
-    "Translations: LimeDOM.language.set() puts LimeDOM's words, and the page's own, into another language. Optional and opt-in; a page that never calls it works as before. See the Translations topic and the offline example in Demo."
-   ],
    "notes": [
     {
      "text": "Added LimeDOM.language.set(tag, dictionary, {fallback}): LimeDOM's own words and the page's show in another language. Built-in keys start with \"ld.\"; own keys can be anything else. Plural forms {one, few, many, other...} are chosen by count (\"other\" required) and {name} placeholders are replaced once, as text only. text(), number(), date(), locale, defaults and reset() complete the API, and set() also sets <html lang>, so screen readers use the right voice. A control keeps the language it was built with, and a page that never calls set() works as before.",
@@ -1917,10 +2005,6 @@ window.LIMEDOM_CONTENT = {
   {
    "version": "0.6.3.0",
    "date": "2026-12-23",
-   "home": [
-    "Loading data: one wrapper for loading, empty and error, with Retry. See the Loading data topic and the offline demos in Demo.",
-    "Comboboxes can search a server as the visitor types; a failed search never locks the form."
-   ],
    "notes": [
     {
      "text": "Added LimeDOM.add.load(source, build, opts): one wrapper for loading, empty and error states with Retry, for cards, tables and charts alike. source is a URL read as JSON, or a function ({signal}) => data or a promise, which covers text, POST and several requests at once. reload() asks the same question again, update(data) runs instead of a rebuild while content is showing, and each request has its own signal, aborted by reload(), remove(), LimeDOM.ui.dispose, leaving a router view or a live rebuild. Late answers from an older request are never shown.",
@@ -1999,10 +2083,6 @@ window.LIMEDOM_CONTENT = {
      "text": "A double slash address no longer marks Home, and the theme button in a navbar keeps following the theme.",
      "topic": "navbar"
     }
-   ],
-   "home": [
-    "Pages without reloading: try the three-page example in Demo. Press Start; the example opens at the bottom of the page, below all the cards. Use its links and the Back button.",
-    "LimeDOM.add.link(label, address) makes a plain link that can lead into the router."
    ]
   },
   {
@@ -2033,10 +2113,6 @@ window.LIMEDOM_CONTENT = {
      "text": "LimeDOM.ui.dispose() logs a failing cleanup and continues with the rest.",
      "topic": "cleaning-up"
     }
-   ],
-   "home": [
-    "Custom components: define a piece once, place it anywhere with LimeDOM.add[name](props).",
-    "Tables keep words whole and scroll sideways when too wide."
    ]
   },
   {
@@ -2061,9 +2137,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Shared data is optional and existing pages work as before.",
      "topic": "shared-data"
     }
-   ],
-   "home": [
-    "Try Shared data in Demo. Type a track name and a number of plays, and the summary follows at once. Add one play moves the same values."
    ]
   },
   {
@@ -2086,9 +2159,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Fixed: charts and countdowns removed from the page no longer keep running. A dropdown created disabled can be enabled even if its first option is disabled.",
      "topic": "tables-charts"
     }
-   ],
-   "home": [
-    "Try Searchable choice in Demo. Type part of a name, move with the arrow keys and press Enter to choose."
    ]
   },
   {
@@ -2111,9 +2181,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Fixed: bar charts now draw negative values below the axis instead of labelling them 0. Hidden charts no longer redraw on every frame. Charts describe their values to screen readers.",
      "topic": "tables-charts"
     }
-   ],
-   "home": [
-    "Sort and filter the Track library in Demo, open a dialog, switch tabs or run the simulated upload. Everything runs in your browser."
    ]
   },
   {
@@ -2128,9 +2195,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Previews, validation and FormData use the same order. The standalone filepicker still imports one file at a time. Try Multiple files in Demo.",
      "topic": "multiple-files"
     }
-   ],
-   "home": [
-    "Open Multiple files in Demo. Add a second batch, move a file up or down, then select Preview files to check the order. The demo does not upload files."
    ]
   },
   {
@@ -2141,9 +2205,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Use form.removeField(name) to discard a field or form.destroy() to close a form. Re-enabled radio groups now enforce required choices, conditional values return and disabled lists stay disabled.",
      "topic": "forms"
     }
-   ],
-   "home": [
-    "Use form.removeField(name) to discard a field or form.destroy() to close a form. Re-enabled radio groups now enforce required choices, conditional values return and disabled lists stay disabled."
    ]
   },
   {
@@ -2154,9 +2215,6 @@ window.LIMEDOM_CONTENT = {
      "text": "The playlist preview now trims names and flags blank credits. The forms guide explains indexed errors and which checks belong on your server. No backend is bundled.",
      "topic": "forms"
     }
-   ],
-   "home": [
-    "Try Build a playlist in Demo. Add a credit to see inline validation and use the error summary to return to the field. Your entries stay in the browser."
    ]
   },
   {
@@ -2167,9 +2225,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Forms now support grouped choices, conditional fieldsets, responsive rows, file checks and structured repeat groups. Fixed cancelled resets, disabled selections, repeated names, hidden repeat actions and blur summaries.",
      "topic": "forms"
     }
-   ],
-   "home": [
-    "Build a playlist with selectable moods, artist credits and a local cover preview. Try reordering credits in the demo."
    ]
   },
   {
@@ -2180,9 +2235,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Try Build a playlist in Demo. Add artists and turn on Repeat to choose how many times to play. Forms can now check multiple fields together and wait for asynchronous validation.",
      "topic": "forms"
     }
-   ],
-   "home": [
-    "Try Build a playlist in Demo. Add artists and turn on Repeat to choose how many times to play. Forms can now check multiple fields together and wait for asynchronous validation."
    ]
   },
   {
@@ -2193,9 +2245,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Forms now support grouped fields, inline validation, named files, reset, change tracking and asynchronous submission with field errors. Try Build a playlist in Demo.",
      "topic": "forms"
     }
-   ],
-   "home": [
-    "Forms now support grouped fields, inline validation, named files, reset, change tracking and asynchronous submission with field errors. Try Build a playlist in Demo."
    ]
   },
   {
@@ -2206,9 +2255,6 @@ window.LIMEDOM_CONTENT = {
      "text": "The radio stop timer is now an alarm-style panel. Open it from the infinity button and use plus and minus to set hours and minutes separately. Infinity keeps playing forever and the countdown still follows playback.",
      "topic": "limedom-radio"
     }
-   ],
-   "home": [
-    "The radio stop timer is now an alarm-style panel. Open it from the infinity button and use plus and minus to set hours and minutes separately. Infinity keeps playing forever and the countdown still follows playback."
    ]
   },
   {
@@ -2219,9 +2265,6 @@ window.LIMEDOM_CONTENT = {
      "text": "The radio has a stop timer button. It starts at infinity for endless listening, cycles through whole-hour countdowns shown as HH:MM:SS, and returns to zero on the next click. At zero the music stops and the button resets to infinity.",
      "topic": "limedom-radio"
     }
-   ],
-   "home": [
-    "The radio has a stop timer button. It starts at infinity for endless listening, cycles through whole-hour countdowns shown as HH:MM:SS, and returns to zero on the next click. At zero the music stops and the button resets to infinity."
    ]
   },
   {
@@ -2232,9 +2275,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Radio docs, examples and release notes are synced across the pages.",
      "topic": "limedom-radio"
     }
-   ],
-   "home": [
-    "Radio docs, examples and release notes are synced across the pages."
    ]
   },
   {
@@ -2245,9 +2285,6 @@ window.LIMEDOM_CONTENT = {
      "text": "LimeDOM Radio now fits in one card alongside the other page content. The standalone player keeps its original layout.",
      "topic": "limedom-radio"
     }
-   ],
-   "home": [
-    "LimeDOM Radio now fits in one card alongside the other page content. The standalone player keeps its original layout."
    ]
   },
   {
@@ -2258,9 +2295,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Radio saves Play before loading and stops the timer while paused. Open the radio in a new tab to keep listening through page refreshes.",
      "topic": "limedom-radio"
     }
-   ],
-   "home": [
-    "Radio saves Play before loading and stops the timer while paused. Open the radio in a new tab to keep listening through page refreshes."
    ]
   },
   {
@@ -2271,9 +2305,6 @@ window.LIMEDOM_CONTENT = {
      "text": "LimeDOM Radio remembers listening and mute in this tab. Reloading rejoins the live loop when allowed. Pause keeps it silent.",
      "topic": "limedom-radio"
     }
-   ],
-   "home": [
-    "LimeDOM Radio remembers listening and mute in this tab. Reloading rejoins the live loop when allowed. Pause keeps it silent."
    ]
   },
   {
@@ -2288,10 +2319,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Playback starts at 10% volume. Pause stops listening and Play rejoins the current point in the loop.",
      "topic": "limedom-radio"
     }
-   ],
-   "home": [
-    "LimeDOM Radio now loops one track in the standalone player and on all five static pages.",
-    "Playback starts at 10% volume. Pause stops listening and Play rejoins the current point in the loop."
    ]
   },
   {
@@ -2310,11 +2337,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Use Enter or Space for images and file selection. Arrow keys browse the album and Escape closes it.",
      "topic": "content"
     }
-   ],
-   "home": [
-    "CSV, TSV and JSON imports check file names and types and report invalid chart values.",
-    "Expired countdowns finish immediately. The navigation wraps on small screens.",
-    "Use Enter or Space for images and file selection. Arrow keys browse the album and Escape closes it."
    ]
   },
   {
@@ -2339,11 +2361,6 @@ window.LIMEDOM_CONTENT = {
      "topic": "tables-charts"
     },
     "Synced files: LimeDOM.js, LimeDOM.css, demo.html."
-   ],
-   "home": [
-    "Images: Album mode default (single preview → overlay). Use { grid: true } for thumbnails.",
-    "Charts: Theme-aware via CSS vars (--chart-bg, --chart-axis, --chart-text), auto blend dark/light.",
-    "Synced files: LimeDOM.js, LimeDOM.css, demo.html."
    ]
   },
   {
@@ -2351,9 +2368,6 @@ window.LIMEDOM_CONTENT = {
    "date": "2025-09-10",
    "label": "Stable",
    "notes": [
-    "Improved Light Scheme palette; theme-aware charts; fixed .btn-invert toggle; tuned navbar hover."
-   ],
-   "home": [
     "Improved Light Scheme palette; theme-aware charts; fixed .btn-invert toggle; tuned navbar hover."
    ]
   },
@@ -2366,9 +2380,6 @@ window.LIMEDOM_CONTENT = {
      "text": "Introduced navbar API; dark/light scheme toggle; extended Light palette; partial chart updates.",
      "topic": "navbar"
     }
-   ],
-   "home": [
-    "Introduced navbar API; dark/light scheme toggle; extended Light palette; partial chart updates."
    ]
   },
   {
@@ -2482,7 +2493,7 @@ window.LIMEDOM_CONTENT = {
     "blocks": [
      {
       "type": "note",
-      "text": "A minimal-effort JavaScript framework for building neat, responsive HTML UIs. Cards, charts, tables, images, all in one tiny API — no dependencies."
+      "text": "A small JavaScript framework for neat pages that fit any screen: dashboards, config boards and simple tools. It is plain JavaScript and CSS, with no dependencies."
      },
      {
       "type": "link",
@@ -2494,59 +2505,67 @@ window.LIMEDOM_CONTENT = {
     "title": "Key Features",
     "blocks": [
      {
-      "type": "table",
-      "rows": [
+      "type": "list",
+      "items": [
        {
-        "Feature": "Cards & Layouts",
-        "Value": "Columns and grid modes"
+        "name": "Cards",
+        "text": "Put your content in cards that arrange themselves to fit the screen."
        },
        {
-        "Feature": "Images",
-        "Value": "Albums with overlay navigation"
+        "name": "Images",
+        "text": "Show one picture or a whole album that opens full screen."
        },
        {
-        "Feature": "Charts",
-        "Value": "Bar, line & pie, fully theme-aware"
+        "name": "Link cards",
+        "text": "Turn an address into a card with its title, description and icon."
        },
        {
-        "Feature": "Countdowns",
-        "Value": "Timers with progress bar"
+        "name": "Notes, quotes and copy buttons",
+        "text": "Add a note or a quote, or a button that copies text such as a colour code."
        },
        {
-        "Feature": "Forms",
-        "Value": "Conditional fields, repeatable rows and validation"
+        "name": "Charts",
+        "text": "Turn numbers into bar, line or pie charts that follow the light or dark theme."
        },
        {
-        "Feature": "Attachments",
-        "Value": "Select, preview, reorder and remove multiple files"
+        "name": "Data tables",
+        "text": "Let people sort, filter and page through rows, then save them as a CSV file."
        },
        {
-        "Feature": "File import",
-        "Value": "Import one chart or ping log at a time"
+        "name": "Forms",
+        "text": "Ask only what is needed: fields can appear when they matter, repeat, and catch mistakes before sending."
        },
        {
-        "Feature": "Data tables",
-        "Value": "Sort, filter, page and export to CSV"
+        "name": "Attachments",
+        "text": "Let people add several files, preview them and put them in order."
        },
        {
-        "Feature": "Loading data",
-        "Value": "Loading, empty and error with Retry"
+        "name": "File import",
+        "text": "Drop in a CSV or JSON file and see it as a chart."
        },
        {
-        "Feature": "Translations",
-        "Value": "Opt-in other-language words, numbers and dates"
+        "name": "Loading data",
+        "text": "Show data from a server, with clear messages and a Retry button when something goes wrong."
        },
        {
-        "Feature": "Panels",
-        "Value": "Dialogs, tabs, accordions and notifications"
+        "name": "Dialogs, tabs and messages",
+        "text": "Ask a question, split long content into tabs, or show a short notification."
        },
        {
-        "Feature": "Navbar",
-        "Value": "Custom buttons + Dark/Light toggle"
+        "name": "Countdowns",
+        "text": "Count down to a date, with a progress bar if you want one."
        },
        {
-        "Feature": "Radio",
-        "Value": "Single-track player, loops one song"
+        "name": "Navbar",
+        "text": "Add a menu with your own buttons and a light and dark switch."
+       },
+       {
+        "name": "Translations",
+        "text": "Show words, numbers and dates in another language."
+       },
+       {
+        "name": "Radio",
+        "text": "Play one song on repeat with the small separate player."
        }
       ]
      }
@@ -2588,6 +2607,13 @@ window.LIMEDOM_CONTENT = {
       "label": "File names and capital letters",
       "url": "docs.html#file-names",
       "server": "/docs#file-names"
+     },
+     {
+      "type": "linknote",
+      "text": "New to LimeDOM? Build your first page step by step:",
+      "label": "Getting started",
+      "url": "docs.html#getting-started",
+      "server": "/docs#getting-started"
      }
     ]
    }
@@ -2606,109 +2632,6 @@ window.LIMEDOM_CONTENT = {
    }
   ]
  },
- "about": [
-  {
-   "title": "About LimeDOM.js",
-   "blocks": [
-    {
-     "type": "note",
-     "text": "LimeDOM.js is a minimal-effort JavaScript framework for building neat, responsive HTML UIs. It comes with a tiny API for creating dashboards, config boards, and UI elements — all without external dependencies."
-    },
-    {
-     "type": "link",
-     "url": "github.com/adomm420/LimeDOM"
-    }
-   ]
-  },
-  {
-   "blocks": [
-    {
-     "type": "note",
-     "text": "🖼 Cards & Layouts — Masonry (\"columns\") and grid modes; responsive by default."
-    },
-    {
-     "type": "note",
-     "text": "📋 Copy to Clipboard — Copy buttons with hex swatch previews + \"Copied!\" feedback."
-    },
-    {
-     "type": "note",
-     "text": "🌐 Webpage Cards — Auto title/description/favicon; graceful fallback to the path or domain of the address."
-    },
-    {
-     "type": "note",
-     "text": "📝 Notes & Quotes — Simple styled blocks for text or citations."
-    },
-    {
-     "type": "note",
-     "text": "🖼 Images — Album by default (single preview → overlay with ←/→); { grid:true } for thumbnails; smart cursor."
-    },
-    {
-     "type": "note",
-     "text": "📊 Tables & Charts — Arrays/objects/CSV → tables; bar & pie charts; theme-aware via CSS vars; custom palettes."
-    },
-    {
-     "type": "note",
-     "text": "⏳ Countdown — Tiles (days/hours/mins/secs), progress bar (when start provided), pulse when <10s."
-    },
-    {
-     "type": "note",
-     "text": "Forms: validate inputs, show conditional fields and manage repeatable groups. Remove a field or retire the entire form when a view closes."
-    },
-    {
-     "type": "note",
-     "text": "Attachments: drop or browse for multiple files, preview images and change the order before submission. Selection alone never uploads files."
-    },
-    {
-     "type": "note",
-     "text": "📂 File import — drop or browse one file on a file field; CSV/TSV/JSON → charts; Ping-Check logs → average ping chart."
-    },
-    {
-     "type": "note",
-     "text": "Data tables: sort, filter, page and export rows. Line charts and CSV helpers included."
-    },
-    {
-     "type": "note",
-     "text": "Dialogs, notifications, tooltips, tabs, accordions and loading states with keyboard support."
-    },
-    {
-     "type": "note",
-     "text": "🎛 Navbar — LimeDOM.nav.begin({ title, left, right, showTheme }); sticky bar + built-in Dark/Light toggle."
-    },
-    {
-     "type": "note",
-     "text": "🎵 LimeDOM Radio — Single-track player loops one song; volume and mute are remembered in this tab."
-    },
-    {
-     "type": "note",
-     "text": "⚡ Zero dependencies — Pure JS + CSS."
-    }
-   ]
-  },
-  {
-   "title": "Quick Start",
-   "blocks": [
-    {
-     "type": "note",
-     "text": "Include LimeDOM.css and LimeDOM.js, then use LimeDOM.* calls inside a <script> block."
-    },
-    {
-     "type": "code",
-     "text": "<link rel='stylesheet' href='LimeDOM.css'>"
-    },
-    {
-     "type": "code",
-     "text": "<script src='LimeDOM.js'></script>"
-    },
-    {
-     "type": "linknote",
-     "text": "Keep the file names exactly as they are, capital letters included: a page can work on your computer and break once it is online.",
-     "label": "File names and capital letters",
-     "url": "docs.html#file-names",
-     "server": "/docs#file-names"
-    }
-   ]
-  }
- ],
  "shared": {
   "filenameCaution": "Keep file names exactly as supplied, including capital letters, and match them in every path in your code. On a case-sensitive server, LimeDOM.js and limedom.js are different names. A page can work locally but fail online. If scripts or styles are missing, check the browser's Network panel for a 404 and compare the requested path with the actual file name."
  }

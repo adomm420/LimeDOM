@@ -8,6 +8,16 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.5.11 - 2026-12-26
+
+### Performance
+- Charts, link previews, the combobox, tooltips, the countdown, select option groups and the image viewer do their work with far fewer steps. A 10,000-value bar chart reads the theme's colours once per draw instead of about 20,000 times, saved preview titles are read once however many cards are shown, a combobox no longer forces the page to lay out while typing, tooltips keep no listeners while idle, a select option group is added in one step, and the countdown and image viewer touch only what changed.
+- Nothing in the public API changed: no option, default or piece of stored data was added, removed or changed.
+
+### Link cards
+- The preview service, api.microlink.io, is asked at most two requests at a time, so with many new cards at once the titles arrive a little later. GitHub is not capped.
+- After GitHub or the preview service reports its limit, it is not asked again until the time it gives, at most 24 hours, or one hour when it gives none. The block now ends by itself; a page reload is no longer needed.
+
 ## v0.6.5.10 - 2026-12-25
 
 ### Pages
