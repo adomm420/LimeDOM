@@ -1,5 +1,7 @@
 # 🌿 LimeDOM.js v0.6.6.0
 
+![LimeDOM.js demo page in night mode](https://raw.githubusercontent.com/adomm420/LimeDOM/main/demo1.png)
+
 Updated: 2026-12-27
 
 > **Git maintenance:** the repository now carries only the nine release files. The site pages, Docs, Demo page, `content.js`, `pages.js`, `favicon.svg` and `scoreboard.csv` stay in the development folder, and the screenshots stay in Git only, never in a ZIP.
