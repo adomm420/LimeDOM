@@ -1,19 +1,52 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c1512">
-  <title>LimeDOM Radio v0.5.3.26</title>
-  <link rel="stylesheet" href="player.css?v=0.5.3.26">
-  <script defer src="player.js?v=0.5.3.26"></script>
-</head>
-<body class="radio-page">
-  <main>
-    <h1><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 12v4m5-9v14m6-18v22m6-17v12m5-8v4"/></svg> LimeDOM Radio</h1>
-    <div id="radio"></div>
-    <p>One track on repeat. Press Play to join the current moment.</p>
-    <noscript>Enable JavaScript to listen.</noscript>
-  </main>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LimeDOM Radio</title><meta name="description" content="Listen to I am Abundance by adomm420 on a shared live loop, and copy the code for the player."><meta name="theme-color" content="#000000"><meta property="og:type" content="website"><meta property="og:title" content="LimeDOM Radio"><meta property="og:description" content="Listen to I am Abundance by adomm420 on a shared live loop, and copy the code for the player."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="LimeDOM Radio"><meta name="twitter:description" content="Listen to I am Abundance by adomm420 on a shared live loop, and copy the code for the player.">
+<link rel="stylesheet" href="LimeDOM.css?v=0.6.8.3">
+</head><body><a href="#main" class="ld-skip">Skip to main content</a><main id="main" tabindex="-1"></main><script src="LimeDOM.js?v=0.6.8.3"></script><script>LimeDOM.page.title = "LimeDOM Radio";
+LimeDOM.layout.mode = "grid";
+
+LimeDOM.nav.begin({
+  title: " ",
+  left: [
+    { label: "Home",  onClick: () => open("https://limedom.eu/", "_self") },
+    { label: "Demo",  onClick: () => open("https://limedom.eu/demo", "_self") },
+    { label: "Docs",  onClick: () => open("https://limedom.eu/docs", "_self") },
+    { label: "Log",   onClick: () => open("https://limedom.eu/log", "_self") }
+  ]
+});
+
+const source = "music/adomm420-i-am-abundance.flac";
+
+{
+  const options = {
+    title: "I am Abundance",
+    artist: "adomm420",
+    live: true,
+    id: "radio",
+    volume: 0.1
+  };
+  LimeDOM.add.audio(source, options);
+
+  const code = [
+    '<link rel="stylesheet" href="LimeDOM.css">',
+    '<script src="LimeDOM.js"><\/script>',
+    '<script>',
+    'LimeDOM.add.audio("music/song.wav", {',
+    Object.entries({ ...options, title: "Song name" }).map(([key, value]) => `  ${key}: ${JSON.stringify(value)}`).join(',\n'),
+    '});',
+    '<\/script>'
+  ].join('\n');
+  const body = LimeDOM.begin("Code for this player");
+  const pre = document.createElement('pre');
+  pre.className = 'ld-code';
+  pre.textContent = code;
+  body.append(pre);
+  LimeDOM.add.copy("Copy code", code);
+  LimeDOM.end();
+
+  document.addEventListener('DOMContentLoaded', () => document.querySelector('.ld-header').classList.add('ld-sronly'));
+  const style = document.createElement('style');
+  style.textContent = `
+    @media (min-width:641px) { .ld-stack { --cols:2; } }
+    .ld-code { margin:0; padding:12px 14px; border:1px solid var(--border); border-radius:10px; background:var(--card2); font:13px/1.6 ui-monospace,Menlo,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }`;
+  document.head.append(style);
+}
+</script><noscript><h1>LimeDOM Radio</h1><p>Enable JavaScript to listen.</p></noscript></body></html>

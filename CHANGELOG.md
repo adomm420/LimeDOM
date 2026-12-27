@@ -8,6 +8,53 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.8.3 - 2026-12-27
+
+### Audio
+- A player made inside a dialog stops and is cleaned up when the dialog closes.
+- `pause()` on a removed player does nothing.
+- The option `tab` takes page addresses only.
+- The check for a repeated `id` also catches unusual characters.
+- When a function that builds a dialog, region, form or component fails, what it had built so far is cleaned up.
+- A radio that is not on the page no longer starts by itself.
+- `player.html` now shows the `LimeDOM.add.audio()` radio and its code. It needs `LimeDOM.js` and `LimeDOM.css`.
+- The package has 6 files now. `player.js`, `player.css` and `PLAYER.md` are no longer in it, because `LimeDOM.add.audio()` replaces that player.
+
+## v0.6.8.2 - 2026-12-27
+
+### Audio
+- The ordinary `LimeDOM.add.audio()` player repeats the file while the stop timer is set, until the timer runs out. Without a timer it plays once.
+- Setting the timer does not start the sound. If the timer is turned off while the file plays, the file plays to its end and stops.
+- With `loop: true` the player still repeats always. The radio is unchanged.
+
+
+## v0.6.8.1 - 2026-12-27
+
+### Audio
+- `LimeDOM.add.audio()` has one look now. The ordinary player and the radio have the same artwork and round play button, and are dark in both themes. The ordinary player no longer follows the theme.
+- The stop timer is on every player. It counts while sound plays, and Pause holds it. Time the computer sleeps while playing counts too. At zero it pauses the player.
+- The stop timer starts at 00:00 hours and minutes. The ∞ inside its panel turns it off.
+- The radio shows its time, mute button and volume in the same place as the ordinary player. It keeps a progress bar in place of the position slider.
+- The translation key `ld.audio.timerClear` replaces `ld.audio.endless`, and `ld.audio.timerOff` now reads Stop timer: off.
+
+## v0.6.8.0 - 2026-12-27
+
+### Radio
+- `LimeDOM.add.audio()` has a radio mode. With `live: true` the file repeats without end and every listener hears nearly the same moment. Pause stops the sound, and Play joins the current moment again.
+- The radio has a stop timer with hours and minutes. It counts only while the radio plays.
+- With an `id` the radio remembers in this browser tab whether it was playing or muted. After a reload it goes on where the browser allows sound, otherwise it asks for a click on the page.
+- The option `tab` takes the address of a page with the same radio and adds the link Open radio in new tab.
+- The radio looks like LimeDOM Radio and uses the same saved volume when its `id` is `radio`. LimeDOM Radio itself, `player.js`, is unchanged.
+
+## v0.6.7.0 - 2026-12-27
+
+### Audio
+- `LimeDOM.add.audio(address, options)` plays one audio file, with a play button, a position slider, the time, mute and volume. It follows the light and dark theme and never starts by itself.
+- The options are `title`, `artist`, `label`, `loop`, `volume`, `id` and `crossOrigin`. With an `id` the visitor's volume is remembered in this browser.
+- Only one of these players sounds at a time. A file that cannot be loaded shows a message, and Play tries it again.
+- It returns `el`, `audio`, `play()`, `pause()`, `playing` and `remove()`. A player built inside a router page stops when that page is left.
+- The word `audio` is an `add` name now, so a component of your own cannot use it. LimeDOM Radio is unchanged.
+
 ## v0.6.6.0 - 2026-12-27
 
 ### Video

@@ -1,10 +1,10 @@
-# 🌿 LimeDOM.js v0.6.6.0
+# 🌿 LimeDOM.js v0.6.8.3
 
 ![LimeDOM.js demo page in night mode](https://raw.githubusercontent.com/adomm420/LimeDOM/main/demo1.png)
 
 Updated: 2026-12-27
 
-> **Git maintenance:** the repository now carries only the nine release files. The site pages, Docs, Demo page, `content.js`, `pages.js`, `favicon.svg` and `scoreboard.csv` stay in the development folder, and the screenshots stay in Git only, never in a ZIP.
+> **Git maintenance:** the repository now carries only the six release files. The site pages, Docs, Demo page, `content.js`, `pages.js`, `favicon.svg` and `scoreboard.csv` stay in the development folder, and the screenshots stay in Git only, never in a ZIP.
 
 **LimeDOM.js** is a small JavaScript framework for neat pages that fit any screen: dashboards, config boards and simple tools. It is plain JavaScript and CSS, with no dependencies.
 
@@ -14,11 +14,11 @@ For chart imports, use CSV or TSV with a label and a numeric value per row. A he
 
 ### Single-track player
 
-Open [player.html](player.html) for the standalone player. The Home, Demo and Log pages display the radio as the first card in the page layout; the Docs page has no player. The player remembers Play, Pause and mute in the same tab. Refresh tries to resume if you were listening. The timer follows the audio. If the browser blocks playback, click the page background or press Play. Choose **Open radio in new tab** to keep the song playing while refreshing the site. PHP and the LimeDOM library are optional for the player.
+Open [player.html](player.html) for the radio on its own page. It shows the nav bar, the `LimeDOM.add.audio()` radio and example code for it. It needs only LimeDOM.js, LimeDOM.css and your audio file. The radio remembers Play, Pause and mute in the same tab. Refresh tries to resume if you were listening. If the browser blocks playback, click the page background or press Play.
 
-The **∞** button opens a small stop-timer panel. Use the plus and minus controls to set hours and minutes separately, like an alarm clock. Infinity keeps play endless; the countdown follows playback and stops the music at 00:00:00.
+The **∞** button opens a small stop-timer panel. Use the plus and minus controls to set hours and minutes separately, like an alarm clock. Without a timer the radio plays on without end. The countdown runs while the sound plays and stops it at 00:00:00.
 
-The track settings are at the top of [player.js](player.js). The player loops I am Abundance by adomm420. Serve music/adomm420-i-am-abundance.flac and the player on the same site. See [PLAYER.md](PLAYER.md) for setup and playback checks.
+The page player.html sets its track in its own script. It plays I am Abundance by adomm420, which is not in the package: serve it as music/adomm420-i-am-abundance.flac, or set `source`, `title` and `artist` in player.html to your own. Serve the file on the same site as the page, with byte-range requests on, because listeners join in the middle of the song. Visitors can download a track served this way.
 
 ### Browser checks
 
@@ -111,7 +111,7 @@ Copy **`LimeDOM.js`** and **`LimeDOM.css`** into your project and include them i
 <script src="LimeDOM.js"></script>
 ```
 
-> **Caution:** Keep file names exactly as supplied, including capital letters, and match them in every path in your code. On a case-sensitive server, LimeDOM.js and limedom.js are different names. A page can work locally but fail online. If scripts or styles are missing, check the browser's Network panel for a 404 and compare the requested path with the actual file name. The same rule covers player.js, player.css, your images, and any file your own page loads.
+> **Caution:** Keep file names exactly as supplied, including capital letters, and match them in every path in your code. On a case-sensitive server, LimeDOM.js and limedom.js are different names. A page can work locally but fail online. If scripts or styles are missing, check the browser's Network panel for a 404 and compare the requested path with the actual file name. The same rule covers your images and any file your own page loads.
 
 ---
 
@@ -179,6 +179,10 @@ A webpage card drops its site icon when the icon fails to load. For a GitHub use
 
 A video address becomes a player. YouTube, Vimeo, Twitch, TikTok, Facebook, Instagram, Bilibili, Dailymotion, Rumble, Odysee, Streamable, Loom, Wistia and Kick are recognised, in the shapes each site uses. A Rumble page needs its player address, and a Dailymotion page needs a player address carrying the site owner's Player ID; anything else it cannot play becomes the usual link card. Twitch needs the address of the site the page is on, so it does not play from a file on your computer.
 
+An audio file becomes a player with `LimeDOM.add.audio()`. It has artwork, a position slider, mute, volume and a stop timer, and never starts by itself. It is dark in both themes. The stop timer starts at 00:00 hours and minutes. It counts while sound plays, and Pause holds it. Time the computer sleeps while playing counts too. At zero it pauses the player. The file plays once, and repeats while the stop timer is set. With `loop: true` it always repeats. Only one of these players sounds at a time. The options are `title`, `artist`, `label`, `loop`, `volume`, `id` (remembers the visitor's volume) and `crossOrigin`. It returns `{el, audio, play(), pause(), playing, remove()}`.
+
+With `live: true` the player is a radio: the file repeats and every listener hears nearly the same moment, taken from their device's clock. It has the same look, with a progress bar in place of the position slider. With an `id` it also remembers in the tab whether it was playing, and goes on after a reload or asks for a click. `tab` takes the address of a page with the same radio and adds a link that opens it in a new tab.
+
 ```js
 // Copy buttons
 LimeDOM.add.copy(value);
@@ -191,6 +195,10 @@ LimeDOM.add.webpage("example.com/page", {title: "My page", description: "Shown b
 // Video players
 LimeDOM.add.video("https://www.youtube.com/watch?v=dW7up7yRhkU");
 LimeDOM.add.video("https://vimeo.com/76979871", {title: "My film", start: 30});
+
+// Audio player
+LimeDOM.add.audio("song.mp3", {title: "My song", artist: "Me"});
+LimeDOM.add.audio("song.mp3", {title: "My radio", live: true, id: "radio", volume: 0.1});
 
 // Notes & Quotes
 LimeDOM.add.note("Some text here...");
@@ -713,6 +721,26 @@ LimeDOM.nav.begin({ left: [
 ---
 
 ## 📜 Changelog (Condensed)
+
+## v0.6.8.3 - 2026-12-27
+- A player made inside a dialog stops and is cleaned up when the dialog closes. The option `tab` takes page addresses only.
+- A failed dialog, region, form or component build is cleaned up, and a radio that is not on the page no longer starts by itself.
+- `player.html` now shows the `LimeDOM.add.audio()` radio and its code. `player.js`, `player.css` and `PLAYER.md` are no longer in the package.
+
+## v0.6.8.2 - 2026-12-27
+- The ordinary `LimeDOM.add.audio()` player repeats while the stop timer is set. Without a timer it plays once.
+
+## v0.6.8.1 - 2026-12-27
+- Every `LimeDOM.add.audio()` player has the stop timer, which starts at 00:00, and the same dark look with artwork.
+
+## v0.6.8.0 - 2026-12-27
+- `LimeDOM.add.audio()` has a radio mode: `live: true`, with a stop timer and the option `tab`.
+
+## v0.6.7.0 - 2026-12-27
+- Added `LimeDOM.add.audio(address, options)`, a player for one audio file. `audio` is an `add` name now, so a component of your own cannot use it.
+
+## v0.6.6.0 - 2026-12-27
+- Added `LimeDOM.add.video(url)`, which turns a video address into a player.
 
 ## v0.6.5.11 - 2026-12-26
 - Performance: charts, link previews, the combobox, tooltips, the countdown, select option groups and the image viewer do their work with far fewer steps, and nothing in the API changed. The preview service is asked at most two requests at a time, so titles of many new cards arrive a little later. After a service reports its limit, the block now ends by itself, at most 24 hours or one hour when it gives no time, without a reload.
