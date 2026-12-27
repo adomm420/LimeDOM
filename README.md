@@ -1,6 +1,6 @@
-# 🌿 LimeDOM.js v0.6.5.13
+# 🌿 LimeDOM.js v0.6.6.0
 
-Updated: 2026-12-26
+Updated: 2026-12-27
 
 **LimeDOM.js** is a minimal-effort JavaScript framework for building neat, responsive HTML UIs.  
 It comes with a tiny API for creating dashboards, config boards, and UI elements — all without external dependencies.
@@ -173,6 +173,9 @@ LimeDOM.end();
 ### Content
 
 A webpage card drops its site icon when the icon fails to load. For a GitHub user or repository it reads the title and description from api.github.com, which receives the name and allows 60 requests an hour. For any other site's page it asks api.microlink.io, which receives the full address and has a daily limit. Give a `title` to show your own text without that request. Titles that were found stay in the browser for 7 days, for at most 50 addresses (`localStorage`, key `ld-previews`).
+
+A video address becomes a player. YouTube, Vimeo, Twitch, TikTok, Facebook, Instagram, Bilibili, Dailymotion, Rumble, Odysee, Streamable, Loom, Wistia and Kick are recognised, in the shapes each site uses. A Rumble page needs its player address, and a Dailymotion page needs a player address carrying the site owner's Player ID; anything else it cannot play becomes the usual link card. Twitch needs the address of the site the page is on, so it does not play from a file on your computer.
+
 ```js
 // Copy buttons
 LimeDOM.add.copy(value);
@@ -181,6 +184,10 @@ LimeDOM.add.copy(label, value);
 // Webpage preview cards
 LimeDOM.add.webpage("urlLike");
 LimeDOM.add.webpage("example.com/page", {title: "My page", description: "Shown below the title"});
+
+// Video players
+LimeDOM.add.video("https://www.youtube.com/watch?v=dW7up7yRhkU");
+LimeDOM.add.video("https://vimeo.com/76979871", {title: "My film", start: 30});
 
 // Notes & Quotes
 LimeDOM.add.note("Some text here...");

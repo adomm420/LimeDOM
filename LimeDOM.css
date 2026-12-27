@@ -773,3 +773,5 @@ html:where(:has(> body > .ld-navbar)) { scroll-padding-top: calc(var(--ld-nav-he
   .ld-progress > span { background: Highlight; forced-color-adjust: none; }
   .ld-tab[aria-selected="true"] { border-bottom-color: Highlight; }
 }
+.ld-video{position:relative;width:100%;min-width:0;max-width:var(--ld-video-max,100%);aspect-ratio:var(--ld-video-ratio,16 / 9);min-height:var(--ld-video-min,200px);overflow:hidden;border-radius:12px}
+.ld-video-frame{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}

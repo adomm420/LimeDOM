@@ -298,6 +298,17 @@ window.LimeDOMPages = (function () {
       }
     },
     {
+      id: "video-player",
+      title: "Video player",
+      words: ["video", "player", "youtube", "watch", "embed", "media"],
+      opens: true,
+      build: function () {
+      LimeDOM.begin("Video player");
+      LimeDOM.add.video("https://www.youtube.com/watch?v=dW7up7yRhkU");
+      LimeDOM.end();
+      }
+    },
+    {
       id: "nba-scoreboard",
       title: "NBA Scoreboard",
       words: ["table", "scoreboard", "nba", "boston", "celtics", "lakers", "points", "quarter"],
@@ -2140,15 +2151,20 @@ window.LimeDOMPages = (function () {
     var home = data && data.home && typeof data.home === "object" ? data.home : null;
     if (!home || !Array.isArray(home.cards)) { unavailable(); return; }
     topicStyles();
+    var latest = Array.isArray(data.log) ? data.log[0] : null;
+    var placed = false;
+    var news = function () {
+      if (!latest || placed) return;
+      placed = true;
+      renderCard("Latest update", [{ type: "note", text: logTitle(latest) }]
+        .concat(noteBlocks(latest.notes))
+        .concat({ type: "link", label: "See all updates", url: "log.html", server: "/log" }), opts);
+    };
     (home.cards || []).forEach(function (card) {
       renderCard(card.title, card.blocks, opts);
+      if (/^key features$/i.test(String(card.title || "").trim())) news();
     });
-    var latest = Array.isArray(data.log) ? data.log[0] : null;
-    if (latest) {
-      renderCard("Latest update", [{ type: "note", text: logTitle(latest) }]
-        .concat(noteBlocks(latest.home || latest.notes))
-        .concat({ type: "link", label: "See all updates", url: "log.html", server: "/log" }), opts);
-    }
+    news();
     (home.links || []).forEach(function (link) {
       LimeDOM.add.webpage(link && link.url || link, link);
     });

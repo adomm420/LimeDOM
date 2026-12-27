@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LimeDOM.js Docs</title><meta name="description" content="API reference and examples for LimeDOM.* API."><link rel="canonical" href="docs"><link rel="icon" href="favicon.svg"><meta name="theme-color" content="#000000"><meta property="og:type" content="website"><meta property="og:title" content="LimeDOM.js Docs"><meta property="og:description" content="API reference and examples for LimeDOM.* API."><meta property="og:url" content="docs"><meta property="og:image" content="og-cover.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LimeDOM.js Docs"><meta name="twitter:description" content="API reference and examples for LimeDOM.* API."><meta name="twitter:image" content="og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LimeDOM.js","operatingSystem":"Web","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"url":"docs","description":"Minimal-effort JS framework for neat, responsive HTML UIs."}</script>
-</head><body><a href="#main" class="ld-skip">Skip to main content</a><main id="main" tabindex="-1"></main><script src="LimeDOM.js?v=0.6.5.13"></script><link rel="stylesheet" href="LimeDOM.css?v=0.6.5.13"><script src="content.js?v=0.6.5.13"></script><script src="pages.js?v=0.6.5.13"></script><script id="ld-function-records">window.LIMEDOM_CONTENT && Object.assign(window.LIMEDOM_CONTENT, {
+</head><body><a href="#main" class="ld-skip">Skip to main content</a><main id="main" tabindex="-1"></main><script src="LimeDOM.js?v=0.6.6.0"></script><link rel="stylesheet" href="LimeDOM.css?v=0.6.6.0"><script src="content.js?v=0.6.6.0"></script><script src="pages.js?v=0.6.6.0"></script><script id="ld-function-records">window.LIMEDOM_CONTENT && Object.assign(window.LIMEDOM_CONTENT, {
  "functions": [
   {
    "id": "LimeDOM.begin",
@@ -7469,6 +7469,67 @@
     "LimeDOM.component",
     "component.update"
    ]
+  },
+  {
+   "id": "LimeDOM.add.video",
+   "group": "Content builders",
+   "purpose": "A video player from a video address.",
+   "signature": "LimeDOM.add.video(urlLike: string, options?: object): HTMLElement",
+   "description": [
+    "Turns a video address into a player. The supported sites are YouTube, Vimeo, Twitch, TikTok, Facebook, Instagram, Bilibili, Dailymotion, Rumble, Odysee, Streamable, Loom, Wistia and Kick. Each site accepts its watch page, a short link to the same video, an embed address already copied from the site and, on a live site, a channel or a clip.",
+    "A short share link that hides the video number, such as fb.watch or vm.tiktok.com, stays a link card. So does a Dailymotion page, because only a player address that carries the site owner's Player ID plays, and so does a Rumble page, which holds a different number from the one its player needs. An address it cannot play becomes the usual link card from LimeDOM.add.webpage and says so in the console. Nothing is thrown.",
+    "YouTube plays through youtube-nocookie.com with playsinline and rel=0, and takes its interface language from the page. Vimeo plays video, channel, group, album, showcase and on-demand addresses, keeps the privacy hash of an unlisted video and the start time in the #t= part, and plays live events with their own player. Twitch needs the address of the site the page is on, so it does not play from a file on your computer; it asks for a player at least 300px tall and is told not to start by itself. TikTok shows the video vertical, at most 420px wide. Facebook plays video, watch and reel addresses and rebuilds the player address from the checked number. An Instagram post is 4:5 and a reel 9:16, at most 540px wide. Bilibili starts muted by itself, whatever the address asks. Kick shows a channel that does not start by itself.",
+    "The player fills the width of its card in a 16:9 shape, unless the platform is vertical. At the top level the call returns the card holding the player, otherwise the player element, the same mounting rule as the other add builders."
+   ],
+   "cautions": [
+    "Contacts outside services. The player is loaded from the site the address names, so that site receives the video's number and learns the visitor's address and when the video was watched. YouTube plays through youtube-nocookie.com, which still loads from YouTube.",
+    "Dailymotion players belong to a publisher. The Player ID inside the address carries that publisher's settings, including autoplay, overlays and tracking, so play only addresses you trust."
+   ],
+   "params": [
+    {
+     "name": "urlLike",
+     "type": "string",
+     "required": true,
+     "default": "",
+     "text": "A video address from a supported site."
+    },
+    {
+     "name": "options",
+     "type": "object",
+     "required": false,
+     "default": "{}",
+     "text": "Player options.",
+     "params": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": false,
+       "default": "",
+       "text": "The player's name, trimmed and used for the iframe title. Without it the name comes from the translation key ld.video.title."
+      },
+      {
+       "name": "start",
+       "type": "number|string",
+       "required": false,
+       "default": "none",
+       "text": "The second to begin at, a number or a time string such as 90 or 1h2m3s. A start time already in the address is kept, and start wins over it."
+      }
+     ]
+    }
+   ],
+   "returns": "The card holding the player at the top level, otherwise the player element.",
+   "errors": [
+    "Nothing is thrown. An address it cannot play becomes the usual link card, and the reason is written to the console."
+   ],
+   "changelog": [
+    [
+     "0.6.6.0",
+     "Added LimeDOM.add.video(urlLike, {title, start})."
+    ]
+   ],
+   "see": [
+    "LimeDOM.add.webpage"
+   ]
   }
  ],
  "sharedParams": {
@@ -9718,6 +9779,12 @@
       LimeDOM.add.note("card.el is a " + card.el.className + " element.");
     },
     cleanup: function () { delete LimeDOM.add.demoTrack; }
+  },
+  "LimeDOM.add.video": function () {
+    LimeDOM.begin("A video address becomes a player");
+    LimeDOM.add.video("https://www.youtube.com/watch?v=dW7up7yRhkU", {start: 60});
+    LimeDOM.add.note("The same call plays a Vimeo, Twitch, TikTok and eleven more addresses.");
+    LimeDOM.end();
   }
 });</script><script>LimeDOM.page.title = "LimeDOM.js v" + LimeDOM.version;
 LimeDOM.layout.mode = "columns";
@@ -9731,7 +9798,6 @@ LimeDOM.nav.begin({
     { label: "Demo",  onClick: () => open("demo.html", "_self") },
     { label: "Docs",  onClick: () => open("docs.html", "_self") },
     { label: "Log",   onClick: () => open("log.html", "_self") }
-  ]
-});LimeDOM.page.title = "LimeDOM.js v" + LimeDOM.version + " Documentation";
+  ]});LimeDOM.page.title = "LimeDOM.js v" + LimeDOM.version + " Documentation";
 LimeDOM.add.subtitle("LimeDOM.eu/docs");
 LimeDOMPages.docs(window.LIMEDOM_CONTENT);</script><noscript><h1>LimeDOM.js Docs</h1><p>API reference and examples for LimeDOM.* API.</p></noscript></body></html>

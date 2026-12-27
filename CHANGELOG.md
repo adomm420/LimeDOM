@@ -8,6 +8,14 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.6.0 - 2026-12-27
+
+### Video
+- `LimeDOM.add.video(url)` turns a video address into a player. YouTube, Vimeo, Twitch, TikTok, Facebook, Instagram, Bilibili, Dailymotion, Rumble, Odysee, Streamable, Loom, Wistia and Kick are recognised, in the shapes each site uses: a watch page, a short link to the same video, an embed address already copied from the site, and for the live sites a channel or a clip. An address it cannot play becomes the usual link card.
+- The options are `title`, the player's name, and `start`, the second to begin at. A start time already in the address is kept, such as YouTube's `t`, Vimeo's `#t=` or the time in a Twitch video address, and `start` wins over it.
+- A player fills the width of its card in the card's 16:9 shape. A tall video keeps its own shape and is held to a sensible width, at most 420px for a TikTok and 540px for an Instagram reel, so it does not tower over the cards beside it.
+- Some addresses stay link cards, by the platform's own rule. Dailymotion refuses its plain player without a Player ID from the site owner, so only a player address carrying that ID plays. A Rumble page address holds a different number from the one its player needs, so only a Rumble player address plays, and a short share link that hides the number, such as `fb.watch` or `vm.tiktok.com`, stays a link.
+- Twitch needs the address of the site the page is on, so it does not play from a file on your computer, and it asks for a player at least 300px tall. Twitch and Kick are told not to start by themselves, while Bilibili starts anyway, muted.
 ## v0.6.5.13 - 2026-12-26
 
 ### Layout
