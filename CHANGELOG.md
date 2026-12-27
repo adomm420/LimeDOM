@@ -8,6 +8,14 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.8.4 - 2026-12-27
+
+### Layout
+- The skip link is the first Tab stop, before the navbar. When the page starts with a skip link (`a.ld-skip` as the first element in the body), `LimeDOM.nav.begin()` puts the navbar right after it; otherwise the navbar goes to the top as before.
+
+### Link cards
+- Link card titles and descriptions show the whole of letters such as g and y.
+
 ## v0.6.8.3 - 2026-12-27
 
 ### Audio

@@ -1,4 +1,4 @@
-# 🌿 LimeDOM.js v0.6.8.3
+# 🌿 LimeDOM.js v0.6.8.4
 
 ![LimeDOM.js demo page in night mode](https://raw.githubusercontent.com/adomm420/LimeDOM/main/demo1.png)
 
@@ -721,6 +721,10 @@ LimeDOM.nav.begin({ left: [
 ---
 
 ## 📜 Changelog (Condensed)
+
+## v0.6.8.4 - 2026-12-27
+- The skip link is the first Tab stop, before the navbar.
+- Link card titles and descriptions show the whole of letters such as g and y.
 
 ## v0.6.8.3 - 2026-12-27
 - A player made inside a dialog stops and is cleaned up when the dialog closes. The option `tab` takes page addresses only.
