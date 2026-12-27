@@ -1,12 +1,12 @@
 # LimeDOM Radio v0.5.3.26
 
-Open **player.html** for the standalone player or **home.html** for the integrated site. The standalone player uses only player.html, player.css, player.js and the track. It has no build step, PHP or external dependencies.
+Open **player.html** for the standalone player, or visit [LimeDOM.eu](https://limedom.eu/) to see it inside a site. The standalone player uses only player.html, player.css, player.js and the track. It has no build step, PHP or external dependencies.
 
 ## Put your song on repeat
 
 1. Place your song in the server's public music folder. Use a single audio file. The current track is **I am Abundance** by adomm420 (6 min 5 s), served from `music/adomm420-i-am-abundance.flac`.
 2. Edit the track settings at the top of player.js. For example, set `src` to `'/music/adomm420-song-name.flac'` and edit the displayed title and artist. The leading slash starts at the website root. For local preview or a site in a subfolder, use `'music/adomm420-song-name.flac'` instead.
-3. Serve the file on the same site as the page. Use the correct audio type and enable byte-range requests so listeners can join in the middle. Test the direct audio URL. All five static site pages share this setting.
+3. Serve the file on the same site as the page. Use the correct audio type and enable byte-range requests so listeners can join in the middle. Test the direct audio URL. Every page that loads player.js shares this setting.
 
 Use [FLAC](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs#flac_free_lossless_audio_codec) for lossless compression from a lossless master. MP3 and PCM WAV also work in compatible browsers. Changing a filename extension alone does not convert a recording. A track served this way can be downloaded by visitors.
 

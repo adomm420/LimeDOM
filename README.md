@@ -4,8 +4,7 @@ Updated: 2026-12-27
 
 > **Git maintenance:** the repository now carries only the nine release files. The site pages, Docs, Demo page, `content.js`, `pages.js`, `favicon.svg` and `scoreboard.csv` stay in the development folder, and the screenshots stay in Git only, never in a ZIP.
 
-**LimeDOM.js** is a minimal-effort JavaScript framework for building neat, responsive HTML UIs.  
-It comes with a tiny API for creating dashboards, config boards, and UI elements — all without external dependencies.
+**LimeDOM.js** is a small JavaScript framework for neat pages that fit any screen: dashboards, config boards and simple tools. It is plain JavaScript and CSS, with no dependencies.
 
 Open the [live demo](https://limedom.eu/demo).
 
@@ -110,7 +109,7 @@ Copy **`LimeDOM.js`** and **`LimeDOM.css`** into your project and include them i
 <script src="LimeDOM.js"></script>
 ```
 
-> **Caution:** Keep file names exactly as supplied, including capital letters, and match them in every path in your code. On a case-sensitive server, LimeDOM.js and limedom.js are different names. A page can work locally but fail online. If scripts or styles are missing, check the browser's Network panel for a 404 and compare the requested path with the actual file name. The same rule covers content.js, pages.js, player.js, your images, and any file your own page loads.
+> **Caution:** Keep file names exactly as supplied, including capital letters, and match them in every path in your code. On a case-sensitive server, LimeDOM.js and limedom.js are different names. A page can work locally but fail online. If scripts or styles are missing, check the browser's Network panel for a 404 and compare the requested path with the actual file name. The same rule covers player.js, player.css, your images, and any file your own page loads.
 
 ---
 
