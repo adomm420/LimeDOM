@@ -5,7 +5,7 @@ Updated: 2026-12-27
 **LimeDOM.js** is a minimal-effort JavaScript framework for building neat, responsive HTML UIs.  
 It comes with a tiny API for creating dashboards, config boards, and UI elements — all without external dependencies.
 
-Open [demo.html](demo.html) locally or visit the [live demo](https://limedom.eu/demo).
+Open the [live demo](https://limedom.eu/demo).
 
 For chart imports, use CSV or TSV with a label and a numeric value per row. A header of `label,value` (or tab-separated equivalents) allows either column order. JSON accepts a map of labels to numbers, an array of numbers, an array of category names or an array of `{label, value}` objects. Missing and invalid numeric fields produce an error message.
 
@@ -19,7 +19,7 @@ The track settings are at the top of [player.js](player.js). The player loops I 
 
 ### Browser checks
 
-Open [demo.html](demo.html) in a current browser. In Build a playlist, try submitting an empty name, fill in the name, preview the playlist and reset it. Repeat at phone width in light and dark themes. Use Tab and Enter to open the album, then arrow keys and Escape. Press Space on the file picker and cancel the dialog. No build tools are needed.
+Open the [live demo](https://limedom.eu/demo) in a current browser. In Build a playlist, try submitting an empty name, fill in the name, preview the playlist and reset it. Repeat at phone width in light and dark themes. Use Tab and Enter to open the album, then arrow keys and Escape. Press Space on the file picker and cancel the dialog. No build tools are needed.
 
 In Multiple files, drop two files and browse for a third. Use Tab and Enter to move one, remove another, then choose Preview files. Verify the displayed order and reset the list. No files leave the browser in this example.
 
@@ -214,7 +214,7 @@ LimeDOM.add.form().add.file({ label: "Data file", dragDrop: true, accept: ".csv,
 
 ### Forms
 
-Open **Build a playlist** in [demo.html](demo.html) to try validation, keyboard controls and a local cover preview. Enter a playlist name, add a credit and select Preview without entering the artist. Follow the error summary to the row, enter a name and preview again. No playlist or cover data is uploaded.
+Open **Build a playlist** in the [live demo](https://limedom.eu/demo) to try validation, keyboard controls and a local cover preview. Enter a playlist name, add a credit and select Preview without entering the artist. Follow the error summary to the row, enter a name and preview again. No playlist or cover data is uploaded.
 
 ```js
 LimeDOM.begin("Preferences");
