@@ -8,6 +8,14 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.8.6 - 2026-12-28
+
+Columns of cards line up in Safari.
+
+### Layout
+- Safari carried the gap below the last card into the next column, so a column could start 12 px lower than the one before it. Cards placed directly in a column now keep their own gap, so those columns start at the same height.
+- A section of columns now has one gap after it in every browser. Some browsers used to leave no gap and others left one.
+
 ## v0.6.8.5 - 2026-12-28
 
 ### Link cards

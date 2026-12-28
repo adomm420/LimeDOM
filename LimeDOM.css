@@ -182,7 +182,9 @@ a.ld-skip:focus {
 
 .ld-stack[data-layout="columns"]{
   column-count:var(--cols);
-  column-gap:var(--gap)
+  column-gap:var(--gap);
+  orphans:1;
+  widows:1
 }
 .ld-stack[data-layout="columns"][data-cols="auto"]{
   column-count:var(--ld-auto,3);
@@ -193,16 +195,14 @@ a.ld-skip:focus {
 
 .ld-stack[data-layout="columns"]>.ld-card,
 .ld-stack[data-layout="columns"]>.ld-toprow{
-  break-inside:avoid;
-  -webkit-column-break-inside:avoid;
-  margin:0 0 var(--gap) 0;
-  display:block;
+  display:inline-block;
+  vertical-align:top;
+  margin:0 0 var(--gap);
   width:100%
 }
-.ld-stack[data-layout="columns"] .ld-toprow{column-span:all;-webkit-column-span:all}
+.ld-stack[data-layout="columns"] .ld-toprow{display:block;column-span:all;-webkit-column-span:all}
 
-.ld-stack:not(:empty) + .ld-view{margin-top:var(--gap)}
-.ld-stack[data-layout="columns"]:has(+ .ld-view) > :last-child{margin-bottom:0}
+.ld-stack[data-layout="grid"]:not(:empty) + .ld-view{margin-top:var(--gap)}
 .ld-view:focus,.ld-view :is(h1,h2,h3,h4,h5,h6)[tabindex="-1"]:focus{outline:none}
 
 @media (max-width:980px){:root{--cols:2}}
