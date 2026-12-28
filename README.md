@@ -1,8 +1,8 @@
-# 🌿 LimeDOM.js v0.6.8.4
+# 🌿 LimeDOM.js v0.6.8.5
 
 ![LimeDOM.js demo page in night mode](https://raw.githubusercontent.com/adomm420/LimeDOM/main/demo1.png)
 
-Updated: 2026-12-27
+Updated: 2026-12-28
 
 > **Git maintenance:** the repository now carries only the six release files. The site pages, Docs, Demo page, `content.js`, `pages.js`, `favicon.svg` and `scoreboard.csv` stay in the development folder, and the screenshots stay in Git only, never in a ZIP.
 
@@ -407,7 +407,7 @@ LimeDOM.router.go("/tracks", { replace: true });
 ```
 
 - `LimeDOM.router.go(path, {params, query, replace})` moves the visitor, `LimeDOM.router.link(path, {params, query})` returns an address such as `#/tracks/42`, `LimeDOM.router.path` is the current page or null, and `LimeDOM.router.stop()` ends the router. A second router on the same page is refused.
-- Addresses look like `#/tracks/42?sort=plays` and work on any static host. Only addresses starting with `#/` belong to the router; `#main` and `docs.html#shared-data` stay ordinary links and keep the current page.
+- Addresses look like `#/tracks/42?sort=plays` and work on any static host. Only addresses starting with `#/` belong to the router; `#main` and `guide.html#shared-data` stay ordinary links and keep the current page.
 - The page sits below content added before `router()`. Page-level content added after it belongs to the current page and goes with it. One router per site page.
 - Fixed words win over `:names` in any order. A final slash is ignored, capitals matter, the first value of a repeated query name wins, and `*` only works alone. Without `*` a "Page not found" card appears.
 - `params` and `query` are always decoded text and come from the visitor, so check them; the server decides what someone may see. A page change is not access control.
@@ -721,6 +721,12 @@ LimeDOM.nav.begin({ left: [
 ---
 
 ## 📜 Changelog (Condensed)
+
+## v0.6.8.5 - 2026-12-28
+- Link cards use one line height for the title, description and address, so letters are no longer cut off.
+- `LimeDOM.nav.begin()` works when the page starts with a form, whatever its fields are called.
+- With `columns:auto`, a page that opens at a card, is reloaded or is reached with Back stays on that card.
+- `columns:auto` also works in the pages of `LimeDOM.router()`, and in a part of the page that is shown later.
 
 ## v0.6.8.4 - 2026-12-27
 - The skip link is the first Tab stop, before the navbar.

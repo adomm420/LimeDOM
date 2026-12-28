@@ -8,6 +8,16 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.8.5 - 2026-12-28
+
+### Link cards
+- Link cards use one line height for the title, description and address, so letters are whole and hidden lines do not show through. Hidden text with tall or low marks, such as emoji, Thai, Vietnamese or Arabic with vowel marks, can still leave small traces in some fonts. A site's own line-height and line-clamp work normally.
+
+### Layout
+- `LimeDOM.nav.begin()` works when the page starts with a form, whatever its fields are called.
+- With `columns:auto`, a page that opens at a card, is reloaded or is reached with Back stays on that card.
+- `columns:auto` also works in the pages of `LimeDOM.router()`, and in a part of the page that is shown later.
+
 ## v0.6.8.4 - 2026-12-27
 
 ### Layout
