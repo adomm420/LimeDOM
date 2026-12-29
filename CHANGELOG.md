@@ -8,6 +8,12 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.8.7 - 2026-12-28
+
+- Internal clean-up: one helper now does the work that was written out eleven times, the two chart builders became one, and the theme button lost dead branches.
+- Site code shares its repeated search, stylesheet, link-click and changelog-table routines.
+- Stylesheet no longer restates declarations it already sets or keeps selectors for classes nothing creates.
+
 ## v0.6.8.6 - 2026-12-28
 
 Columns of cards line up in Safari.

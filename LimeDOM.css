@@ -71,10 +71,6 @@
   --text2: var(--bg);
   --card: #f7f9fb;
   --card2: #e5eaee;
-  --accent: #1db954;
-
-  --on-accent: #000000;
-  --on-overlay: #ffffff;
 
   --button-bg: #e5eaee;
   --button-bg-hover: #d9e1e7;
@@ -107,21 +103,8 @@
   --skip-focus-bg: var(--base-black);
   --skip-focus-text: var(--base-white);
 
-  --overlay-bg: rgb(from var(--base-black) r g b / .85);
-  --shadow-black-60: rgb(from var(--base-black) r g b / .60);
-  --shadow-black-05: rgb(from var(--base-black) r g b / .05);
-
   --progress-bg: #d8e1e8;
-
-  --radius: 12px;
-  --gap: 12px;
-  --font: Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
-  --card-minh: 50px;
-  --cols: 3;
-
-  --muted: #8a949c;
   --muted-2: #6f7a82;
-  --ld-pad-x: 14px;
 }
 
 *{box-sizing:border-box} html,body{height:100%}
@@ -217,12 +200,11 @@ a.ld-skip:focus {
   box-shadow:0 0 0 1px var(--inset-shadow) inset;
 }
 .ld-card .ld-card{
-  border: 0;
   box-shadow:0 0 0 0 inset;
   padding:0;
 }
 .ld-sechead{margin:0 0 8px 0;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ld-secbody{display:grid;gap:10px}
+.ld-secbody{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 
 .ld-btn{
   position:relative;
@@ -266,6 +248,7 @@ a.ld-skip:focus {
 
 .ld-linkcard{
   display:flex;
+  cursor:pointer;
   gap:12px;
   align-items:center;
   text-decoration:none;
@@ -346,7 +329,7 @@ a.ld-link:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-
 }
 .ld-overlay.show{opacity:1;pointer-events:auto}
 .ld-overlay img{max-width:92vw;max-height:92vh;border-radius:12px;box-shadow:0 0 20px var(--shadow-black-60)}
-.ld-close{position:absolute;top:18px;right:26px;font-size:32px;color:var(--on-overlay);cursor:pointer;font-weight:bold;line-height:1}
+.ld-close{position:absolute;top:18px;right:26px;font-size:32px;color:var(--on-overlay);font-weight:bold;line-height:1}
 
 .ld-table{width:100%;border-collapse:separate;border-spacing:0 6px}
 .ld-table th,.ld-table td{
@@ -368,8 +351,10 @@ a.ld-link:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-
 .ld-canvas{width:100%;height:180px;display:block}
 
 .ld-file-drop{
+  position: relative;
   font:inherit;
   width:100%;
+  min-width: 0;
   background: var(--drop-bg);
   border: 1px dashed var(--drop-border);
   border-radius: 12px;
@@ -379,6 +364,8 @@ a.ld-link:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-
   transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
   min-height: 96px;
   display: grid;
+  grid-template-columns: minmax(0,1fr);
+  overflow-wrap: anywhere;
   align-content: center;
   gap: 8px;
   box-shadow: none;
@@ -405,10 +392,6 @@ a.ld-link:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-
   background: var(--drop-drag-bg);
 }
 
-.ld-file-drop {
-  position: relative; box-sizing: border-box; min-width: 0;
-  grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere;
-}
 .ld-file-drop > input[type=file] {
   position: absolute; inset: 0; height: 100%; width: 100%; padding: 0;
   margin: 0; opacity: 0; cursor: pointer;
@@ -452,8 +435,6 @@ a.ld-link:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-
 .ld-urgent .ld-seg{ animation:ldPulseDanger .8s infinite alternate; }
 @keyframes ldPulseDanger{ from{ box-shadow:0 0 0px var(--danger) } to{ box-shadow:0 0 12px var(--danger) } }
 
-.ld-thumbimg, .ld-linkcard, .ld-btn { cursor: pointer; }
-
 body:where(:has(> .ld-navbar)) { height: auto; min-height: 100%; }
 html:where(:has(> body > .ld-navbar)) { scroll-padding-top: calc(var(--ld-nav-height, 53px) + 8px); }
 .ld-navbar {
@@ -491,7 +472,6 @@ html:where(:has(> body > .ld-navbar)) { scroll-padding-top: calc(var(--ld-nav-he
   .ld-header { margin:0 0 12px; padding-top:10px; padding-bottom:10px; }
 }
 .ld-card,.ld-secbody { min-width:0; overflow-wrap:anywhere; }
-.ld-secbody { grid-template-columns:minmax(0,1fr); }
 
 .ld-nav-title { font-weight: 600; letter-spacing: .2px; }
 
@@ -509,19 +489,18 @@ html:where(:has(> body > .ld-navbar)) { scroll-padding-top: calc(var(--ld-nav-he
   transition: background .2s, box-shadow .15s;
 }
 .btn:hover{ background:var(--button-bg-hover); box-shadow: 0 0 0 1px var(--hover-outline) inset; }
-.btn:active{ transform:scale(1.0); }
 .btn:focus-visible{ box-shadow: 0 0 0 2px var(--hover-outline) inset; }
 
-.btn-invert{
-  background:var(--scheme-button-bg);
+.btn-invert,.btn-invert:hover{
   color:var(--text2);
   border:0;
+}
+.btn-invert{
+  background:var(--scheme-button-bg);
   box-shadow: 0 0 0 1px var(--hover-inset) inset;
 }
 .btn-invert:hover{
   background:var(--scheme-button-bg-hover);
-  color:var(--text2);
-  border:0;
   box-shadow: 0 0 0 1px var(--hover-outline) inset;
 }
 
@@ -562,17 +541,15 @@ html:where(:has(> body > .ld-navbar)) { scroll-padding-top: calc(var(--ld-nav-he
 .ld-repeat-group .ld-actions { display:flex; flex-wrap:wrap; gap:6px; }
 .ld-repeat-row { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(48%); align-items: end; gap: 8px; }
 .ld-repeat-row > .ld-btn { min-width: 0; max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
-.ld-form .ld-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+:is(.ld-form,.ld-repeat,.ld-actions) .ld-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .ld-form :is(.ld-field-label,.ld-option-label,.ld-field-help,.ld-field-error,.ld-form-status,legend) { overflow-wrap: anywhere; }
 .ld-repeat-row .ld-btn { width: auto; min-height: 44px; }
-.ld-repeat .ld-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .ld-repeat .ld-btn:disabled { opacity: .6; cursor: default; }
 .ld-fieldset { margin: 0; padding: var(--gap); border: 1px solid var(--border); border-radius: var(--radius); }
 .ld-fieldset legend { padding: 0 5px; font-weight: 600; max-width: 100%; }
 .ld-field-file .ld-input { overflow: hidden; text-overflow: ellipsis; }
 .ld-output { font-weight: 600; overflow-wrap: anywhere; }
 .ld-actions .ld-btn { flex: 1 1 7rem; width: auto; justify-content: center; }
-.ld-actions .ld-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .ld-actions .ld-btn:disabled { opacity: .65; cursor: wait; }
 .ld-check-input.ld-switch {
   appearance: none; width: 34px; height: 20px; margin: 0;
@@ -589,7 +566,7 @@ html:where(:has(> body > .ld-navbar)) { scroll-padding-top: calc(var(--ld-nav-he
 .ld-field-label { font-size: 14px; line-height: 1.3; color: var(--text); }
 .ld-field-label .ld-field-req { color: var(--accent); margin-left: 4px; }
 .ld-input, .ld-textarea, .ld-select {
-  width: 100%; min-width: 0; box-sizing: border-box;
+  width: 100%; min-width: 0;
   padding: 10px 12px; border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--card2); color: var(--text);
@@ -644,7 +621,7 @@ html:where(:has(> body > .ld-navbar)) { scroll-padding-top: calc(var(--ld-nav-he
 }
 .ld-combobox > select.ld-sronly { inset: auto auto 0 0; width: 1px; height: 1px; padding: 0; border: 0; pointer-events: none; }
 .ld-combobox-popup {
-  position: fixed; inset: auto; z-index: 10001; box-sizing: border-box; margin: 0; padding: 4px; overflow: auto; overscroll-behavior: contain;
+  position: fixed; inset: auto; z-index: 10001; margin: 0; padding: 4px; overflow: auto; overscroll-behavior: contain;
   border: 1px solid var(--ld-hint); border-radius: 10px; background: var(--card2); color: var(--text); font-size: 14px;
   box-shadow: 0 6px 20px var(--shadow-black-60);
 }
@@ -745,7 +722,6 @@ html:where(:has(> body > .ld-navbar)) { scroll-padding-top: calc(var(--ld-nav-he
 .ld-table-scroll { overflow-x: auto; min-width: 0; }
 .ld-datatable { border-spacing: 0; overflow-wrap: break-word; }
 .ld-datatable caption { text-align: start; font-size: 14px; padding-bottom: 8px; }
-.ld-datatable :is(th,td) { overflow-wrap: break-word; }
 .ld-datatable :is(th,td):not(:first-child) { border-inline-start: 0; }
 .ld-datatable tbody td { border-top: 0; }
 .ld-datatable tbody tr:first-child td { border-radius: 0; }
