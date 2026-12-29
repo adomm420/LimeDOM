@@ -8,6 +8,12 @@ All notable changes to **LimeDOM.js** will be documented here. Visit https://Lim
 
 ---
 
+## v0.6.8.8 - 2026-12-29
+
+### Audio
+- `LimeDOM.add.audio()` takes an optional `serverTime` function that returns a Promise of the server's time in milliseconds. The radio (`live: true`) then follows the server's clock, so listeners hear nearly the same moment in the track even when their own clock is wrong. Without it nothing changes.
+- While the radio plays on a visible page it asks every 2 seconds, one request at a time, and stops asking when paused, hidden or removed. A failed or malformed answer, or one that takes longer than 700 ms, is ignored, so a connection that is always slower stays on the device clock.
+
 ## v0.6.8.7 - 2026-12-28
 
 - Internal clean-up: one helper now does the work that was written out eleven times, the two chart builders became one, and the theme button lost dead branches.
